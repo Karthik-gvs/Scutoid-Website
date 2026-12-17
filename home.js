@@ -81,9 +81,9 @@ function wfBuild() {
       <div class="wf-step" style="animation-delay:${i * 120}ms"><span class="n ${tone}"><svg class="i"><use href="#i-${WF_ICON[type]}"/></svg></span>
       <div><b>${title}<span class="badge ${tone}">${type}</span></b><p>${desc}</p></div></div>`).join('')}</div>
     ${w.note ? `<p class="note" style="margin:0 0 12px">${w.note}</p>` : ''}
-    <div class="wf-foot"><button class="btn t4" type="button" id="wfEdit">Edit Instruction</button>
-      <button class="btn t2" type="button" id="wfTest">Run a Test</button>
-      <button class="btn t1" type="button" id="wfOn">Turn On Workflow</button>
+    <div class="wf-foot"><button class="btn btn-t4" type="button" id="wfEdit">Edit Instruction</button>
+      <button class="btn btn-t2" type="button" id="wfTest">Run a Test</button>
+      <button class="btn btn-t1" type="button" id="wfOn">Turn On Workflow</button>
       <span class="wf-status" id="wfStatus"></span></div>`;
   const st = document.getElementById('wfStatus');
   const say = t => { st.innerHTML = `<svg class="i"><use href="#i-check"/></svg>${t}`; };
@@ -276,7 +276,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   setInterval(() => { n = n >= cards.length + 1 ? -1 : n + 1; show(Math.min(n, cards.length - 1)); if (n < 0) show(-1); }, 2000);
 })();
 
-/* ---------- OANI info slider: tabs, arrows, swipe and keys. Without scripting every slide is simply shown in a stack ---------- */
+/* ---------- AI Principles slider: tabs, arrows, swipe and keys. Without scripting every slide is simply shown in a stack ---------- */
 (function () {
   const root = document.getElementById('oSlider');
   if (!root) return;
@@ -344,9 +344,9 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   go(0);
 })();
 
-/* ---------- OANI drawer: click the tab, or pull it out with the mouse or a finger; Esc, the scrim, the cross or a drag back close it ---------- */
+/* ---------- AI Principles drawer: click the tab, or pull it out with the mouse or a finger; Esc, the scrim, the cross or a drag back close it ---------- */
 (function () {
-  const dr = document.getElementById('oani'), handle = document.getElementById('oHandle'), scrim = document.getElementById('oScrim');
+  const dr = document.getElementById('ai-principles'), handle = document.getElementById('oHandle'), scrim = document.getElementById('oScrim');
   const head = document.getElementById('oHead'), closeBtn = document.getElementById('oClose');
   if (!dr || !handle) return;
   let isOpen = false, drag = null;
@@ -360,7 +360,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     handle.setAttribute('aria-expanded', 'true'); handle.classList.add('hide');
     window.dispatchEvent(new Event('resize'));
     setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
-    if (location.hash !== '#oani') history.replaceState(null, '', '#oani');
+    if (location.hash !== '#ai-principles') history.replaceState(null, '', '#ai-principles');
   }
   function close(restore) {
     const was = isOpen; isOpen = false;
@@ -368,7 +368,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     dr.setAttribute('inert', ''); dr.setAttribute('aria-hidden', 'true');
     scrim.classList.remove('on'); setTimeout(() => { if (!isOpen) scrim.hidden = true; }, 360);
     handle.setAttribute('aria-expanded', 'false'); handle.classList.remove('hide');
-    if (location.hash === '#oani') history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash === '#ai-principles') history.replaceState(null, '', location.pathname + location.search);
     if (was && restore !== false) handle.focus({ preventScroll: true });
   }
 
@@ -419,9 +419,41 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  // links such as index.html#oani (menu, footer, About) open the drawer
-  const fromHash = () => { if (location.hash === '#oani') open(); };
+  // links such as index.html#ai-principles (menu, footer, About) open the drawer
+  const fromHash = () => { if (location.hash === '#ai-principles' || location.hash === '#oani') open(); };
   dr.addEventListener('pointermove', e => { const r = dr.getBoundingClientRect(); dr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); dr.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   window.addEventListener('hashchange', fromHash);
   fromHash();
+})();
+
+/* Scutoid Agents deck: each card sticks a little lower than the last and the ones underneath ease back.
+   Off for reduced motion, where the flat grid stays. */
+(function () {
+  const deck = document.getElementById('agentDeck');
+  if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...deck.children];
+  cards.forEach((c, i) => c.style.setProperty('--i', i));
+  deck.classList.add('deck-on');
+  const setTop = () => {
+    const nav = document.querySelector('.nav');
+    const sub = document.querySelector('.subnav .subnav-in');
+    let bottom = nav ? nav.getBoundingClientRect().height + 8 : 72;
+    if (sub && sub.offsetHeight) bottom = Math.max(bottom, 76 + sub.offsetHeight);
+    deck.closest('section').style.setProperty('--deck-top', Math.round(bottom + 16) + 'px');
+  };
+  let ticking = false, on = false;
+  const update = () => {
+    ticking = false;
+    const rects = cards.map(c => c.getBoundingClientRect());
+    cards.forEach((c, i) => {
+      let depth = 0;
+      for (let j = i + 1; j < cards.length; j++) depth += Math.min(1, Math.max(0, (rects[i].bottom - rects[j].top) / rects[i].height));
+      c.style.scale = depth ? String(Math.max(0.88, 1 - depth * 0.03).toFixed(4)) : '';
+    });
+  };
+  const onScroll = () => { if (on && !ticking) { ticking = true; requestAnimationFrame(update); } };
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) onScroll(); }).observe(deck);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { setTop(); onScroll(); });
+  setTop();
 })();

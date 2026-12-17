@@ -95,3 +95,10 @@ megas.forEach(item => {
   });
   window.addEventListener('resize', () => bars.forEach(reveal));
 })();
+
+/* Pause decorative loops while their section is off screen (audit M7) */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-off',!e.isIntersecting)})},{rootMargin:'120px 0px'});
+  document.querySelectorAll('#story,.footer,.hero,.phero').forEach(function(el){io.observe(el)});
+})();
