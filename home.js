@@ -81,9 +81,9 @@ function wfBuild() {
       <div class="wf-step" style="animation-delay:${i * 120}ms"><span class="n ${tone}"><svg class="i"><use href="#i-${WF_ICON[type]}"/></svg></span>
       <div><b>${title}<span class="badge ${tone}">${type}</span></b><p>${desc}</p></div></div>`).join('')}</div>
     ${w.note ? `<p class="note" style="margin:0 0 12px">${w.note}</p>` : ''}
-    <div class="wf-foot"><button class="btn t4" type="button" id="wfEdit">Edit Instruction</button>
-      <button class="btn t2" type="button" id="wfTest">Run a Test</button>
-      <button class="btn t1" type="button" id="wfOn">Turn On Workflow</button>
+    <div class="wf-foot"><button class="btn btn-t4" type="button" id="wfEdit">Edit Instruction</button>
+      <button class="btn btn-t2" type="button" id="wfTest">Run a Test</button>
+      <button class="btn btn-t1" type="button" id="wfOn">Turn On Workflow</button>
       <span class="wf-status" id="wfStatus"></span></div>`;
   const st = document.getElementById('wfStatus');
   const say = t => { st.innerHTML = `<svg class="i"><use href="#i-check"/></svg>${t}`; };

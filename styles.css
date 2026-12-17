@@ -100,7 +100,7 @@ button,input{font-family:inherit}
 .menu>a:hover,.menu-btn:hover,.has-mega.open .menu-btn{background:var(--accent);color:var(--fg)}
 .menu-btn .i{width:14px;height:14px}
 .has-mega{position:static}
-.mega{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 16px 32px -16px rgb(0 0 0/.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:.15s}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 16px 32px -16px rgb(0 0 0/.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),visibility 0s}
 .has-mega.open .mega{opacity:1;visibility:visible;transform:none}
 .mega-in{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:8px;padding-top:24px;padding-bottom:28px}
 .mega-in>a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:8px}
@@ -222,7 +222,7 @@ td.sub{color:var(--muted-fg)}
 .chk input:checked{background:var(--primary);border-color:var(--primary)}
 .chk input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--primary-fg);border-bottom:2px solid var(--primary-fg);transform:rotate(-45deg) translate(1px,-1px)}
 .df{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:12px 24px;border-top:1px solid var(--border);background:var(--bg)}
-.toast{position:absolute;right:16px;bottom:16px;background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;box-shadow:0 8px 32px rgb(0 0 0/.18);display:flex;gap:10px;align-items:center;font-size:13px;z-index:8;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}
+.toast{position:absolute;right:16px;bottom:16px;background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;box-shadow:0 8px 32px rgb(0 0 0/.18);display:flex;gap:10px;align-items:center;font-size:13px;z-index:8;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)s}
 .toast.on{opacity:1;transform:none}
 .toast .i{color:var(--success)}
 
@@ -359,7 +359,7 @@ html[data-theme=dark] .form input{color-scheme:dark}
 html[data-theme=dark] .tile.blue{color:#54ACDD}
 html[data-theme=dark] .tile.purple{color:#C481D4}
 html[data-theme=dark] .tile.orange{color:#F58A16}
-html[data-theme=dark] .t4:hover{border-color:#A5A5A5}
+html[data-theme=dark] .t4:hover,html[data-theme=dark] .btn-t4:hover{border-color:#A5A5A5}
 html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(--brand) 45%,transparent)}
 
 /* ---------- Products: mega menu, suite tabs, Scutoid Space ---------- */
@@ -1007,7 +1007,7 @@ body.demo-max{overflow:hidden}
 #modes .grid2 .card.big:last-child p{color:rgba(255,255,255,.8)}
 #modes .grid2 .card.big:last-child .badge.purple{background:rgba(196,129,212,.25);color:#E6B8F0}
 /* scroll-in motion */
-.sr{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.2,1)}
+.sr{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
 .sr.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.home .agent{transition:none}}
 
@@ -1107,12 +1107,12 @@ body.demo-max{overflow:hidden}
 /* ---------- Dropdown: unrolls from the top, then the items follow one by one ---------- */
 @media(min-width:1001px){
   .mega{opacity:0;visibility:hidden;transform:translateY(-8px);clip-path:inset(0 -48px 100% -48px);
-    transition:clip-path .32s cubic-bezier(.4,0,.8,.4),opacity .25s ease,transform .32s ease,visibility 0s linear .32s}
+    transition:clip-path 180ms var(--ease-out),opacity 150ms ease,transform 180ms var(--ease-out),visibility 0s linear 180ms}
   .has-mega.open .mega{opacity:1;visibility:visible;transform:none;clip-path:inset(0 -48px -64px -48px);
-    transition:clip-path .6s cubic-bezier(.22,.7,.2,1),opacity .35s ease,transform .6s cubic-bezier(.22,.7,.2,1),visibility 0s}
-  .mega-in>*,.mega-products .mega-group>a,.mega-products .mega-group>h6{opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
+    transition:clip-path 300ms var(--ease-out),opacity 200ms ease,transform 300ms var(--ease-out),visibility 0s}
+  .mega-in>*,.mega-products .mega-group>a,.mega-products .mega-group>h6{opacity:0;transform:translateY(12px);transition:opacity 120ms ease,transform 120ms ease}
   .has-mega.open .mega-in>*,.has-mega.open .mega-products .mega-group>a,.has-mega.open .mega-products .mega-group>h6{opacity:1;transform:none;
-    transition:opacity .45s ease,transform .5s cubic-bezier(.22,.7,.2,1);transition-delay:calc(var(--i,0) * 55ms + 160ms)}
+    transition:opacity 220ms ease,transform 260ms var(--ease-out);transition-delay:calc(var(--i,0) * 30ms + 70ms)}
   .mega-in>*:nth-child(1),.mega-group>*:nth-child(1){--i:0}.mega-in>*:nth-child(2),.mega-group>*:nth-child(2){--i:1}
   .mega-in>*:nth-child(3),.mega-group>*:nth-child(3){--i:2}.mega-in>*:nth-child(4),.mega-group>*:nth-child(4){--i:3}
   .mega-in>*:nth-child(5),.mega-group>*:nth-child(5){--i:4}.mega-group>*:nth-child(6){--i:5}
@@ -1444,8 +1444,8 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
 .o-scrim{position:fixed;inset:0;z-index:70;background:rgb(10 12 30/.5);opacity:0;transition:opacity .35s}
 .o-scrim.on{opacity:1}
 .o-drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(620px,100vw);display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--border);box-shadow:-24px 0 60px -24px rgb(10 12 30/.5);
-  transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.22,.7,.2,1),visibility 0s .5s}
-.o-drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,.7,.2,1),visibility 0s}
+  transform:translateX(100%);visibility:hidden;transition:transform 280ms var(--ease-out),visibility 0s 280ms}
+.o-drawer.open{transform:none;visibility:visible;transition:transform 420ms var(--ease-drawer),visibility 0s}
 .o-drawer.dragging{visibility:visible;transition:none}
 .o-dhead{position:relative;flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 18px;border-bottom:1px solid var(--border);touch-action:pan-y;cursor:grab;
   background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--card)),var(--card))}
@@ -1526,4 +1526,33 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
   .pcards::-webkit-scrollbar{display:none}
   .pcards .pcard{flex:0 0 82%;scroll-snap-align:start}
   .pcards .pcard:hover{transform:none}
+}
+/* ---------- Motion and consistency (17 Dec 2026, after the emil-design-eng guidance) ----------
+   One set of curves and durations for the whole site (see DESIGN.md). Every control gives a slight
+   press; cards share one hover lift, on mouse devices only; menus and the drawer are quicker. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --d-press:140ms;--d-fast:180ms;--d-ui:240ms;--lift:-3px}
+/* Controls: colour changes in 180 ms; press scales to .97 */
+.btn,.menu-btn,.chip-btn,.burger,.ib,.sel,.o-close,.o-nav,.sn-products button,.sn-secs button,.suite-switch button,.suite-tabs button,.o-tabs button,.walk-steps button,[data-about-btn]{
+  transition:background-color var(--d-fast) ease,border-color var(--d-fast) ease,color var(--d-fast) ease,box-shadow var(--d-fast) ease,opacity var(--d-fast) ease,transform var(--d-press) var(--ease-out)}
+.btn:active,.menu-btn:active,.chip-btn:active,.burger:active,.ib:active,.sel:active,.o-close:active,.o-nav:active,.sn-products button:active,.sn-secs button:active,
+.suite-switch button:active,.suite-tabs button:active,.o-tabs button:active,.walk-steps button:active,[data-about-btn]:active,.pchip:active,.o-letters button:active,.o-chips a:active{transform:scale(.97)}
+.btn:disabled:active{transform:none}
+.pchip,.o-letters button,.o-chips a{transition:background-color var(--d-fast) ease,border-color var(--d-fast) ease,box-shadow var(--d-ui) ease,transform var(--d-ui) var(--ease-out)}
+/* Cards: one lift (3 px) and one timing everywhere */
+.post,.role,.pcard,.home .agent,.home #capabilities .card,.home .story-ends .card,.home .int,.inner .section .card.pad{
+  transition:opacity 600ms var(--ease-out),transform var(--d-ui) var(--ease-out),box-shadow var(--d-ui) ease,border-color var(--d-fast) ease,background-color .35s ease,color .35s ease}
+@media(hover:hover) and (pointer:fine){
+  .post:hover,.role:hover,.pcard:hover,.home .agent:hover,.home #capabilities .card:hover,.home .story-ends .card:hover,.home .int:hover,.inner .section .card.pad:hover,.pchip:hover{transform:translateY(var(--lift))}
+}
+/* Touch screens: a tap must not leave a card or chip lifted */
+@media not all and (hover:hover){
+  .post:hover,.role:hover,.pcard:hover,.home .agent:hover,.home #capabilities .card:hover,.home .story-ends .card:hover,.home .int:hover,.inner .section .card.pad:hover,.pchip:hover,.o-letters button:hover,.o-chips a:hover{transform:none}
+}
+/* Scrim behind the drawer */
+.o-scrim{transition:opacity 250ms ease}
+@media(prefers-reduced-motion:reduce){
+  .btn:active,.menu-btn:active,.chip-btn:active,.burger:active,.ib:active,.sel:active,.o-close:active,.o-nav:active,.sn-products button:active,.sn-secs button:active,
+  .suite-switch button:active,.suite-tabs button:active,.o-tabs button:active,.walk-steps button:active,[data-about-btn]:active,.pchip:active,.o-letters button:active,.o-chips a:active{transform:none}
+  .post:hover,.role:hover,.pcard:hover,.home .agent:hover,.home #capabilities .card:hover,.home .story-ends .card:hover,.home .int:hover,.inner .section .card.pad:hover,.pchip:hover{transform:none}
 }

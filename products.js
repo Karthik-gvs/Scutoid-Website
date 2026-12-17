@@ -210,7 +210,7 @@ function openQV(i) {
     <div class="panel">${r.facts.map(([l, v]) => `<div class="lv"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
     <div class="panel"><h6>${icon('sparkles')}Compliance AI ${flags ? `<span class="badge orange dot">${flags} to review</span>` : `<span class="badge green dot">All clear</span>`}</h6>
       <div class="finds">${r.find.map(([t, x]) => `<div class="find ${t}"><span class="dotc">${icon(t === 'ok' ? 'check' : 'alert')}</span><span>${x}</span></div>`).join('')}</div></div>
-    <div class="qv-act">${flags ? `<button class="btn t2 sm" id="qvReview">Review Findings</button>` : ''}<a class="inline" href="#experience" id="qvFull">View Full Entry</a></div></div>`;
+    <div class="qv-act">${flags ? `<button class="btn btn-t2 sm" id="qvReview">Review Findings</button>` : ''}<a class="inline" href="#experience" id="qvFull">View Full Entry</a></div></div>`;
   qv.classList.add('open');
   $('qvX').onclick = closeQV;
   $('qvExp').onclick = $('qvFull').onclick = e => { e.preventDefault(); toast('The full record opens on its own page in the application.'); };
@@ -234,7 +234,7 @@ function openDrawer() {
         <label class="fld">Approval note<input type="text" placeholder="Add a note for the record"></label>
         <label class="chk"><input type="checkbox" id="dChk"><span>I have reviewed these findings and approve the suggested next step.</span></label></div>
     </div>
-    <div class="df"><button class="btn t4" id="dCancel">Cancel</button><button class="btn t1" id="dOk" disabled>Sign and Approve</button></div>`;
+    <div class="df"><button class="btn btn-t4" id="dCancel">Cancel</button><button class="btn btn-t1" id="dOk" disabled>Sign and Approve</button></div>`;
   drawer.setAttribute('aria-hidden', 'false'); drawer.classList.add('on'); ov.classList.add('on');
   $('dX').onclick = $('dCancel').onclick = closeDrawer;
   $('dChk').onchange = e => { $('dOk').disabled = !e.target.checked; };
