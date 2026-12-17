@@ -1,4 +1,4 @@
-/* OANI design system tokens — from Application Guidelines (STYLE_GUIDE v2.0.2, color-tokens.md) */
+/* Scutoid design system tokens — from Application Guidelines (STYLE_GUIDE v2.0.2, color-tokens.md) */
 :root,.app{
   --brand:#2DA2B5; --brand-dark:#24818F; --brand-light:#81C7D3; --brand-fg:#0C0C0C;
   --bg:#F6F6F6; --card:#FFFFFF; --fg:#0C0C0C; --muted-fg:#4C4C4C; --subtle:#797978; --icon:#4C4C4C;
@@ -342,10 +342,13 @@ h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* ---------- Page theme (light by default; OANI Space turns the page dark) ---------- */
+/* ---------- Page theme (light by default; Scutoid Space turns the page dark) ---------- */
 html{color-scheme:light}
 html[data-theme=dark]{color-scheme:dark}
 body,.nav,.section,.hero,.card,.strip,.mega{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.logo-dark{display:none}
+html[data-theme=dark] .logo-light{display:none}
+html[data-theme=dark] .logo-dark{display:block}
 html[data-theme=dark] .logo-tag{color:#A5A5A5;border-color:#4C4C4C}
 html[data-theme=dark] .hero{background:radial-gradient(900px 420px at 50% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%),var(--bg)}
 html[data-theme=dark] .section:not(.alt):not(.navy){background:var(--bg)}
@@ -359,7 +362,7 @@ html[data-theme=dark] .tile.orange{color:#F58A16}
 html[data-theme=dark] .t4:hover{border-color:#A5A5A5}
 html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(--brand) 45%,transparent)}
 
-/* ---------- Products: mega menu, suite tabs, OANI Space ---------- */
+/* ---------- Products: mega menu, suite tabs, Scutoid Space ---------- */
 .mega-products{grid-template-columns:1fr 1.6fr 1fr}
 .mega-products .mega-group{display:flex;flex-direction:column;gap:2px;padding:0 8px;border-left:1px solid var(--border)}
 .mega-products .mega-group h6{font-size:13px;font-weight:600;color:var(--muted-fg);padding:0 14px 6px}
@@ -605,7 +608,7 @@ html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(
 
 /* =====================================================================
    Liquid glass + floating secondary navigation (Anaplan-inspired layer)
-   Built on the OANI tokens; solid fallbacks where blur is unsupported.
+   Built on the Scutoid tokens; solid fallbacks where blur is unsupported.
    ===================================================================== */
 :root{
   --glass-bg:color-mix(in srgb,var(--card) 58%,transparent);
