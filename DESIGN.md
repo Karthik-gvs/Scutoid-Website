@@ -46,3 +46,7 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 - Name the properties in `transition`; never `transition: all` or a bare duration.
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
+
+## Placeholders to replace before launch
+
+- **Pricing (pricing.html), set 17/12/2026, illustrative only:** per month, excluding GST. Scutoid Works: 1 user ₹2,500, 5 users ₹10,000, 5 users with AI ₹15,000. Works with Finance: ₹3,000, ₹12,000, ₹18,000. All 50% off for the first 12 months. Values live in pricing.html (comment above #plans-section) and in the generator note in this file.

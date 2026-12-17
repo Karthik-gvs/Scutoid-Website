@@ -1627,3 +1627,14 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
 #plans-section .caption{margin-top:24px}
 @media(max-width:620px){.plan-switch .suite-switch button{padding:10px 14px;font-size:14px;white-space:nowrap}}
 @media(max-width:900px){.plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+
+/* Pricing: first-year offer (prices are illustrative placeholders, see pricing.html) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.plan-price .badge{margin-bottom:10px}
+.plan-amt{display:flex;align-items:baseline;gap:4px;margin:0}
+.plan-amt b{font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.plan-amt>span{font-size:14px;color:var(--muted-fg)}
+.plan-was{margin:6px 0 0;font-size:13px;color:var(--muted-fg)}
+.plan-was s{color:var(--muted-fg)}
+.plan-price [hidden]{display:none}
+@media(min-width:901px){.plan-desc{min-height:2.9em}}
