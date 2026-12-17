@@ -96,37 +96,39 @@
 <section class="phero hero-dark" id="pricing-top">
   <div class="wrap phero-in">
     <h1>Pricing</h1>
-    <p class="lead">Scutoid Works in three plans, with or without the Finance module. Half price for your first year on every plan.</p>
+    <p class="lead">Scutoid Works, Works with Finance, or Finance on its own, each in three plans. Half price for your first year on every plan.</p>
     <div class="actions"><a class="btn btn-t1 lg" href="index.html#early-access">Book a Demo</a></div>
   </div>
 </section>
 
-<!-- Prices below are ILLUSTRATIVE PLACEHOLDERS set on 17/12/2026 for review. Replace with approved prices before launch. -->
+<!-- Prices below (Works, Works with Finance, Finance only) are ILLUSTRATIVE PLACEHOLDERS set on 17/12/2026 for review. Replace with approved prices before launch. -->
 <section class="section" id="plans-section">
   <div class="wrap">
     <div class="plan-switch">
       <div class="suite-switch glass" role="tablist" aria-label="Pack">
         <button role="tab" id="tab-works" aria-selected="true" aria-controls="plans" data-pack-btn="works">Scutoid Works</button>
         <button role="tab" id="tab-fin" aria-selected="false" aria-controls="plans" data-pack-btn="fin" tabindex="-1">Works with Finance</button>
+        <button role="tab" id="tab-finonly" aria-selected="false" aria-controls="plans" data-pack-btn="finonly" tabindex="-1">Finance only</button>
       </div>
     </div>
     <div class="plans" id="plans" role="tabpanel" aria-labelledby="tab-works">
       <article class="card pad plan" aria-labelledby="pl-one">
         <div class="plan-head">
           <div class="plan-top"><h3 id="pl-one">1 user</h3></div>
-          <p class="plan-desc">For one person running the work, from quote to delivery.</p>
+          <p class="plan-desc"><span data-pack="works fin">For one person running the work, from quote to delivery.</span><span data-pack="finonly" hidden>For one person keeping a manufacturer’s books.</span></p>
         </div>
         <div class="plan-price">
           <span class="badge teal">50% off the first year</span>
-          <p class="plan-amt"><b data-pack="works">₹1,250</b><b data-pack="fin" hidden>₹1,500</b><span>/month</span></p>
-          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹2,500</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹3,000</s> a month from year two</span></p>
+          <p class="plan-amt"><b data-pack="works">₹1,250</b><b data-pack="fin" hidden>₹1,500</b><b data-pack="finonly" hidden>₹600</b><span>/month</span></p>
+          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹2,500</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹3,000</s> a month from year two</span><span data-pack="finonly" hidden><s><span class="sr-only">Usual price </span>₹1,200</s> a month from year two</span></p>
           <small>In ₹, GST extra.</small>
         </div>
         <ul class="plan-list">
             <li data-pack="works"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Six products on one record: Inventory, Procurement, PLM, MES, Quality and Project Management</span></li>
             <li data-pack="fin" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Seven products on one record: Inventory, Procurement, PLM, MES, Quality, Project Management and Finance</span></li>
+            <li data-pack="finonly" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Finance on its own: accounting, cash and close for a manufacturer</span></li>
             <li data-pack="fin" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Finance: accounting, cash and close on the same record as orders, bills and stock</span></li>
-            <li data-pack="fin" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Choose the ledger of record: Scutoid’s own, or your existing accounting system</span></li>
+            <li data-pack="fin finonly" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Choose the ledger of record: Scutoid’s own, or your existing accounting system</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Local compliance built in</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Connector to your accounting software</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>AI help (Assisted) that each team turns on or off</span></li>
@@ -140,8 +142,8 @@
         </div>
         <div class="plan-price">
           <span class="badge teal">50% off the first year</span>
-          <p class="plan-amt"><b data-pack="works">₹5,000</b><b data-pack="fin" hidden>₹6,000</b><span>/month</span></p>
-          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹10,000</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹12,000</s> a month from year two</span></p>
+          <p class="plan-amt"><b data-pack="works">₹5,000</b><b data-pack="fin" hidden>₹6,000</b><b data-pack="finonly" hidden>₹2,500</b><span>/month</span></p>
+          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹10,000</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹12,000</s> a month from year two</span><span data-pack="finonly" hidden><s><span class="sr-only">Usual price </span>₹5,000</s> a month from year two</span></p>
           <small>In ₹, GST extra.</small>
         </div>
         <ul class="plan-list">
@@ -158,14 +160,15 @@
         </div>
         <div class="plan-price">
           <span class="badge teal">50% off the first year</span>
-          <p class="plan-amt"><b data-pack="works">₹7,500</b><b data-pack="fin" hidden>₹9,000</b><span>/month</span></p>
-          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹15,000</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹18,000</s> a month from year two</span></p>
+          <p class="plan-amt"><b data-pack="works">₹7,500</b><b data-pack="fin" hidden>₹9,000</b><b data-pack="finonly" hidden>₹3,750</b><span>/month</span></p>
+          <p class="plan-was"><span data-pack="works"><s><span class="sr-only">Usual price </span>₹15,000</s> a month from year two</span><span data-pack="fin" hidden><s><span class="sr-only">Usual price </span>₹18,000</s> a month from year two</span><span data-pack="finonly" hidden><s><span class="sr-only">Usual price </span>₹7,500</s> a month from year two</span></p>
           <small>In ₹, GST extra.</small>
         </div>
         <ul class="plan-list">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Everything in 5 users</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Delegated mode: an agent prepares the work, a person approves it</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Scutoid Agents for quotes, purchases, planning, quality, the shop floor and compliance</span></li>
+            <li data-pack="works fin"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Scutoid Agents for quotes, purchases, planning, quality, the shop floor and compliance</span></li>
+            <li data-pack="finonly" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>The Compliance Agent: watches statutory rules, checks records against them and drafts the fix</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Every AI action shows its reason and source</span></li>
         </ul>
         <a class="btn btn-t2" href="index.html#early-access">Ask about this plan</a>

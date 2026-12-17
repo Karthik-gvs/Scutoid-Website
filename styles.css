@@ -1638,3 +1638,6 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
 .plan-was s{color:var(--muted-fg)}
 .plan-price [hidden]{display:none}
 @media(min-width:901px){.plan-desc{min-height:2.9em}}
+
+/* Pricing: three pack options; on phones they wrap into a tidy pill row */
+@media(max-width:620px){.plan-switch .suite-switch{flex-wrap:wrap;justify-content:center;border-radius:20px}}
