@@ -549,8 +549,6 @@ html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(
 .prompt .pq .i{color:var(--purple);margin-top:2px}
 .prompt .pact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.pulse-btn{animation:vpulse 1.6s ease-in-out infinite}
-@keyframes vpulse{50%{box-shadow:0 0 0 6px rgba(22,24,44,.14)}}
 .vid-big{position:absolute;inset:0 0 44px 0;border:0;background:rgb(22 24 44/.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;z-index:3;transition:opacity .2s}
 .vid-big.hide{opacity:0;pointer-events:none}
 .vid-big b{font-size:18px}.vid-big small{font-size:13px;opacity:.85}
@@ -657,13 +655,6 @@ html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(
 .hero .btn-t2:hover{background:color-mix(in srgb,var(--card) 80%,transparent)}
 .hero-video{position:relative}
 .vid{border-color:var(--glass-border);box-shadow:var(--glass-shadow),0 0 0 8px color-mix(in srgb,var(--card) 35%,transparent)}
-.vid-float{position:absolute;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 10px;border-radius:999px;animation:vfloat 6s ease-in-out infinite alternate}
-.vid-float b{display:block;font-size:13px;font-weight:700;line-height:1.2}
-.vid-float small{font-size:12px;color:var(--muted-fg)}
-.vid-float .cdot{width:30px;height:30px}
-.vf1{left:-10px;top:96px}
-.vf2{right:-10px;bottom:150px;animation-delay:-3s}
-@keyframes vfloat{to{transform:translateY(-10px)}}
 
 /* floating secondary navigation: a glass pill that hovers over the content */
 .subnav{position:sticky;top:76px;z-index:40;height:0;margin-top:0;background:none;border:0;box-shadow:none;overflow:visible}
@@ -682,9 +673,8 @@ html[data-theme=dark] .frame{box-shadow:0 24px 70px -20px color-mix(in srgb,var(
   .subnav-suite{width:auto;padding:6px 8px}
   .sn-products{width:auto;max-width:100%;flex:none}
   .sn-secs{width:auto;border:0;margin:0;overflow-x:auto}
-  .vid-float{display:none}
 }
-@media(prefers-reduced-motion:reduce){.vid-float,.hero::before,.hero::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
 
 #products>.subnav{margin-top:40px}
 
@@ -1555,4 +1545,50 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
   .btn:active,.menu-btn:active,.chip-btn:active,.burger:active,.ib:active,.sel:active,.o-close:active,.o-nav:active,.sn-products button:active,.sn-secs button:active,
   .suite-switch button:active,.suite-tabs button:active,.o-tabs button:active,.walk-steps button:active,[data-about-btn]:active,.pchip:active,.o-letters button:active,.o-chips a:active{transform:none}
   .post:hover,.role:hover,.pcard:hover,.home .agent:hover,.home #capabilities .card:hover,.home .story-ends .card:hover,.home .int:hover,.inner .section .card.pad:hover,.pchip:hover{transform:none}
+}
+
+/* ===== Audit fixes 17/12/2026: focus, contrast, sameness, motion, phones ===== */
+/* C3: keyboard focus ring must show on dark sections */
+.hero-dark :focus-visible,.phero :focus-visible,.navy :focus-visible,.cta :focus-visible,.footer :focus-visible{outline-color:#fff}
+/* M1: small text meets 4.5:1 */
+.caption,.post small{color:var(--muted-fg)}
+.home .section:not(.navy) .label{color:var(--c-teal-fg)}
+/* M3: one highlighted heading per page, so it stays special */
+:is(#modes,#capabilities,#agents,#workflows,#how,#careers,#services,#trust,#research) .hl{background:none;-webkit-text-fill-color:currentColor;color:inherit;padding:0}
+/* M3: Trust reads as a short list, not a third card grid */
+.inner #trust .grid3 .card.pad{background:none;border:0;border-left:2px solid var(--border);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 4px 20px}
+.inner #trust .grid3 .card.pad::before,.inner #trust .grid3 .card.pad::after{display:none}
+/* M3: How we hire reads as numbered steps on a line */
+.inner .hire li.card.pad{background:none;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:20px 0 0}
+.inner .hire li.card.pad::before,.inner .hire li.card.pad::after{display:none}
+.inner #trust .grid3 .card.pad:hover,.inner .hire li.card.pad:hover{transform:none;box-shadow:none}
+/* M6: research notes are not links until they are published */
+.inner article.post:hover{transform:none}
+.login-row button.inline{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+/* M7: decorative loops run once as a still picture */
+.ha-stars circle,.ha-thread,.ha-factory .lit,.ha-factory .smoke,.phero-bg .orbit,.mfg .gear,.mfg .rollers circle,.mfg .crate{animation:none}
+.mfg .c1{transform:translateX(60px)}.mfg .c2{transform:translateX(190px)}.mfg .c3{transform:translateX(320px)}
+/* M7: loops that stay pause when off screen */
+.is-off,.is-off *,.is-off::before,.is-off::after,.is-off *::before,.is-off *::after,
+.o-drawer:not(.open) *,.o-drawer:not(.open)::before,.o-drawer:not(.open)::after{animation-play-state:paused!important}
+/* M9: on phones the AI Principles tab sits bottom right, off the text */
+@media(max-width:760px){
+  .o-handle{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;transform:none;flex-direction:row;gap:8px;padding:0 16px;min-height:44px;border-radius:999px}
+  .o-handle span{writing-mode:horizontal-tb;transform:none;font-size:12px}
+  .o-handle:hover{transform:none}
+}
+/* M9: touch targets at least 44px tall */
+@media(pointer:coarse){
+  .footer .foot-grid a:not(.logo){padding:12px 0}
+  .o-chips a,.chip-btn{height:44px}
+  .btn{min-height:44px}
+  .sn-products button{padding-top:12px;padding-bottom:12px;min-height:44px}
+  .sn-secs button{min-height:44px}
+  .walk-steps button{min-height:44px}
+  .logo{min-height:44px;display:inline-flex;align-items:center}
+  .burger{min-width:44px;min-height:44px}
+  .about-tabs button,.suite-switch button{min-height:44px}
+  input,select,textarea{font-size:16px;min-height:44px}
+  html{-webkit-tap-highlight-color:transparent}
+  button,a,[role=button]{touch-action:manipulation}
 }
