@@ -447,3 +447,55 @@ const qs = new URLSearchParams(location.search);
 const startSuite = qs.get('suite') === 'space' ? 'space' : 'works';
 const startProduct = SUITES[startSuite].includes(qs.get('p')) ? qs.get('p') : null;
 setSuite(startSuite, startProduct);
+
+/* ---------- Product cards move sideways as the page scrolls (wide screens, motion allowed) ----------
+   The row is pinned below the bars; each pixel scrolled down moves it one pixel left.
+   Phones get a swipe row (CSS). Reduced motion keeps the grid. Keyboard focus scrolls the card into view. */
+(() => {
+  const hs = document.getElementById('pHs'), track = document.getElementById('pCards');
+  if (!hs || !track) return;
+  const pin = hs.querySelector('.hs-pin');
+  const bar = document.createElement('div'); bar.className = 'hs-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+  pin.appendChild(bar);
+  const wide = matchMedia('(min-width: 761px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  let dist = 0, top = 140, raf = 0;
+  const barsBottom = () => {
+    // header plus the floating section bar, which shows two rows (sections and product chips) over this part of the page
+    const nav = document.querySelector('.nav');
+    return (nav ? nav.getBoundingClientRect().height : 64) + 128;
+  };
+  const paint = () => {
+    raf = 0;
+    if (!hs.classList.contains('hs-on')) return;
+    const x = Math.min(Math.max(top - hs.getBoundingClientRect().top, 0), dist);
+    track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    hs.style.setProperty('--hs-p', dist ? (x / dist).toFixed(4) : 0);
+  };
+  const layout = () => {
+    hs.classList.remove('hs-on'); hs.style.height = ''; track.style.transform = '';
+    if (!wide.matches || still.matches) return;
+    hs.classList.add('hs-on');
+    dist = Math.ceil(track.scrollWidth - hs.clientWidth);
+    if (dist <= 8) { hs.classList.remove('hs-on'); track.style.transform = ''; return; }
+    const h = pin.getBoundingClientRect().height;
+    top = Math.round(Math.max(barsBottom(), (innerHeight - h) / 2));
+    if (top + h > innerHeight) { hs.classList.remove('hs-on'); track.style.transform = ''; return; } // too short a window: keep the grid
+    hs.style.setProperty('--hs-top', top + 'px');
+    hs.style.height = (h + dist) + 'px';
+    paint();
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  wide.addEventListener('change', layout); still.addEventListener('change', layout);
+  new MutationObserver(layout).observe(track, { childList: true });
+  // Keyboard: bring a focused card into the visible part of the row
+  track.addEventListener('focusin', ev => {
+    if (!hs.classList.contains('hs-on')) return;
+    const card = ev.target.closest('.pcard'); if (!card) return;
+    const x = Math.min(Math.max(card.offsetLeft, 0), dist);
+    // after the browser's own focus scrolling, move the page so the row shows this card
+    setTimeout(() => scrollTo({ top: scrollY + hs.getBoundingClientRect().top - top + x, behavior: 'instant' }), 0);
+  });
+  layout();
+})();

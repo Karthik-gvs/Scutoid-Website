@@ -1512,3 +1512,18 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
 .o-drawer .o-ctl{margin-top:18px}
 .o-drawer .caption{margin-top:14px}
 @media(max-width:600px){.o-drawer .o-tabs{bottom:10px}.o-drawer .o-dbody{padding-bottom:10px}}
+/* ---------- Products: the product cards move sideways as the page scrolls ----------
+   Wide screens: the row is pinned and vertical scrolling slides it left (products.js adds .hs-on).
+   Phones: a row you swipe, with snap. Reduced motion on wide screens: the normal grid. */
+.hs-on .pcards{display:flex;gap:20px;width:max-content;will-change:transform}
+.hs-on .pcards .pcard{flex:0 0 340px}
+.hs-on .hs-pin{position:sticky;top:var(--hs-top,140px)}
+.hs-bar{height:3px;border-radius:3px;background:var(--border);margin-top:22px;max-width:240px;overflow:hidden}
+.hs-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--hs-p,0));background:var(--brand)}
+.hs:not(.hs-on) .hs-bar{display:none}
+@media(max-width:760px){
+  .pcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 24px 18px;scroll-padding:0 24px}
+  .pcards::-webkit-scrollbar{display:none}
+  .pcards .pcard{flex:0 0 82%;scroll-snap-align:start}
+  .pcards .pcard:hover{transform:none}
+}
