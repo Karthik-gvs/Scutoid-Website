@@ -276,7 +276,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   setInterval(() => { n = n >= cards.length + 1 ? -1 : n + 1; show(Math.min(n, cards.length - 1)); if (n < 0) show(-1); }, 2000);
 })();
 
-/* ---------- OANI info slider: tabs, arrows, swipe and keys. Without scripting every slide is simply shown in a stack ---------- */
+/* ---------- AI Principles slider: tabs, arrows, swipe and keys. Without scripting every slide is simply shown in a stack ---------- */
 (function () {
   const root = document.getElementById('oSlider');
   if (!root) return;
@@ -344,9 +344,9 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   go(0);
 })();
 
-/* ---------- OANI drawer: click the tab, or pull it out with the mouse or a finger; Esc, the scrim, the cross or a drag back close it ---------- */
+/* ---------- AI Principles drawer: click the tab, or pull it out with the mouse or a finger; Esc, the scrim, the cross or a drag back close it ---------- */
 (function () {
-  const dr = document.getElementById('oani'), handle = document.getElementById('oHandle'), scrim = document.getElementById('oScrim');
+  const dr = document.getElementById('ai-principles'), handle = document.getElementById('oHandle'), scrim = document.getElementById('oScrim');
   const head = document.getElementById('oHead'), closeBtn = document.getElementById('oClose');
   if (!dr || !handle) return;
   let isOpen = false, drag = null;
@@ -360,7 +360,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     handle.setAttribute('aria-expanded', 'true'); handle.classList.add('hide');
     window.dispatchEvent(new Event('resize'));
     setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
-    if (location.hash !== '#oani') history.replaceState(null, '', '#oani');
+    if (location.hash !== '#ai-principles') history.replaceState(null, '', '#ai-principles');
   }
   function close(restore) {
     const was = isOpen; isOpen = false;
@@ -368,7 +368,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     dr.setAttribute('inert', ''); dr.setAttribute('aria-hidden', 'true');
     scrim.classList.remove('on'); setTimeout(() => { if (!isOpen) scrim.hidden = true; }, 360);
     handle.setAttribute('aria-expanded', 'false'); handle.classList.remove('hide');
-    if (location.hash === '#oani') history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash === '#ai-principles') history.replaceState(null, '', location.pathname + location.search);
     if (was && restore !== false) handle.focus({ preventScroll: true });
   }
 
@@ -419,8 +419,8 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  // links such as index.html#oani (menu, footer, About) open the drawer
-  const fromHash = () => { if (location.hash === '#oani') open(); };
+  // links such as index.html#ai-principles (menu, footer, About) open the drawer
+  const fromHash = () => { if (location.hash === '#ai-principles' || location.hash === '#oani') open(); };
   dr.addEventListener('pointermove', e => { const r = dr.getBoundingClientRect(); dr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); dr.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   window.addEventListener('hashchange', fromHash);
   fromHash();

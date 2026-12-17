@@ -359,14 +359,14 @@ const SUITE_META = {
     lead: 'The connected operations platform for discrete manufacturers. It runs the whole business on one record, from first quote to final payment, with local compliance built in. Each team decides how much of the work AI does, and people make every decision.',
     flowTitle: 'One record, from first quote to final payment.', flowSub: 'Quote, design, plan, buy, make, deliver and account, with projects, quality and traceability running through every step. Each product works alone; used together they share one data model, so nothing is typed twice.',
     flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['fin', 'Account', 'Cash, tax and close']],
-    cardsTitle: 'Seven products. Sold alone or together.', cardsSub: 'Add a product at any time without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation for every customer. Every product follows the OANI doctrine: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
+    cardsTitle: 'Seven products. Sold alone or together.', cardsSub: 'Add a product at any time without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation for every customer. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
   },
   space: {
     title: 'Scutoid Space', tag: 'Mission operations · Earth observation',
     lead: 'Two products for space operations. Plan and command missions, then turn what your spacecraft capture into decisions, with Compliance AI checking the work and explaining what it finds.',
     flowTitle: 'From the first pass to the final product.', flowSub: 'Mission Command Center and Earth Observation are designed to work alone or together. Both are in design and may change.',
     flow: [['mcc', 'Plan', 'Contact windows and passes'], ['mcc', 'Command', 'Sequences with review'], ['eo', 'Observe', 'Scenes and sensors'], ['eo', 'Deliver', 'Data products with provenance']],
-    cardsTitle: 'Two products. In design.', cardsSub: 'Scutoid Space screens use dark mode. Product details may change. The same OANI doctrine applies: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to an operator.'
+    cardsTitle: 'Two products. In design.', cardsSub: 'Scutoid Space screens use dark mode. Product details may change. The same AI Principles apply: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to an operator.'
   }
 };
 function renderSuite() {
