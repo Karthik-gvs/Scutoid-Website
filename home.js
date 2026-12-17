@@ -425,3 +425,35 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
+
+/* Scutoid Agents deck: each card sticks a little lower than the last and the ones underneath ease back.
+   Off for reduced motion, where the flat grid stays. */
+(function () {
+  const deck = document.getElementById('agentDeck');
+  if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...deck.children];
+  cards.forEach((c, i) => c.style.setProperty('--i', i));
+  deck.classList.add('deck-on');
+  const setTop = () => {
+    const nav = document.querySelector('.nav');
+    const sub = document.querySelector('.subnav .subnav-in');
+    let bottom = nav ? nav.getBoundingClientRect().height + 8 : 72;
+    if (sub && sub.offsetHeight) bottom = Math.max(bottom, 76 + sub.offsetHeight);
+    deck.closest('section').style.setProperty('--deck-top', Math.round(bottom + 16) + 'px');
+  };
+  let ticking = false, on = false;
+  const update = () => {
+    ticking = false;
+    const rects = cards.map(c => c.getBoundingClientRect());
+    cards.forEach((c, i) => {
+      let depth = 0;
+      for (let j = i + 1; j < cards.length; j++) depth += Math.min(1, Math.max(0, (rects[i].bottom - rects[j].top) / rects[i].height));
+      c.style.scale = depth ? String(Math.max(0.88, 1 - depth * 0.03).toFixed(4)) : '';
+    });
+  };
+  const onScroll = () => { if (on && !ticking) { ticking = true; requestAnimationFrame(update); } };
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) onScroll(); }).observe(deck);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { setTop(); onScroll(); });
+  setTop();
+})();

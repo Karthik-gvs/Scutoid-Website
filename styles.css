@@ -1592,3 +1592,15 @@ html[data-theme=dark] .logo-word,.footer .logo-word{color:#fff}
   html{-webkit-tap-highlight-color:transparent}
   button,a,[role=button]{touch-action:manipulation}
 }
+
+/* ===== Scutoid Agents: a deck of cards that stack as you scroll (home) =====
+   JS adds .deck-on only when motion is allowed; otherwise the flat grid stays. */
+#agents .deck-on{display:block;padding-bottom:24px}
+#agents .deck-on .agent{position:sticky;top:calc(var(--deck-top,140px) + var(--i,0) * 14px);margin:0 0 24px;transform-origin:50% 0;box-shadow:0 1px 0 rgb(255 255 255/.6) inset,0 18px 40px -26px rgba(22,24,44,.45)}
+#agents .deck-on .agent:last-child{margin-bottom:0}
+#agents .deck-on .agent:hover{transform:none}
+@media(min-width:1001px){
+  #agents .wrap:has(.deck-on){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+  #agents .wrap:has(.deck-on)>.head{position:sticky;top:var(--deck-top,140px);margin-bottom:0}
+  #agents .deck-on .agent{min-height:220px}
+}
