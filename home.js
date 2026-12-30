@@ -18,7 +18,8 @@ form.addEventListener('submit', e => {
    names showing: at the right on wide screens, below on narrow ones. ---------- */
 const AGENT_STEPS = false;   // true: Next and Previous turn the agent cards one by one before the stack moves on
 // is the card holding this element at the front? The cards behind it are on the page too, so being in view is not enough
-const atFront = el => { const c = el.closest('.sc'); return !c || c.classList.contains('front'); };
+// (nor is it while the cards are still moving: nothing inside them plays until the move is over)
+const atFront = el => { const c = el.closest('.sc'); return !c || (c.classList.contains('front') && !c.parentElement.classList.contains('moving')); };
 (function () {
   const track = document.getElementById('aiTrack'), wrap = document.getElementById('native-ai');
   const tabs = [...document.querySelectorAll('#aiTabs button')], panels = [...track.children];
@@ -104,8 +105,10 @@ const atFront = el => { const c = el.closest('.sc'); return !c || c.classList.co
     opened = setTimeout(() => agents.classList.remove('opening'), 2000);
     draw(); turn(at); fit();
     if (now) { void track.offsetWidth; track.classList.remove('now'); }
-    // the examples inside a card start once it has arrived
-    clearTimeout(told); told = setTimeout(() => document.dispatchEvent(new Event('ai-front')), now || calm.matches ? 0 : 900);
+    // the examples inside a card stop when it leaves and start once it has arrived, so nothing competes with the move
+    const still = now || calm.matches, tell = () => document.dispatchEvent(new Event('ai-front'));
+    track.classList.toggle('moving', !still); tell();
+    clearTimeout(told); told = setTimeout(() => { track.classList.remove('moving'); tell(); }, still ? 0 : 1500);
   }
   function step(by) {
     if (AGENT_STEPS && fan && cur === A && at + by >= 0 && at + by < hand.length) { agents.classList.remove('opening'); turn(at + by); draw(); return; }
@@ -157,7 +160,8 @@ const atFront = el => { const c = el.closest('.sc'); return !c || c.classList.co
   addEventListener('hashchange', fromHash);
   addEventListener('popstate', fromHash);
   wide.addEventListener('change', () => go(cur, true));
-  addEventListener('resize', fit);
+  let wasW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === wasW) return; wasW = innerWidth; fit(); });   // a phone's address bar changes only the height
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); panels.forEach(p => ro.observe(p.firstElementChild)); }
   if (!fromHash()) go(0, true);
   addEventListener('load', () => { if (location.hash) fromHash(); });
@@ -357,42 +361,56 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   chaps.innerHTML = SCENES.map((s, i) => `<li><button type="button" data-i="${i}" aria-label="Scene ${i + 1}: ${s.title}" title="${s.title}"><b>${i + 1}</b><i class="bar"><u></u></i></button></li>`).join('');
   const btns = [...chaps.querySelectorAll('button')];
 
-  let t = 0, playing = false, last = 0, raf = 0, wait = 0, cur = -1;
+  let t = 0, playing = false, last = 0, timer = 0, wait = 0, cur = -1, fill = null;
+  // change the page only when something is different: this runs many times a second
+  const flip = (n, on) => { if (n.classList.contains('on') !== on) n.classList.toggle('on', on); };
   const setDrawn = (i, drawn) => evs[i].forEach(e => e.n.classList.toggle('on', drawn));
   function apply(tt) {
     let si = 0; starts.forEach((s, i) => { if (tt >= s) si = i; });
     const el = tt - starts[si];
-    if (si !== cur) {
+    const fresh = si !== cur;
+    if (fresh) {
       const left = cur; cur = si;
       layers.forEach((l, i) => { l.classList.toggle('on', i === si); if (i !== si && i !== left) setDrawn(i, i < si); });   // earlier scenes stay drawn, later ones blank
       if (left >= 0) setTimeout(() => { if (cur !== left) setDrawn(left, left < cur); }, 900);                            // the scene we just left finishes fading first
     }
-    evs[si].forEach(e => e.n.classList.toggle('on', el >= e.at && el < e.until));
+    evs[si].forEach(e => flip(e.n, el >= e.at && el < e.until));
+    if (!fresh) return;
     const snT = document.getElementById('snTime'), snS = document.getElementById('snStage'), snK = document.getElementById('snStep');
     if (snT && snT.textContent !== TIMES[si]) { snT.textContent = TIMES[si]; snS.textContent = SCENES[si].title + ' · ' + JIDS[si]; if (snK) snK.textContent = 'Step ' + (si + 1) + ' of ' + SCENES.length; }
     btns.forEach((b, i) => {
       if (i === si) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       b.classList.toggle('done', i < si);
-      b.querySelector('u').style.transform = 'scaleX(' + (i < si ? 1 : i === si ? Math.min(1, el / SCENES[i].d) : 0) + ')';
+      b.querySelector('u').style.transform = 'scaleX(' + (i < si ? 1 : 0) + ')';
     });
   }
-  function tick(ts) {
-    if (!playing) return;
-    t = Math.min(TOTAL, t + (ts - last) / 1000); last = ts; apply(t);
-    if (t >= TOTAL) { playing = false; wait = setTimeout(() => { t = 0; play(); }, 3500); return; }  // hold the last frame, then loop
-    raf = requestAnimationFrame(tick);
+  // the fill of the current step is one browser animation, not a style written on every frame
+  function pour(run) {
+    if (fill) fill.cancel();
+    const len = SCENES[cur].d * 1000;
+    fill = btns[cur].querySelector('u').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: len, fill: 'both' });
+    fill.currentTime = Math.min(len, (t - starts[cur]) * 1000);
+    if (!run) fill.pause();
   }
-  function play() { clearTimeout(wait); if (t >= TOTAL) t = 0; playing = true; last = performance.now(); raf = requestAnimationFrame(tick); }
-  function pause() { playing = false; clearTimeout(wait); cancelAnimationFrame(raf); }
+  function tick() {
+    if (!playing) return;
+    const ts = performance.now(), was = cur;
+    t = Math.min(TOTAL, t + (ts - last) / 1000); last = ts; apply(t);
+    if (cur !== was) pour(true);
+    if (t >= TOTAL) { playing = false; wait = setTimeout(() => { t = 0; play(); }, 3500); return; }  // hold the last frame, then loop
+    timer = setTimeout(tick, 80);
+  }
+  function play() { clearTimeout(wait); clearTimeout(timer); if (t >= TOTAL) t = 0; apply(t); pour(true); playing = true; last = performance.now(); timer = setTimeout(tick, 80); }
+  function pause() { playing = false; clearTimeout(wait); clearTimeout(timer); if (fill) fill.pause(); }
 
-  btns.forEach(b => b.addEventListener('click', () => { t = starts[+b.dataset.i]; apply(t); play(); }));
+  btns.forEach(b => b.addEventListener('click', () => { t = starts[+b.dataset.i]; play(); }));
   // start when scrolled into view, pause when out of view (stays still for reduced-motion users until a step is chosen)
   let seen = false;
   const sync = () => { if (!seen || !atFront(stage)) pause(); else if (!reduce && !playing) play(); };
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.4 }).observe(document.getElementById('vid'));
   document.addEventListener('ai-front', sync);
 
-  apply(7.9);   // poster frame: first scene, approved and fully drawn
+  apply(7.9); t = 7.9; pour(false); t = 0;   // poster frame: first scene, approved and fully drawn
 })();
 
 
@@ -409,8 +427,9 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   };
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(cards.length - 1); return; }
   show(-1);
-  let n = -1;
-  setInterval(() => { n = n >= cards.length + 1 ? -1 : n + 1; show(Math.min(n, cards.length - 1)); if (n < 0) show(-1); }, 2000);
+  let n = -1, seen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe(box);
+  setInterval(() => { if (!seen) return; n = n >= cards.length + 1 ? -1 : n + 1; show(Math.min(n, cards.length - 1)); if (n < 0) show(-1); }, 2000);
 })();
 
 /* ---------- AI Principles slider: tabs, arrows, swipe and keys. Without scripting every slide is simply shown in a stack ---------- */
@@ -564,7 +583,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     open();
     if (how) document.dispatchEvent(new CustomEvent('principle', { detail: 'op-5' }));
   };
-  dr.addEventListener('pointermove', e => { const r = dr.getBoundingClientRect(); dr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); dr.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+  dr.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = dr.getBoundingClientRect(); dr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); dr.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
@@ -584,25 +603,24 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
 })();
 
 /* The Excel plugin video. Like See it work, it plays silently while its card is in front; Play with Sound starts it again with the voice.
-   With reduced motion it waits for a click. The word beside it and the dots under it follow the film. */
+   With reduced motion it waits for a click. The word beside it and the thin line under it follow the film. */
 (function () {
   const film = document.getElementById('xlVideo');
   if (!film) return;
-  const sound = document.getElementById('xlSound'), word = document.getElementById('xlWord'), note = document.getElementById('xlNote'), box = document.getElementById('xlSteps');
+  const sound = document.getElementById('xlSound'), word = document.getElementById('xlWord'), note = document.getElementById('xlNote'), line = document.getElementById('xlLine');
   const PARTS = [[0, 'Pull', 'orders into the sheet'], [15.5, 'Check', 'rates, tax and totals'], [30, 'Draft', 'invoices in Books'], [36, 'Review', 'each one as a sheet'], [45.5, 'Submit', 'without leaving Excel'], [56.5, 'Approve', 'a person decides']], END = 71.5;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  box.innerHTML = PARTS.map((p, n) => `<li><button type="button" aria-label="Part ${n + 1}: ${p[1]}"><b>${n + 1}</b><span class="bar"><u></u></span></button></li>`).join('');
-  const dots = [...box.querySelectorAll('button')];
-  let at = -1, seen = false, stopped = false, touched = 0;
+  let at = -1, far = 0, seen = false, stopped = false, touched = 0;
 
   function follow() {
     const t = film.currentTime; let n = 0;
     PARTS.forEach((p, m) => { if (t >= p[0]) n = m; });
-    const to = n < PARTS.length - 1 ? PARTS[n + 1][0] : END;
-    dots[n].querySelector('u').style.transform = 'scaleX(' + Math.min(1, (t - PARTS[n][0]) / (to - PARTS[n][0])) + ')';
+    // the film reports its time about four times a second; the line glides between reports and jumps after a seek or a loop
+    const p = Math.min(1, t / (film.duration || END));
+    line.classList.toggle('jump', p < far || p - far > .02); far = p;
+    line.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     if (n === at) return;
     at = n; word.textContent = PARTS[n][1]; note.textContent = PARTS[n][2];
-    dots.forEach((d, m) => { d.classList.toggle('done', m < n); if (m === n) d.setAttribute('aria-current', 'true'); else { d.removeAttribute('aria-current'); d.querySelector('u').style.transform = ''; } });
   }
   const start = () => { const p = film.play(); if (p) p.catch(() => {}); };
   const hold = () => { if (!film.paused) film.pause(); };
@@ -618,9 +636,6 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   film.addEventListener('play', () => { stopped = false; });
   film.addEventListener('volumechange', () => { sound.style.visibility = film.muted ? '' : 'hidden'; });
   sound.addEventListener('click', () => { film.muted = false; film.volume = 1; film.currentTime = 0; start(); film.focus({ preventScroll: true }); });
-  dots.forEach((d, n) => d.addEventListener('click', () => { film.currentTime = PARTS[n][0] + .05; start(); follow(); }));
   document.addEventListener('ai-front', sync);
-  document.getElementById('aiTabs').addEventListener('click', () => setTimeout(sync));
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .35 }).observe(film);
-  new MutationObserver(sync).observe(document.getElementById('aiTrack'), { attributes: true, attributeFilter: ['inert'], subtree: true });
 })();

@@ -975,7 +975,8 @@ body.demo-max{overflow:hidden}
 .story .vid-stage .vs.ag{--ag-a:26%;grid-area:1/1;position:relative;inset:auto;display:flex;flex-direction:column;gap:14px;padding:20px 24px 16px;min-height:48cqw;isolation:isolate;overflow:hidden;
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .story .vid-stage .vs.ag.on{opacity:1;visibility:visible;transition:opacity .5s ease .25s}
-.vs.ag:not(.on) *{animation-play-state:paused}
+.vs.ag:not(.on) :is(*,.ag-st){animation-play-state:paused}
+.vs.ag:not(.on) *::before,.vs.ag:not(.on) *::after{animation:none!important}
 
 /* pastel mesh, a different pair of hues for each step */
 .ag-mesh{position:absolute;inset:-20%;z-index:-1;pointer-events:none;filter:blur(22px);
@@ -1038,8 +1039,11 @@ body.demo-max{overflow:hidden}
 .ag-rw{display:grid;align-items:center;min-height:31px;border-top:1px solid var(--border)}
 .ag-rw:first-child{border-top:0}
 .ag-rw>*{grid-area:1/1}
-.ag-rw .sk{height:9px;width:68%;border-radius:var(--r-xs);background:linear-gradient(90deg,var(--muted) 30%,color-mix(in srgb,var(--muted) 35%,var(--card)) 50%,var(--muted) 70%);background-size:220% 100%;animation:agShimmer 1.4s linear infinite}
-@keyframes agShimmer{to{background-position:-220% 0}}
+.ag-rw .sk{height:9px;width:68%;border-radius:var(--r-xs);background:var(--muted);position:relative;overflow:hidden}
+.ag-rw .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,color-mix(in srgb,var(--muted) 35%,var(--card)) 50%,transparent 80%);transform:translateX(-100%);animation:agShimmer 1.4s linear infinite}
+@keyframes agShimmer{to{transform:translateX(100%)}}
+/* placeholders and cursors that are not showing do not animate */
+.ag-rw .sk:not(.on)::after,.ag-st:not(.on)::after{animation:none}
 .ag-rv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(12px,2cqw,13.5px)}
 .ag-rv em{font-style:normal;color:var(--muted-fg);font-weight:500}
 .ag-rv b{font-weight:700;text-align:right;white-space:nowrap}
@@ -1092,7 +1096,7 @@ body.demo-max{overflow:hidden}
 .story .walk .caption{text-align:center;margin-top:12px}
 
 @media(prefers-reduced-motion:reduce){
-  .ag-mesh,.ag-orb::before,.ag-st,.ag-st::after,.ag-rw .sk{animation:none!important}
+  .ag-mesh,.ag-orb::before,.ag-st,.ag-st::after,.ag-rw .sk::after{animation:none!important}
   .vs.ag .ev,.vs.ag .ag-cur,.ag-tk,.ag-tk svg,.ag-it .lb,.story .walk-steps button{transition:none}
 }
 /* two-row floating bar on phones: leave room so the step label is not tucked behind it */
@@ -1798,6 +1802,9 @@ a.pchip{text-decoration:none}
 .xl .story-now{display:grid;gap:0;min-height:104px}
 .xl .story-now b{font-size:clamp(40px,4.4vw,60px)}
 .xl-film{position:relative}
+.xl-line{height:2px;margin:14px 2px 0;border-radius:var(--r-pill);overflow:hidden;background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.xl-line i{display:block;height:100%;background:var(--brand);opacity:.7;transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
+.xl-line i.jump{transition:none}
 .xl-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-xl);border:1px solid var(--glass-border);background:var(--card);box-shadow:var(--shadow-4)}
 .xl-film video:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .xl-sound{margin-top:20px}
@@ -1900,3 +1907,26 @@ a.pchip{text-decoration:none}
 .go.pr-move .h-o{animation:lock .9s ease calc(.4s + var(--i)*.4s) both}
 @keyframes lock{0%,20%{stroke:#5fb3c4;stroke-width:2}45%{stroke:var(--pink);stroke-width:6}100%{stroke:#5fb3c4;stroke-width:2}}
 @keyframes pr-plug{from{opacity:0;transform:translateX(-40px)}}
+
+/* ===== Smooth motion on phones and tablets (31/12/2026) =====
+   The look stays; the expensive ways of drawing it go. The hovering bars stay frosted, with a smaller blur. */
+@media(max-width:1179px){
+  /* the stack takes its new height at once, so the cards only move and are not laid out again on every frame */
+  .ai-track.stack{transition:none}
+  .sc{will-change:transform}
+  .sc-name{transition:opacity .3s ease}
+  .sc:is([data-d="4"],[data-d="5"]){visibility:hidden}
+  .sc.gone{visibility:hidden;transition:transform var(--move),opacity .35s ease 1.1s,visibility 0s 1.5s}
+  .stack.now .sc.gone{transition:none}
+  /* the status line wraps here, so it fades in instead of typing */
+  .vs.ag .ag-st.on{animation:none}
+  /* soft colour without a live blur: these are gradients already */
+  :is(#story,#excel)::before,.ag-mesh{filter:none}
+  .hero::before,.phero::before,.hero::after,.phero::after{filter:none;background:radial-gradient(closest-side,var(--glow),transparent)}
+  .hero::before,.phero::before{--glow:rgba(84,172,221,.4)}
+  .hero::after,.phero::after{--glow:rgba(58,213,138,.28)}
+  /* glass over a plain surface looks the same without the blur */
+  .ag-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--card) 92%,transparent)}
+  .hero-cards .hc{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255/.13)}
+  .nav,.subnav .wrap.subnav-in{-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7)}
+}

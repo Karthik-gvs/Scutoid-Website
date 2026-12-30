@@ -31,6 +31,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMegas()
 
 // Liquid-glass highlight follows the cursor
 document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;   // a finger scrolls: nothing to light up, and no work while the page moves
   const g = e.target.closest && e.target.closest('.glass,.subnav-in,.nav');
   if (!g) return;
   const r = g.getBoundingClientRect();
@@ -93,7 +94,8 @@ megas.forEach(item => {
       .observe(bar, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current'] });
     reveal(bar);
   });
-  window.addEventListener('resize', () => bars.forEach(reveal));
+  let wasW = innerWidth;
+  window.addEventListener('resize', () => { if (innerWidth === wasW) return; wasW = innerWidth; bars.forEach(reveal); });   // not when a phone's address bar hides
 })();
 
 /* Pause decorative loops while their section is off screen (audit M7) */
