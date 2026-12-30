@@ -956,8 +956,8 @@ body.demo-max{overflow:hidden}
 .home .section.alt{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--bg)),color-mix(in srgb,var(--purple) 6%,var(--bg)))}
 #commitment{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--brand) 6%,var(--bg)))}
 /* commitment cards: teal and purple identities */
-.story-ends .card:first-child{border-top:5px solid var(--brand);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--card)),var(--card) 55%)}
-.story-ends .card:last-child{border-top:5px solid var(--pink);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 9%,var(--card)),var(--card) 55%)}
+.story-ends .card:last-child{border-top:5px solid var(--brand);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--card)),var(--card) 55%)}
+.story-ends .card:first-child{border-top:5px solid var(--pink);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 9%,var(--card)),var(--card) 55%)}
 .story-vows>div{border-left:4px solid var(--brand);padding-left:14px}
 .story-vows>div:nth-child(2){border-left-color:var(--purple)}.story-vows>div:nth-child(3){border-left-color:var(--pink)}
 /* agents: one colour each */
@@ -1091,7 +1091,7 @@ body.demo-max{overflow:hidden}
 
 /* pastel glass tiles: a tint in the card's own colour and layered glass shapes in the corner */
 .home .story-ends .card,.home #agents .agent,.home #integrations .int,.home #capabilities .card{--tone:var(--brand);--gs:96px;--gx:24px;--gy:15px;position:relative;overflow:hidden;isolation:isolate}
-.home .story-ends .card:last-child{--tone:var(--pink)}
+.home .story-ends .card:first-child{--tone:var(--pink)}
 .home #agents .agent:nth-child(2){--tone:var(--purple)}.home #agents .agent:nth-child(3){--tone:var(--green)}.home #agents .agent:nth-child(4){--tone:var(--orange)}
 .home #agents .agent:nth-child(5){--tone:var(--pink)}.home #agents .agent:nth-child(6){--tone:var(--blue)}
 .home #integrations .int{--tone:var(--blue)}.home #integrations .int:nth-child(2){--tone:var(--green)}.home #integrations .int:nth-child(3){--tone:var(--orange)}.home #integrations .int:nth-child(4){--tone:var(--purple)}

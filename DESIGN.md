@@ -10,7 +10,7 @@ The look of this site, written down so every page stays the same. Values come fr
 - Name: Scutoid AI Labs, Scutoid Works, Scutoid Books, Scutoid Agents. Not OANI **(Karthik, 17 Dec 2026)**. Scutoid Space is not being built, so it does not appear on the site **(Karthik, 30 Dec 2026)**. The four AI Principles are 1 Real work, 2 Open about AI, 3 Built in, 4 People decide **(Karthik)**.
 
 ## Products and claims
-- Scutoid Works is the only product line. Books is its first release and leads every list: Books, Inventory, Procurement, PLM, MES, Quality, Project Management **(Karthik, 30 Dec 2026)**. The accounting product is Books, not Finance.
+- Scutoid Works is the only product line. Books is its first release and leads every list: Books, Inventory, Procurement, PLM, MES, Quality, Project Management **(Karthik, 30 Dec 2026)**. Where Books and Works sit side by side, Books is on the left and Works on the right **(Karthik, 30 Dec 2026)**. The accounting product is Books, not Finance.
 - Books content comes from the Books PRDs. India comes first.
 - AI drafts. A person posts, files and pays. Never say that Books makes a customer "compliant", and make no comparisons with competitors: name them only as systems people move from.
 
