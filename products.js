@@ -1,8 +1,8 @@
-/* Products page: application demo + suite switch (Scutoid Space turns the page dark) + secondary navigation */
+/* Products page: application demo + product cards and details + secondary navigation */
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 /* ---------- Application glimpse (illustrative data) ---------- */
-// Accents follow the design system: operations = teal, finance = pink (color-tokens.md, App accent tokens)
+// Accents follow the design system: operations = teal, Books = pink (color-tokens.md, App accent tokens)
 const TEAL = { brand: '#2DA2B5', dark: '#24818F', light: '#81C7D3', fg: '#0C0C0C' };
 const PINK = { brand: '#E84271', dark: '#C73660', light: '#F18EAA', fg: '#FFFFFF' };
 
@@ -102,8 +102,8 @@ const APPS = {
         find: [['ok', 'Final cost is recorded against the budget.']], next: 'No action needed.' }
     ]
   },
-  fin: {
-    label: 'Finance', logo: 'assets/2.Books.png', accent: PINK, crumb: 'Purchases', title: 'Bills', view: 'All Bills', newLabel: 'New Bill',
+  books: {
+    label: 'Books', logo: 'assets/2.Books.png', accent: PINK, crumb: 'Purchases', title: 'Bills', view: 'All Bills', newLabel: 'New Bill',
     kpis: [['Payables', '₹16,00,000.00', 'orange', null, '−4.1%', 'down', '12 bills due'], ['Receivables', '₹12,00,000.00', 'purple', null, '+8.2%', 'up', '7 overdue'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Bill', 'Supplier', 'Amount', 'Status', 'Due'],
     rows: [
@@ -120,54 +120,18 @@ const APPS = {
   }
 };
 
-// Scutoid Space: no accent is assigned in the style guide yet, so it uses the platform default (purple) — open decision.
-const PURPLE = { brand: '#9C2DB7', dark: '#7A2491', light: '#C481D4', fg: '#FFFFFF' };
-Object.assign(APPS, {
-  mcc: {
-    label: 'Mission Command Center', short: 'MCC', logo: 'assets/space-mcc.svg', accent: PURPLE, crumb: 'Operations', title: 'Passes', view: 'All Passes', newLabel: 'New Pass',
-    kpis: [['Passes today', '14', 'blue', null, '+2', 'up', 'across 3 ground stations'], ['Awaiting review', '3', 'orange', null, '+1', 'down', 'second operator'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
-    cols: ['Pass', 'Spacecraft', 'Ground station', 'Status', 'Start (UTC)'],
-    rows: [
-      { c: ['P-0412', 'SAT-1', 'Station A', ['Pending Review', 'orange'], '14:32'], facts: [['Duration', '9 min'], ['Sequence', 'CS-118']],
-        find: [['warn', 'Command sequence CS-118 has not been reviewed by a second operator.'], ['ok', 'Contact window is within the pass plan.']],
-        next: 'Send CS-118 for second-operator review before the pass starts.' },
-      { c: ['P-0413', 'SAT-2', 'Station B', ['Scheduled', 'blue'], '15:07'], facts: [['Duration', '11 min'], ['Sequence', 'CS-121']],
-        find: [['ok', 'Sequence reviewed and approved.'], ['ok', 'Ground station is available.']], next: 'No action needed.' },
-      { c: ['P-0409', 'SAT-1', 'Station C', ['Complete', 'green'], '11:48'], facts: [['Duration', '8 min'], ['Sequence', 'CS-115']],
-        find: [['ok', 'Operator log is complete.']], next: 'No action needed.' },
-      { c: ['P-0407', 'SAT-2', 'Station A', ['Cancelled', 'neutral'], '09:20'], facts: [['Duration', '10 min'], ['Sequence', 'CS-113']],
-        find: [['warn', 'Cancelled without a recorded reason.'], ['ok', 'No commands were sent.']], next: 'Record the reason for the cancellation.' }
-    ]
-  },
-  eo: {
-    label: 'Earth Observation', short: 'EO', logo: 'assets/space-eo.svg', accent: PURPLE, crumb: 'Data', title: 'Scenes', view: 'All Scenes', newLabel: 'New Order',
-    kpis: [['Scenes this week', '312', 'blue', null, '+8.4%', 'up', 'from 2 sensors'], ['Awaiting processing', '18', 'orange', null, '−4', 'up', 'oldest 2 hours'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
-    cols: ['Scene', 'Area', 'Sensor', 'Status', 'Captured (UTC)'],
-    rows: [
-      { c: ['SC-88104', 'Coastal region 4', 'Optical', ['Processed', 'green'], '10/11/2026 06:12'], facts: [['Cloud cover', '6%'], ['Resolution', '3 m']],
-        find: [['warn', 'Licence and usage terms are not recorded for this scene.'], ['ok', 'Source acquisition is traced.']],
-        next: 'Record the licence terms, then release the scene to users.' },
-      { c: ['SC-88101', 'Farmland block 12', 'Optical', ['Processing', 'orange'], '10/11/2026 05:40'], facts: [['Cloud cover', '22%'], ['Resolution', '3 m']],
-        find: [['ok', 'Source acquisition is traced.'], ['ok', 'Licence terms are recorded.']], next: 'No action needed.' },
-      { c: ['SC-88097', 'River basin 7', 'Radar', ['Delivered', 'teal'], '09/11/2026 21:03'], facts: [['Cloud cover', 'Not applicable'], ['Resolution', '10 m']],
-        find: [['ok', 'Delivered with provenance record.']], next: 'No action needed.' },
-      { c: ['SC-88090', 'Industrial zone 2', 'Optical', ['Quality Hold', 'red'], '09/11/2026 06:25'], facts: [['Cloud cover', '71%'], ['Resolution', '3 m']],
-        find: [['warn', 'Cloud cover is above the product threshold.'], ['ok', 'Hold is recorded with a reason.']], next: 'Reject the scene or request a new capture.' }
-    ]
-  }
-});
-const SUITES = { works: ['inv', 'pro', 'plm', 'mes', 'qua', 'pm', 'fin'], space: ['mcc', 'eo'] };
-let suite = 'works';
+// Books is the first release, so it leads every list
+const KEYS = ['books', 'inv', 'pro', 'plm', 'mes', 'qua', 'pm'];
 
 const app = $('app'), rail = $('rail'), tbody = $('tbody'), thead = $('thead'), qv = $('qv'), drawer = $('drawer'), ov = $('ov'), toastEl = $('toast');
-let current = 'plm', selected = null, clickTimer = null, toastTimer = null;
+let current = KEYS[0], selected = null, clickTimer = null, toastTimer = null;
 
 const icon = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
 const badge = ([t, tone]) => `<span class="badge ${tone}${tone === 'outline' ? '' : ' dot'}">${t}</span>`;
 
 function buildRail() {
   rail.innerHTML = `<img class="mark" src="assets/Scutoid_Mark_Vector.svg" alt="Scutoid">` +
-    SUITES[suite].map(k => { const a = APPS[k]; return `<button data-app="${k}" aria-label="${a.label}" title="${a.label}"><img src="${a.logo}" alt=""><span>${a.label}</span></button>`; }).join('');
+    KEYS.map(k => { const a = APPS[k]; return `<button data-app="${k}" aria-label="${a.label}" title="${a.label}"><img src="${a.logo}" alt=""><span>${a.label}</span></button>`; }).join('');
   rail.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { render(b.dataset.app); demoStep(2); }));
 }
 
@@ -255,7 +219,7 @@ function toast(text, ok) {
 /* ---------- Product detail + secondary navigation ---------- */
 const PD = {
   inv: { tag: 'A stock figure you can trust.',
-    overview: 'Inventory gives you multi-location stock with bins, lots and serials, material planning, valuation and the statutory documents for every movement, all from one record. It is part of the first offer, so quotes read its stock and costs and Procurement buys from its shortages.',
+    overview: 'Inventory gives you multi-location stock with bins, lots and serials, material planning, valuation and the statutory documents for every movement, all from one record. Quotes read its stock and costs, and Procurement buys from its shortages.',
     points: ['Lots, serials and bins by barcode, including reels, cut tape and moisture-sensitive parts', 'Material planning, kitting, build orders and despatch', 'Valuation by first-in-first-out or weighted average, with landed cost', 'Job work out and back, with the GST job-work return', 'The Planning Agent (planned): turns each planning run into a drafted plan for a planner to approve'],
     uses: [['Know what you have', 'See stock by location, lot and serial, and what is held for a customer or a job worker.'], ['Plan material on live stock', 'See shortages, build orders and what is clear to build, with the reasons explained.'], ['Track job work both ways', 'Follow goods out to a job worker, reconcile what comes back and keep customer-owned stock separate.']],
     faqs: [['Can I start with Inventory alone?', 'Yes. Every product is complete on its own and shares one data model, so you can add the others later without moving data.'], ['What does the Planning Agent do?', 'It is planned to group planning exceptions, explain them and draft a plan. A planner approves it. The agent suggests, drafts and checks; people decide.'], ['Does it cover job work?', 'Yes. Goods out and back are tracked against a challan, and the job-work return is generated from the record.']] },
@@ -263,7 +227,7 @@ const PD = {
     overview: 'Procurement runs requests, supplier quotes, purchase orders, receipts and supplier records on the same record as your quotes and stock. Bills are matched to the order and receipt before payment.',
     points: ['Requisition to quote request to purchase order, with acknowledgements', 'Supplier onboarding with GSTIN, PAN, Udyam and bank details', 'Three-way match of order, receipt and bill, and the legal payment limit for small suppliers', 'Import papers and duty held in landed cost', 'The Purchase Agent (planned): finds shortages, compares quotes and drafts purchase orders for approval'],
     uses: [['Buy from the shortage list', 'Raise purchase orders for what the build needs, from the parts list and the plan.'], ['Compare quotes side by side', 'Put supplier quotes next to each other before you order.'], ['Match before you pay', 'Catch differences between order, receipt and bill before a bill is approved.']],
-    faqs: [['Is Procurement part of the first offer?', 'Yes. Quoting, Inventory and Procurement together are the first offer, quote-to-build, because a wrong price or a missing part costs cash first.'], ['What does the Purchase Agent do?', 'It is planned to find shortages, compare quotes and draft purchase orders. A person approves every order.'], ['Can I connect it to my accounting software?', 'Yes. The accounting connector is included in every plan. Connectors for Tally, Zoho Books, QuickBooks and Xero are planned.']] },
+    faqs: [['Is Procurement available now?', 'Not yet. It is in development. Scutoid Books is the first release of Scutoid Works, and the other products follow it.'], ['What does the Purchase Agent do?', 'It is planned to find shortages, compare quotes and draft purchase orders. A person approves every order.'], ['Does it work with my accounts?', 'It is designed to post to Scutoid Books, so an approved bill needs no second entry.']] },
   plm: { tag: 'Design and change.',
     overview: 'PLM gives you one controlled product record, released right first time. Engineering changes show their effect on live stock, open orders and work in progress before anyone approves them.',
     points: ['Controlled items and multi-level parts lists with revisions and where-used', 'Engineering change, with impact shown before approval', 'Approved manufacturer and source lists, and compliance records', 'A vault for design files, with CAD connectors', 'First-article packs and new product introduction checklists'],
@@ -283,37 +247,25 @@ const PD = {
     overview: 'Project Management runs the work that does not fit one order, such as a new product, a machine built to order or a new line, on the same record as your quotes, purchases, stock and builds. Cost arrives as it happens, not at month end.',
     points: ['Tasks, dependencies, milestones and stage gates', 'Templates for new product introduction, plant set-up and engineer-to-order work', 'Budget against commitments against actual cost, from orders, time and work orders', 'Weekly timesheets and billing milestones', 'A simple portfolio list across projects'],
     uses: [['See cost the moment it commits', 'A purchase order, a receipt or approved time shows against the project budget straight away.'], ['Run a new product launch', 'Use a template with stage gates, then link tasks to real work.'], ['Bill on milestones', 'Raise invoices when a milestone is reached.']],
-    faqs: [['Is it a general task tool?', 'It is built for manufacturers, so projects link to the orders, purchases, stock and builds behind them.'], ['Do I need it for every order?', 'No. Use it where an order is a project. Ordinary orders run without it.'], ['Does it post to the books?', 'Billing and cost go to Scutoid Finance, or to your own accounting software through the connector.']] },
-  fin: { tag: 'Accounting and finance for makers.',
-    overview: 'Finance is the finance department for a manufacturer: accounting, cash and close, on the same record as your orders, receipts, bills and stock. Your finance team chooses the ledger of record: Scutoid’s own ledger, or your existing accounting system.',
-    points: ['Payables, receivables, collections and the cash position', 'India: GST, e-invoicing, TDS and the legal payment limit for small suppliers', 'Fixed assets, cost accounting, budgets and period close', 'Sister companies under one owner, with a combined view', 'One licence and one price, whichever ledger you choose'],
-    uses: [['Close the period with a checklist', 'See what blocks the close and who owns it. Stock, work in progress and bills arrive from source.'], ['Reconcile tax and bank', 'Compare returns and bank lines with your books and see the differences.'], ['Run a group of companies', 'Pair the sales between your companies and see one combined view.']],
-    faqs: [['Can I keep my accounting software?', 'Yes. In every market you can keep your own system and send it the data through the connector, which is included. Nothing is e-invoiced twice.'], ['When can the Scutoid ledger be used?', 'A ledger goes live in a market only after that market’s accountants have signed off its Finance pack, and a company moves at the start of a period with its accountant’s approval.'], ['Is the AI tax advice?', 'No. Nothing is filed or posted without a person’s approval, and it is not legal or tax advice.']] },
-  mcc: { tag: 'Plan, command and monitor missions.',
-    overview: 'Mission Command Center is where operators plan contact windows, send commands and monitor spacecraft. It is in design, and details may change.',
-    points: ['Pass and contact-window planning', 'Command sequences with review', 'Operator log for every action', 'Compliance AI (planned): checks sequences against mission rules and flags passes that need a second operator'],
-    uses: [['Plan contact windows', 'See upcoming passes across ground stations.'], ['Review command sequences', 'Get a second operator’s review before commands go out.'], ['Keep an operator log', 'Record every action with who, what and when.']],
-    faqs: [['Is Mission Command Center available?', 'Not yet. It is in design, and what is shown here may change.'], ['What will Compliance AI do here?', 'It is planned to check command sequences against mission rules and explain what it finds. Operators stay in control.'], ['Why does Scutoid Space use dark mode?', 'Scutoid Space screens are designed in dark mode.']] },
-  eo: { tag: 'Turn imagery and data into decisions.',
-    overview: 'Earth Observation turns satellite imagery and sensor data into results your teams can act on, with a record of where every data product came from. It is in design, and details may change.',
-    points: ['Scene catalogue and processing status', 'Provenance for every data product', 'Quality checks such as cloud cover', 'Compliance AI (planned): flags scenes with missing licence or usage terms'],
-    uses: [['Find the right scene', 'Search scenes by area, sensor and capture time.'], ['Prove where data came from', 'Keep a source record for each product you deliver.'], ['Hold poor-quality scenes', 'Stop scenes above a cloud-cover limit from reaching users.']],
-    faqs: [['Is Earth Observation available?', 'Not yet. It is in design, and what is shown here may change.'], ['What will Compliance AI do here?', 'It is planned to flag scenes with missing licence or usage terms and to explain each result with a link to its source data.'], ['Can I use it with Mission Command Center?', 'The two products are designed to work alone or together.']] }
+    faqs: [['Is it a general task tool?', 'It is built for manufacturers, so projects link to the orders, purchases, stock and builds behind them.'], ['Do I need it for every order?', 'No. Use it where an order is a project. Ordinary orders run without it.'], ['Does it post to the books?', 'Billing and cost are designed to post to Scutoid Books.']] },
+  books: { tag: 'We prepare the books. You make the calls.',
+    overview: 'Books is accounting, tax and close on one ledger, and the first release of Scutoid Works. It starts with India. Your team can do the work with AI help (Assisted), or let Scutoid prepare it for approval (Delegated). Either way a person posts, files and pays. As the other Works products arrive, their orders, receipts and stock are designed to post to the same books.',
+    points: ['Quotes, invoices, bills, expenses, receipts and payments', 'Bank feeds and statements, matched and reconciled', 'GST, e-invoices, e-way bills and TDS, with returns prepared for you to file', 'Stock, fixed assets and India payroll on the same ledger', 'Month-end close, financial statements, budgets and a cash-flow forecast', 'A free workspace for accountants, with each client’s consent', 'A phone app for approvals, and for capturing receipts even when offline', 'English, Hindi and other Indian languages, on screen and on documents'],
+    uses: [['Clear the bill inbox', 'Bills arrive by email, upload or phone and become drafts with the supplier, account and tax filled in. Possible duplicates are held for you to check.'], ['Prepare the GST return', 'Books builds the return from your entries, matches your bills to the portal’s records and explains each difference. A named person files it.'], ['Close the month', 'Accruals, depreciation and checks are drafted as one pack. You review the exceptions, then close the period.']],
+    faqs: [['Is Books available now?', 'Not yet. It is in development, and it is the first release of Scutoid Works. India comes first.'], ['Can I move from Tally or another system?', 'That is planned for the first release, from Tally, Busy, Marg, Zoho Books, QuickBooks Online, Xero and spreadsheets. Your opening figures are compared with your old trial balance before you go live, and you can rehearse the move first.'], ['Does Books file returns or make payments by itself?', 'No. AI only drafts. A named person files every return and releases every payment, and Books never holds your money.'], ['Can my accountant work in it?', 'Yes. You give your accountant access to your books, choose what they can do and can end it at any time. Accountants are not charged for their workspace.'], ['Is the AI tax advice?', 'No. Books prepares from your records and the rules it holds. Judgement stays with you and your accountant.']] }
 };
 let activeP = null;
 const goTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
 document.querySelectorAll('#snTop button').forEach(b => b.addEventListener('click', () => goTo(b.dataset.go)));
 
 function buildProducts() {
-  const keys = SUITES[suite], space = suite === 'space';
-  document.getElementById('snSuite').textContent = space ? 'Scutoid Space' : 'Scutoid Works';
   const sp = document.getElementById('snProducts');
-  sp.innerHTML = keys.map(k => `<button type="button" data-p="${k}">${APPS[k].label}</button>`).join('');
+  sp.innerHTML = KEYS.map(k => `<button type="button" data-p="${k}">${APPS[k].label}</button>`).join('');
   sp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => goTo('p-' + b.dataset.p)));
-  document.getElementById('pdetail').innerHTML = keys.map(k => {
+  document.getElementById('pdetail').innerHTML = KEYS.map(k => {
     const a = APPS[k], d = PD[k];
     return `<article class="pblock" id="p-${k}" data-p="${k}">
-      <header class="phead"><img src="${a.logo}" alt="" width="56" height="56"><div><h3>${a.label}</h3><p>${d.tag}</p></div>${space ? '<span class="badge neutral dot">In design</span>' : ''}</header>
+      <header class="phead"><img src="${a.logo}" alt="" width="56" height="56"><div><h3>${a.label}</h3><p>${d.tag}</p></div>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</header>
       <section id="p-${k}-overview" data-sec="overview"><h4>Overview</h4><div class="ov"><p>${d.overview}</p><ul class="ticks">${d.points.map(x => `<li>${x}</li>`).join('')}</ul></div></section>
       <section id="p-${k}-uses" data-sec="uses"><h4>Business uses</h4><div class="grid3">${d.uses.map(([t, x]) => `<article class="card pad"><h3>${t}</h3><p>${x}</p></article>`).join('')}</div></section>
       <section id="p-${k}-faq" data-sec="faq"><h4>FAQs</h4>${d.faqs.map(([q, x]) => `<details class="faq"><summary>${q}</summary><p>${x}</p></details>`).join('')}</section>
@@ -333,7 +285,7 @@ function updateSpy() {
   const sub = document.getElementById('snSub'); sub.hidden = top !== 'products';
   if (top !== 'products') { activeP = null; return; }
   const blocks = [...document.querySelectorAll('.pblock')]; let cur = null;
-  blocks.forEach(b => { const r = b.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = b; });
+  blocks.forEach(b => { const r = b.getBoundingClientRect(); if (r.top <= line + 70 && r.bottom > line + 70) cur = b; });
   const key = cur ? cur.dataset.p : null;
   mark('#snProducts button', 'p', key);
   if (key !== activeP) {
@@ -347,44 +299,30 @@ window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; r
 
 
 
-/* ---------- Suite hero, flow and cards ---------- */
-const ACC = { plm: '#2DA2B5', mes: '#2DA2B5', pro: '#2DA2B5', inv: '#2DA2B5', qua: '#2DA2B5', pm: '#2DA2B5', fin: '#E84271', mcc: '#9C2DB7', eo: '#9C2DB7' };
-const ART = {
-  mcc: '<svg viewBox="0 0 400 200"><ellipse cx="200" cy="100" rx="170" ry="62" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 6"/><ellipse cx="200" cy="100" rx="110" ry="40" fill="none" stroke="currentColor" stroke-opacity=".6" transform="rotate(-18 200 100)"/><circle cx="200" cy="100" r="30" fill="currentColor" fill-opacity=".18" stroke="currentColor"/><circle cx="296" cy="64" r="6" fill="currentColor"/><circle cx="96" cy="142" r="4" fill="currentColor" fill-opacity=".7"/></svg>',
-  eo: '<svg viewBox="0 0 400 200"><g fill="none" stroke="currentColor" stroke-opacity=".3"><path d="M0 50h400M0 100h400M0 150h400M80 0v200M160 0v200M240 0v200M320 0v200"/></g><path d="M60 190 150 10h90l-90 180z" fill="currentColor" fill-opacity=".16" stroke="currentColor"/><path d="M250 190 330 40h50l-80 150z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".6"/></svg>'
+/* ---------- Hero, flow and cards ---------- */
+const ACC = { plm: '#2DA2B5', mes: '#2DA2B5', pro: '#2DA2B5', inv: '#2DA2B5', qua: '#2DA2B5', pm: '#2DA2B5', books: '#E84271' };
+const META = {
+  title: 'Scutoid Works', tag: 'Seven products · Six agents · One record',
+  lead: 'AI-native operations software for small and mid-size manufacturers. It runs the whole business on one record, from design to accounting, with local compliance built in. Scutoid Books is the first release. Each team decides how much of the work AI does, and people make every decision.',
+  flowTitle: 'One record, from first quote to final payment.', flowSub: 'Quote, design, plan, buy, make, deliver and account, with projects, quality and traceability running through every step. Books, at the end of the line, is being released first. Each product works alone; used together they share one data model, so nothing is typed twice.',
+  flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['books', 'Account', 'Cash, tax and close. First release']],
+  cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive, without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
-const SUITE_META = {
-  works: {
-    title: 'Scutoid Works', tag: 'Seven products · Six agents · One record',
-    lead: 'The connected operations platform for discrete manufacturers. It runs the whole business on one record, from first quote to final payment, with local compliance built in. Each team decides how much of the work AI does, and people make every decision.',
-    flowTitle: 'One record, from first quote to final payment.', flowSub: 'Quote, design, plan, buy, make, deliver and account, with projects, quality and traceability running through every step. Each product works alone; used together they share one data model, so nothing is typed twice.',
-    flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['fin', 'Account', 'Cash, tax and close']],
-    cardsTitle: 'Seven products. Sold alone or together.', cardsSub: 'Add a product at any time without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation for every customer. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
-  },
-  space: {
-    title: 'Scutoid Space', tag: 'Mission operations · Earth observation',
-    lead: 'Two products for space operations. Plan and command missions, then turn what your spacecraft capture into decisions, with Compliance AI checking the work and explaining what it finds.',
-    flowTitle: 'From the first pass to the final product.', flowSub: 'Mission Command Center and Earth Observation are designed to work alone or together. Both are in design and may change.',
-    flow: [['mcc', 'Plan', 'Contact windows and passes'], ['mcc', 'Command', 'Sequences with review'], ['eo', 'Observe', 'Scenes and sensors'], ['eo', 'Deliver', 'Data products with provenance']],
-    cardsTitle: 'Two products. In design.', cardsSub: 'Scutoid Space screens use dark mode. Product details may change. The same AI Principles apply: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to an operator.'
-  }
-};
-function renderSuite() {
-  const m = SUITE_META[suite], keys = SUITES[suite], space = suite === 'space';
+function renderPage() {
+  const m = META;
   $('phTitle').textContent = m.title; $('phTag').textContent = m.tag; $('phLead').textContent = m.lead;
   $('flowTitle').textContent = m.flowTitle; $('flowSub').textContent = m.flowSub;
   $('pcTitle').textContent = m.cardsTitle; $('pcSub').textContent = m.cardsSub;
-  $('pChips').innerHTML = keys.map(k => `<button type="button" class="pchip" data-p="${k}"><img src="${APPS[k].logo}" alt="">${APPS[k].label}</button>`).join('');
+  $('pChips').innerHTML = KEYS.map(k => `<button type="button" class="pchip" data-p="${k}"><img src="${APPS[k].logo}" alt="">${APPS[k].label}</button>`).join('');
   const fl = $('pFlow'); fl.style.setProperty('--n', m.flow.length);
   fl.innerHTML = m.flow.map(([k, step, d], i) => `<li><div class="node" style="--acc:${ACC[k]}"><img src="${APPS[k].logo}" alt=""></div><span class="step">Step ${i + 1}</span><b>${step}</b><small>${d}</small></li>`).join('');
-  $('pCards').innerHTML = keys.map(k => {
+  $('pCards').innerHTML = KEYS.map(k => {
     const d = PD[k], a = APPS[k];
-    const top = space ? `<div class="pcard-top art" aria-hidden="true">${ART[k]}</div>` : `<div class="pcard-top"></div>`;
-    return `<article class="card pcard" style="--acc:${ACC[k]}">${top}
+    return `<article class="card pcard" style="--acc:${ACC[k]}"><div class="pcard-top"></div>
       <img class="pcard-logo" src="${a.logo}" alt="" width="56" height="56">
       <div class="pcard-body"><h3>${a.label}</h3><p class="ptag">${d.tag}</p>
         <ul class="ticks tight">${d.points.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul>
-        <div class="pcard-foot"><span class="badge ${space ? 'neutral' : 'purple'} dot">${space ? 'In design' : 'In development'}</span><button type="button" class="inline" data-p="${k}">Explore overview</button></div></div></article>`;
+        <div class="pcard-foot"><span class="badge ${k === 'books' ? 'pink' : 'purple'} dot">${k === 'books' ? 'First release' : 'In development'}</span><button type="button" class="inline" data-p="${k}">Explore overview</button></div></div></article>`;
   }).join('');
   document.querySelectorAll('#pChips [data-p], #pCards [data-p]').forEach(b => b.addEventListener('click', () => goTo('p-' + b.dataset.p)));
 }
@@ -416,37 +354,22 @@ function setMax(on) {
 $('demoMax').addEventListener('click', () => setMax(!document.querySelector('.frame.max')));
 $('demoReset').addEventListener('click', () => { closeDrawer(); render(current); demoStep(2); });
 
-/* Theme: light by default. Scutoid Space turns the whole page dark. */
+/* Theme: the application preview can switch between light and dark */
 function setAppMode(m) {
   app.classList.toggle('dark', m === 'dark');
   $('modeBtn').innerHTML = icon(m === 'dark' ? 'sun' : 'moon');
 }
 $('modeBtn').addEventListener('click', () => {
-  if (suite === 'space') return toast('Scutoid Space screens always use dark mode.');
   setAppMode(app.classList.contains('dark') ? 'light' : 'dark');
 });
 $('newBtn').addEventListener('click', () => toast('New records open in a form drawer.'));
 
-function setSuite(next, product) {
-  suite = next;
-  const space = next === 'space';
-  root.dataset.theme = space ? 'dark' : 'light';
-  ['brand', 'brand-dark', 'brand-light', 'brand-fg'].forEach(v => root.style.removeProperty('--' + v));
-  if (space) {
-    root.style.setProperty('--brand', PURPLE.brand); root.style.setProperty('--brand-dark', PURPLE.dark);
-    root.style.setProperty('--brand-light', PURPLE.light); root.style.setProperty('--brand-fg', PURPLE.fg);
-  }
-  setAppMode(space ? 'dark' : 'light');
-  document.querySelectorAll('[data-suite-btn]').forEach(b => b.setAttribute('aria-selected', b.dataset.suiteBtn === next));
-  closeDrawer(); buildRail(); render(SUITES[next][0]); renderSuite(); buildProducts(); demoStep(2);
-  if (product) setTimeout(() => goTo('p-' + product), 60);
-}
-document.querySelectorAll('[data-suite-btn]').forEach(b => b.addEventListener('click', () => setSuite(b.dataset.suiteBtn)));
-
-const qs = new URLSearchParams(location.search);
-const startSuite = qs.get('suite') === 'space' ? 'space' : 'works';
-const startProduct = SUITES[startSuite].includes(qs.get('p')) ? qs.get('p') : null;
-setSuite(startSuite, startProduct);
+setAppMode('light');
+buildRail(); render(KEYS[0]); renderPage(); buildProducts(); demoStep(2);
+// ?p=books opens a product. Older links used p=fin for Finance, now Books.
+const wantP = new URLSearchParams(location.search).get('p');
+const startProduct = wantP === 'fin' ? 'books' : wantP;
+if (KEYS.includes(startProduct)) setTimeout(() => goTo('p-' + startProduct), 60);
 
 /* ---------- Product cards move sideways as the page scrolls (wide screens, motion allowed) ----------
    The row is pinned below the bars; each pixel scrolled down moves it one pixel left.
