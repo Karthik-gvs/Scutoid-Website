@@ -53,6 +53,7 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 - Hover never changes a shadow. Animate only transform, opacity and colour, never width or height. Backgrounds do not drift.
 - Name the properties in `transition`; never `transition: all` or a bare duration.
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
+- Native AI on the home page **(Karthik, 30 Dec 2026)**: its six sections sit side by side under the floating bar, to keep the page short. The agents section holds still while its cards turn like a fan, one card per step, then the row moves on; with reduced motion the cards are a flat grid. Tabs, arrows, a swipe or the arrow keys move between them; the mouse wheel still scrolls the page. Keep every panel short enough to read in about one screen on a laptop.
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
 
 ## Works pricing

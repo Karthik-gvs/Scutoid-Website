@@ -1526,18 +1526,6 @@ body.demo-max{overflow:hidden}
   button,a,[role=button]{touch-action:manipulation}
 }
 
-/* ===== Scutoid Agents: a deck of cards that stack as you scroll (home) =====
-   JS adds .deck-on only when motion is allowed; otherwise the flat grid stays. */
-#agents .deck-on{display:block;padding-bottom:24px}
-#agents .deck-on .agent{position:sticky;top:calc(var(--deck-top,140px) + var(--i,0) * 14px);margin:0 0 24px;transform-origin:50% 0;box-shadow:0 1px 0 rgb(255 255 255/.6) inset,var(--shadow-3)}
-#agents .deck-on .agent:last-child{margin-bottom:0}
-#agents .deck-on .agent:hover{transform:none}
-@media(min-width:1001px){
-  #agents .wrap:has(.deck-on){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-  #agents .wrap:has(.deck-on)>.head{position:sticky;top:var(--deck-top,140px);margin-bottom:0}
-  #agents .deck-on .agent{min-height:220px}
-}
-
 /* Top menu keeps one line now that it has a Pricing link */
 .menu>a,.menu-btn,.logo-tag{white-space:nowrap}
 @media(min-width:1001px) and (max-width:1180px){.nav-in{gap:16px}.menu>a,.menu-btn{padding:8px 8px}}
@@ -1597,3 +1585,45 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 /* phones: 16px fields, so iOS does not zoom in when one is tapped */
 @media(pointer:coarse){.form input,.wf textarea,.login-card .fld input{font-size:16px}}
 @media(max-width:360px){.about-tabs button{padding:8px 12px;font-size:13px;white-space:nowrap}}
+
+/* ===== Native AI: six panels side by side under the floating bar (home) ===== */
+.ai-track{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto}
+.ai-track::-webkit-scrollbar{display:none}
+.ai-track:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.ai-track>.section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:-68px;display:flex;flex-direction:column;justify-content:center;padding:104px 0 48px}
+.ai-track>.section>.wrap{width:100%}
+.ai-track .head{margin-bottom:28px}
+.ai-track #modes .card.pad.big{padding:24px}
+.ai-track #modes .int-points{margin-top:24px;gap:18px 28px}
+/* the agent cards: a hand of cards that turns as the row moves; a flat grid without JS or with reduced motion */
+.ai-track>#agents.fan-on{--step:34%;position:relative;flex-basis:calc(100% + 5*var(--step));scroll-snap-align:none;align-items:flex-start;justify-content:flex-start;padding-bottom:0}
+.ai-track>.fan-on>.wrap{position:sticky;left:0;width:var(--view,100vw);max-width:none;margin:0;padding-inline:max(24px,calc((var(--view,100vw) - 1152px)/2));flex:1 0 auto;padding-bottom:40px;contain:paint}
+.fan-stop{position:absolute;top:0;left:calc(var(--n)*(100% - var(--view,100vw))/5);width:1px;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.fan-on .grid3{display:grid;grid-template-columns:1fr;justify-items:center;padding-top:8px;height:430px}
+.ai-track .fan-on .agent{grid-area:1/1;width:min(310px,76vw);height:350px;margin:0;display:flex;flex-direction:column;transform-origin:50% 1240px;transition:none;box-shadow:var(--shadow-3);cursor:pointer;will-change:transform}
+.fan-on .agent .steps-mini{margin-top:auto}
+#aiNav .wrap.subnav-in{background:color-mix(in srgb,var(--card) 92%,transparent)} /* readable over the navy panel */
+.ai-arrow{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--card);color:var(--fg);cursor:pointer;
+  transition:background-color var(--d-fast) ease,opacity var(--d-fast) ease,transform var(--d-press) var(--ease-out)}
+.ai-arrow .i{width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
+.ai-arrow .i.prev{transform:translateX(2px) rotate(-135deg)}
+.ai-arrow:hover{background:color-mix(in srgb,var(--brand) 16%,var(--card))}
+.ai-arrow:active{transform:scale(.97)}
+.ai-arrow[aria-disabled=true]{opacity:.4;cursor:default}
+.ai-arrow:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:1000px){
+  .ai-track{align-items:flex-start}
+  .ai-track>.section{overflow:clip;box-sizing:border-box}
+  .ai-track>.section{padding:136px 0 48px}
+  .ai-track>#agents.fan-on{padding-bottom:0}
+  #aiNav .subnav-in{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+  #aiNav .subnav-suite{grid-area:1/2;text-align:center}
+  #aiNav #aiPrev{grid-area:1/1}#aiNav #aiNext{grid-area:1/3}
+  #aiNav .sn-products{grid-area:2/1/3/4}
+  .ai-arrow{width:44px;height:44px}
+}
+@media(max-width:620px){
+  .ai-track>#agents.fan-on{--step:50%}
+  .ai-track .fan-on .agent{width:max(230px,66vw);transform-origin:50% 940px}
+}
+@media(max-width:360px){.fan-on .grid3{height:480px}.ai-track .fan-on .agent{height:400px}}

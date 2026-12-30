@@ -167,16 +167,21 @@
 <div class="subnav flush" id="aiNav">
   <div class="wrap subnav-in">
     <span class="subnav-suite">Native AI</span>
+    <button type="button" class="ai-arrow" id="aiPrev" aria-label="Previous"><span class="i prev" aria-hidden="true"></span></button>
     <nav class="sn-products" id="aiTabs" aria-label="Sections">
+      <button type="button" data-t="story">See it work</button>
       <button type="button" data-t="modes">Assisted and Delegated</button>
       <button type="button" data-t="capabilities">Compliance AI</button>
       <button type="button" data-t="agents">Agents</button>
       <button type="button" data-t="workflows">Workflows</button>
       <button type="button" data-t="how">How it works</button>
     </nav>
+    <button type="button" class="ai-arrow" id="aiNext" aria-label="Next"><span class="i next" aria-hidden="true"></span></button>
   </div>
 </div>
 
+<!-- The six sections below sit side by side: tabs, arrows, swipe or arrow keys move between them, and the agent cards turn like a fan on the way (home.js) -->
+<div class="ai-track" id="aiTrack" role="region" aria-label="Native AI sections, side by side" tabindex="0">
 <!-- SEE IT WORK -->
 <section class="section alt story" id="story">
   <div class="wrap story-split">
@@ -297,6 +302,7 @@
     </ol>
   </div>
 </section>
+</div>
 </div>
 
 <!-- INTEGRATIONS -->
