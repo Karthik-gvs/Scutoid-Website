@@ -1,4 +1,4 @@
-/* Products page: application demo + product cards and details + secondary navigation */
+/* Products page: application demo, product cards and secondary navigation. Loads after product-data.js */
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 /* ---------- Application glimpse (illustrative data) ---------- */
@@ -120,9 +120,6 @@ const APPS = {
   }
 };
 
-// Books is the first release, so it leads every list
-const KEYS = ['books', 'inv', 'pro', 'plm', 'mes', 'qua', 'pm'];
-
 const app = $('app'), rail = $('rail'), tbody = $('tbody'), thead = $('thead'), qv = $('qv'), drawer = $('drawer'), ov = $('ov'), toastEl = $('toast');
 let current = KEYS[0], selected = null, clickTimer = null, toastTimer = null;
 
@@ -216,63 +213,9 @@ function toast(text, ok) {
 }
 
 
-/* ---------- Product detail + secondary navigation ---------- */
-const PD = {
-  inv: { tag: 'A stock figure you can trust.',
-    overview: 'Inventory gives you multi-location stock with bins, lots and serials, material planning, valuation and the statutory documents for every movement, all from one record. Quotes read its stock and costs, and Procurement buys from its shortages.',
-    points: ['Lots, serials and bins by barcode, including reels, cut tape and moisture-sensitive parts', 'Material planning, kitting, build orders and despatch', 'Valuation by first-in-first-out or weighted average, with landed cost', 'Job work out and back, with the GST job-work return', 'The Planning Agent (planned): turns each planning run into a drafted plan for a planner to approve'],
-    uses: [['Know what you have', 'See stock by location, lot and serial, and what is held for a customer or a job worker.'], ['Plan material on live stock', 'See shortages, build orders and what is clear to build, with the reasons explained.'], ['Track job work both ways', 'Follow goods out to a job worker, reconcile what comes back and keep customer-owned stock separate.']],
-    faqs: [['Can I start with Inventory alone?', 'Yes. Every product is complete on its own and shares one data model, so you can add the others later without moving data.'], ['What does the Planning Agent do?', 'It is planned to group planning exceptions, explain them and draft a plan. A planner approves it. The agent suggests, drafts and checks; people decide.'], ['Does it cover job work?', 'Yes. Goods out and back are tracked against a challan, and the job-work return is generated from the record.']] },
-  pro: { tag: 'Buy the right parts, at the right price, on time.',
-    overview: 'Procurement runs requests, supplier quotes, purchase orders, receipts and supplier records on the same record as your quotes and stock. Bills are matched to the order and receipt before payment.',
-    points: ['Requisition to quote request to purchase order, with acknowledgements', 'Supplier onboarding with GSTIN, PAN, Udyam and bank details', 'Three-way match of order, receipt and bill, and the legal payment limit for small suppliers', 'Import papers and duty held in landed cost', 'The Purchase Agent (planned): finds shortages, compares quotes and drafts purchase orders for approval'],
-    uses: [['Buy from the shortage list', 'Raise purchase orders for what the build needs, from the parts list and the plan.'], ['Compare quotes side by side', 'Put supplier quotes next to each other before you order.'], ['Match before you pay', 'Catch differences between order, receipt and bill before a bill is approved.']],
-    faqs: [['Is Procurement available now?', 'Not yet. It is in development. Scutoid Books is the first release of Scutoid Works, and the other products follow it.'], ['What does the Purchase Agent do?', 'It is planned to find shortages, compare quotes and draft purchase orders. A person approves every order.'], ['Does it work with my accounts?', 'It is designed to post to Scutoid Books, so an approved bill needs no second entry.']] },
-  plm: { tag: 'Design and change.',
-    overview: 'PLM gives you one controlled product record, released right first time. Engineering changes show their effect on live stock, open orders and work in progress before anyone approves them.',
-    points: ['Controlled items and multi-level parts lists with revisions and where-used', 'Engineering change, with impact shown before approval', 'Approved manufacturer and source lists, and compliance records', 'A vault for design files, with CAD connectors', 'First-article packs and new product introduction checklists'],
-    uses: [['Release a change safely', 'See the stock, orders and work in progress a revision touches before you approve it, and set the date or serial number it starts from.'], ['Keep one released revision', 'Purchasing, stores and the shop floor all work from the same current revision.'], ['Pack up a first article', 'Collect the records a customer expects for a new product.']],
-    faqs: [['Do I need PLM to have a parts list?', 'No. A basic parts list and routing are in the shared foundation for every customer. PLM adds change control, approval and release to those same records, with no data move.'], ['Does PLM have an agent?', 'No agent is tied to PLM. The other Scutoid Agents use PLM records, and PLM has its own Assisted and Delegated AI actions.'], ['Does Scutoid replace CAD?', 'No. Design authoring is not part of Scutoid. PLM connects to your CAD tools and holds the files.']] },
-  mes: { tag: 'Run and trace production.',
-    overview: 'MES puts the shop floor on the one record. Orders become work orders on routings, scheduled against capacity, run with work instructions at the station and traced down to the parts that went in.',
-    points: ['Work orders, dispatch lists and finite scheduling', 'Work instructions at the station, with checks against limits', 'Material issue, backflush, work in progress and genealogy', 'Kitting by reel, feeder verification, panel serials and the repair loop', 'The Shop-floor Voice Assistant (planned): reads instructions aloud and turns a spoken report into one transaction the operator confirms'],
-    uses: [['Trace a defect in under an hour', 'Go back from a finished board to the lot, reel, operation and operator, and forward to who received it.'], ['Run the day’s work orders', 'See what is released, in progress, on hold and due, against real capacity.'], ['Know the actual cost', 'See work in progress value and actual cost per work order.']],
-    faqs: [['Does MES need the other products?', 'No. Every product works alone and they connect when used together.'], ['Does Scutoid program or control my machines?', 'No. Machine programming and control are not part of Scutoid. It connects to machines to read counts, states and faults.'], ['Can operators work by voice?', 'The Shop-floor Voice Assistant is planned. Operators confirm each transaction. Voice is English only at launch.']] },
-  qua: { tag: 'Contain it, fix it, keep it fixed.',
-    overview: 'Quality adds closed-loop quality for regulated and export work. Basic inspections, non-conformances and controlled documents are already in the shared foundation; Quality adds the actions that make sure a problem stays fixed, across your firm and your suppliers.',
-    points: ['Corrective and preventive action, including 8D, with effectiveness checks', 'Supplier quality: requests, scorecards, certificates and suspect-counterfeit handling', 'Audits, with checklists, findings and reports', 'Statistical process control with charts, rules and reaction plans', 'The Quality Agent (planned): drafts non-conformances and 8Ds, and reads certificates and complaints, for people to complete and approve'],
-    uses: [['Close the loop on a defect', 'One record links the defect, its lot, its process and its supplier through to closure.'], ['Hold suppliers to account', 'Send corrective action requests, track replies and see a quality score.'], ['Be ready for an audit', 'Keep programmes, findings and evidence in one place.']],
-    faqs: [['Do I need Quality for inspections?', 'No. Basic quality is in the shared foundation for every customer. Quality adds corrective action, supplier quality, audits and process control.'], ['What does the Quality Agent do?', 'It is planned to draft records and summaries from certificates, complaints and traces. People complete and approve them.'], ['Is it for regulated work?', 'It is designed for regulated and export work. A regulated mode is planned, and selling it to some regulated segments waits until it is opened.']] },
-  pm: { tag: 'Projects on plan and on budget.',
-    overview: 'Project Management runs the work that does not fit one order, such as a new product, a machine built to order or a new line, on the same record as your quotes, purchases, stock and builds. Cost arrives as it happens, not at month end.',
-    points: ['Tasks, dependencies, milestones and stage gates', 'Templates for new product introduction, plant set-up and engineer-to-order work', 'Budget against commitments against actual cost, from orders, time and work orders', 'Weekly timesheets and billing milestones', 'A simple portfolio list across projects'],
-    uses: [['See cost the moment it commits', 'A purchase order, a receipt or approved time shows against the project budget straight away.'], ['Run a new product launch', 'Use a template with stage gates, then link tasks to real work.'], ['Bill on milestones', 'Raise invoices when a milestone is reached.']],
-    faqs: [['Is it a general task tool?', 'It is built for manufacturers, so projects link to the orders, purchases, stock and builds behind them.'], ['Do I need it for every order?', 'No. Use it where an order is a project. Ordinary orders run without it.'], ['Does it post to the books?', 'Billing and cost are designed to post to Scutoid Books.']] },
-  books: { tag: 'We prepare the books. You make the calls.',
-    overview: 'Books is accounting, tax and close on one ledger, and the first release of Scutoid Works. It starts with India. Your team can do the work with AI help (Assisted), or let Scutoid prepare it for approval (Delegated). Either way a person posts, files and pays. As the other Works products arrive, their orders, receipts and stock are designed to post to the same books.',
-    points: ['Quotes, invoices, bills, expenses, receipts and payments', 'Bank feeds and statements, matched and reconciled', 'GST, e-invoices, e-way bills and TDS, with returns prepared for you to file', 'Stock, fixed assets and India payroll on the same ledger', 'Month-end close, financial statements, budgets and a cash-flow forecast', 'A free workspace for accountants, with each client’s consent', 'A phone app for approvals, and for capturing receipts even when offline', 'English, Hindi and other Indian languages, on screen and on documents'],
-    uses: [['Clear the bill inbox', 'Bills arrive by email, upload or phone and become drafts with the supplier, account and tax filled in. Possible duplicates are held for you to check.'], ['Prepare the GST return', 'Books builds the return from your entries, matches your bills to the portal’s records and explains each difference. A named person files it.'], ['Close the month', 'Accruals, depreciation and checks are drafted as one pack. You review the exceptions, then close the period.']],
-    faqs: [['Is Books available now?', 'Not yet. It is in development, and it is the first release of Scutoid Works. India comes first.'], ['Can I move from Tally or another system?', 'That is planned for the first release, from Tally, Busy, Marg, Zoho Books, QuickBooks Online, Xero and spreadsheets. Your opening figures are compared with your old trial balance before you go live, and you can rehearse the move first.'], ['Does Books file returns or make payments by itself?', 'No. AI only drafts. A named person files every return and releases every payment, and Books never holds your money.'], ['Can my accountant work in it?', 'Yes. You give your accountant access to your books, choose what they can do and can end it at any time. Accountants are not charged for their workspace.'], ['Is the AI tax advice?', 'No. Books prepares from your records and the rules it holds. Judgement stays with you and your accountant.']] }
-};
-let activeP = null;
+/* ---------- Secondary navigation ---------- */
 const goTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
 document.querySelectorAll('#snTop button').forEach(b => b.addEventListener('click', () => goTo(b.dataset.go)));
-
-function buildProducts() {
-  const sp = document.getElementById('snProducts');
-  sp.innerHTML = KEYS.map(k => `<button type="button" data-p="${k}">${APPS[k].label}</button>`).join('');
-  sp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => goTo('p-' + b.dataset.p)));
-  document.getElementById('pdetail').innerHTML = KEYS.map(k => {
-    const a = APPS[k], d = PD[k];
-    return `<article class="pblock" id="p-${k}" data-p="${k}">
-      <header class="phead"><img src="${a.logo}" alt="" width="56" height="56"><div><h3>${a.label}</h3><p>${d.tag}</p></div>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</header>
-      <section id="p-${k}-overview" data-sec="overview"><h4>Overview</h4><div class="ov"><p>${d.overview}</p><ul class="ticks">${d.points.map(x => `<li>${x}</li>`).join('')}</ul></div></section>
-      <section id="p-${k}-uses" data-sec="uses"><h4>Business uses</h4><div class="grid3">${d.uses.map(([t, x]) => `<article class="card pad"><h3>${t}</h3><p>${x}</p></article>`).join('')}</div></section>
-      <section id="p-${k}-faq" data-sec="faq"><h4>FAQs</h4>${d.faqs.map(([q, x]) => `<details class="faq"><summary>${q}</summary><p>${x}</p></details>`).join('')}</section>
-    </article>`;
-  }).join('');
-  activeP = null; updateSpy();
-}
 
 function mark(sel, attr, val) {
   document.querySelectorAll(sel).forEach(b => { if (b.dataset[attr] === val) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
@@ -282,17 +225,6 @@ function updateSpy() {
   let top = null;
   ['pflow', 'see-app', 'products'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) top = id; });
   mark('#snTop button', 'go', top);
-  const sub = document.getElementById('snSub'); sub.hidden = top !== 'products';
-  if (top !== 'products') { activeP = null; return; }
-  const blocks = [...document.querySelectorAll('.pblock')]; let cur = null;
-  blocks.forEach(b => { const r = b.getBoundingClientRect(); if (r.top <= line + 70 && r.bottom > line + 70) cur = b; });
-  const key = cur ? cur.dataset.p : null;
-  mark('#snProducts button', 'p', key);
-  if (key !== activeP) {
-    activeP = key;
-    const act = document.querySelector(`#snProducts button[data-p="${key}"]`);
-    if (act) { const strip = document.getElementById('snProducts'); strip.scrollLeft = act.offsetLeft - strip.clientWidth / 3; }
-  }
 }
 let spyTick = false;
 window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; requestAnimationFrame(() => { updateSpy(); spyTick = false; }); }, { passive: true });
@@ -306,19 +238,6 @@ const META = {
   flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['books', 'Account', 'Cash, tax and close. First release']],
   cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive, without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
-/* Small pictures of each product at work, drawn in HTML and CSS. Sample data only. */
-const bin = (n, low) => `<i class="${low ? 'low' : ''}" style="--n:${n}%"></i>`;
-const PIC = {
-  books: `<div class="px-docs"><div class="px-doc"><small>Supplier bill</small><b>Mehta Castings</b><span>₹4,81,440</span></div><div class="px-doc"><small>Order</small><b>PO-7710</b><span>Matches</span></div><div class="px-doc"><small>Goods receipt</small><b>GRN-2291</b><span>Matches</span></div></div>
-    <div class="px-join"></div>
-    <div class="px-entry"><div><small>Entry drafted by Scutoid</small><b>Purchases, GST and payable</b></div><span class="px-btn">Approve</span></div>`,
-  inv: `<div class="px-bins">${bin(80)}${bin(55)}${bin(90)}${bin(70)}${bin(35)}${bin(16, 1)}${bin(85)}${bin(60)}${bin(75)}${bin(45)}${bin(95)}${bin(65)}</div><div class="px-note"><b>Connector J7</b><span>Low. 12 left in bin B2</span></div>`,
-  pro: `<div class="px-rows"><div><b>Supplier A</b><span>₹98,400</span><em>9 days</em></div><div class="best"><b>Supplier B</b><span>₹92,300</span><em>6 days</em></div><div><b>Supplier C</b><span>₹95,100</span><em>14 days</em></div></div><div class="px-note"><b>Supplier B suggested</b><span>Lowest price, soonest delivery</span></div>`,
-  plm: `<div class="px-tree"><div><b>Controller board</b><span class="old">Rev B</span><span class="new">Rev C</span></div><div class="k"><b>Bare board</b></div><div class="k ch"><b>Connector J7</b><span class="new">Changed</span></div><div class="k"><b>Regulator</b></div></div><div class="px-note"><b>Before you approve</b><span>2 open orders use Rev B</span></div>`,
-  mes: `<div class="px-wo"><small>Work order</small><b>WO-2231, Line 2</b><div class="px-bar"><i style="--w:70%"></i></div><span>168 of 240 boards</span></div><div class="px-line"><i class="d">Load</i><i class="d">Solder</i><i class="on">Test</i><i>Pack</i></div><div class="px-note"><b>Board 168</b><span>Built from reel R-88</span></div>`,
-  qua: `<div class="px-ch"><svg class="px-chart" viewBox="0 0 260 130" preserveAspectRatio="none"><path class="lim" d="M0 24H260M0 106H260"/><path class="mid" d="M0 65H260"/><path class="run" d="M8 70L38 58L68 74L98 52L128 66L158 44L188 12L218 60L248 64"/></svg><i class="px-dot"></i></div><div class="px-note"><b>Above the limit</b><span>Lot held, corrective action opened</span></div>`,
-  pm: `<div class="px-gantt"><div style="--s:0%;--l:42%"><span>Design</span></div><div style="--s:26%;--l:44%"><span>Tooling</span></div><div style="--s:56%;--l:38%"><span>First build</span></div></div><div class="px-wo"><span class="px-pair"><b>Budget</b><em>62% used or committed</em></span><div class="px-bar"><i style="--w:62%"></i></div></div>`
-};
 function renderPage() {
   const m = META;
   $('flowTitle').textContent = m.flowTitle; $('flowSub').textContent = m.flowSub;
@@ -326,9 +245,8 @@ function renderPage() {
   const fl = $('pFlow'); fl.style.setProperty('--n', m.flow.length);
   fl.innerHTML = m.flow.map(([k, step, d], i) => `<li><div class="node" style="--acc:${ACC[k]}"><img src="${APPS[k].logo}" alt=""></div><span class="step">Step ${i + 1}</span><b>${step}</b><small>${d}</small></li>`).join('');
   $('pCards').innerHTML = KEYS.map(k => `<article class="pcard pc-${k}">
-      <div class="pc-head"><h3><button type="button" data-p="${k}">${APPS[k].label}</button></h3><span class="pc-arrow" aria-hidden="true"></span><p>${PD[k].tag}</p>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</div>
+      <div class="pc-head"><h3><a href="product.html?p=${k}">${APPS[k].label}</a></h3><span class="pc-arrow" aria-hidden="true"></span><p>${PD[k].tag}</p>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</div>
       <div class="pc-pic" aria-hidden="true">${PIC[k]}</div></article>`).join('');
-  document.querySelectorAll('#pChips [data-p], #pCards [data-p]').forEach(b => b.addEventListener('click', () => goTo('p-' + b.dataset.p)));
 }
 
 
@@ -360,8 +278,8 @@ $('demoReset').addEventListener('click', () => { closeDrawer(); render(current);
 
 $('newBtn').addEventListener('click', () => toast('New records open in a form drawer.'));
 
-buildRail(); render(KEYS[0]); renderPage(); buildProducts(); demoStep(2);
-// ?p=books opens a product. Older links used p=fin for Finance, now Books.
-const wantP = new URLSearchParams(location.search).get('p');
-const startProduct = wantP === 'fin' ? 'books' : wantP;
-if (KEYS.includes(startProduct)) setTimeout(() => goTo('p-' + startProduct), 60);
+// links from before the overviews moved: products.html?p=books now lives at product.html?p=books
+if (askedFor('p')) location.replace('product.html?p=' + askedFor('p'));
+// products.html?app=books opens the application preview on that product
+buildRail(); render(askedFor('app') || KEYS[0]); renderPage(); updateSpy(); demoStep(2);
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' })); }
