@@ -5,25 +5,27 @@ The look of this site, written down so every page stays the same. Values come fr
 ## Brand and colour
 - Brand teal `--brand #2DA2B5` (dark `#24818F`, light `#81C7D3`). Navy `--navy #16182C`. Books pink `#E84271`. Purple `#9C2DB7` marks AI.
 - Neutral first: background `--bg #F6F6F6`, cards `--card #FFFFFF`, text `--fg`, secondary text `--muted-fg`, lines `--border`.
-- Use the CSS variables, never raw hex in new rules, so light and dark (`:root[data-theme=dark]`) both work. Tints are `color-mix(in srgb, var(--brand) N%, …)`.
-- Pages are light. The application preview on the Products page can switch to dark.
+- Use the CSS variables, never raw hex in new rules, so colours stay consistent. Tints are `color-mix(in srgb, var(--brand) N%, …)`.
+- Light mode only **(Karthik, 30 Dec 2026)**: no dark theme, no switch, and `color-scheme: only light` so devices and browsers do not darken the pages.
 - Name: Scutoid AI Labs, Scutoid Works, Scutoid Books, Scutoid Agents. Not OANI **(Karthik, 17 Dec 2026)**. Scutoid Space is not being built, so it does not appear on the site **(Karthik, 30 Dec 2026)**. The four AI Principles are 1 Real work, 2 Open about AI, 3 Built in, 4 People decide **(Karthik)**.
 
 ## Products and claims
-- Scutoid Works is the only product line. Books is its first release and leads every list: Books, Inventory, Procurement, PLM, MES, Quality, Project Management **(Karthik, 30 Dec 2026)**. The accounting product is Books, not Finance.
+- Scutoid Works is the only product line. Books is its first release and leads every list: Books, Inventory, Procurement, PLM, MES, Quality, Project Management **(Karthik, 30 Dec 2026)**. Where Books and Works sit side by side, Books is on the left and Works on the right **(Karthik, 30 Dec 2026)**. The accounting product is Books, not Finance.
 - Books content comes from the Books PRDs. India comes first.
 - AI drafts. A person posts, files and pays. Never say that Books makes a customer "compliant", and make no comparisons with competitors: name them only as systems people move from.
 
 ## Type
-- Font: Manrope. Body 16 px, line height 1.5.
-- `h1` clamp(34–56 px), weight 700, tight tracking. `h2` clamp(28–40 px). `h3` 18 px.
-- Section head: `p.label` (14 px, 600) → `h2` → `p.sub` (18 px, muted). Hero intro `.lead` 19 px.
-- Highlight a short phrase in an `h2` with `<mark class="hl">`; gradient text with `.grad`.
+- Font: Manrope. Body 16 px, line height 1.5. `Manrope Fallback` is Arial sized to match, so text does not move while the web font loads.
+- Form fields are 16 px on touch screens, so iOS does not zoom in.
+- `h1` clamp(34–56 px), weight 700, tight tracking. `h2` clamp(26–36 px). `h3` 18 px.
+- Section head: `h2` → `p.sub` (18 px, muted). Add a `p.label` above only when it says something the heading does not, and on no more than one section in three. Hero intro `.lead` 19 px.
+- Highlight a short phrase in an `h2` with `<mark class="hl">`. No gradient text **(Karthik, 30 Dec 2026)**: `.grad` is a solid light teal.
 
 ## Shape and space
 - Card radius 12 px, button radius 8 px, pills and chips 999 px, large panels 16 px.
+- Use the radius tokens, never a raw value: `--r-xs` 4, `--r-sm` 6, `--r-md` 8, `--r-lg` 12, `--r-xl` 16, `--r-pill` 999 px.
 - Section padding 88 px top and bottom; content width 1200 px (`.wrap`, 24 px side padding).
-- Cards: 1 px `--border`, `--shadow-xs`. Glass surfaces use `.glass`.
+- Cards: 1 px `--border`, `--shadow-xs`, 24 px padding and 24 px gaps. Shadows come only from `--shadow-xs`, `-2` (selected controls), `-3` (menus, floating cards), `-4` (large frames, dialogs) and `-side` (drawers). Glass surfaces use `.glass`.
 
 ## Components
 - Buttons: always `class="btn btn-t1"` … `btn-t4` (t1 primary, t2 outline primary, t3 soft, t4 outline neutral), with `lg` or `sm` for size. Do not use the short `t1` form; hero overrides only match `btn-t1`.
@@ -41,15 +43,27 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 | `--ease-drawer` | `cubic-bezier(.32,.72,0,1)` | the AI Principles drawer opening |
 | `--d-press` | 140 ms | press feedback |
 | `--d-fast` | 180 ms | colour and border changes, menu closing |
-| `--d-ui` | 240 ms | card lift, shadows |
+| `--d-ui` | 240 ms | card lift |
 
 - Every control scales to `.97` while pressed.
 - Cards lift 3 px on hover, only on mouse devices (`(hover:hover) and (pointer:fine)`); never on touch.
 - Menus: open about 300 ms, items follow 30 ms apart; close in 180 ms. Closing is always faster than opening. No `ease-in`.
 - Drawer: opens in 420 ms, closes in 280 ms.
 - Scroll-in reveal (`.sr` → `.sr.in`): 16 px rise and fade, 600 ms.
+- Hover never changes a shadow. Animate only transform, opacity and colour, never width or height. Backgrounds do not drift.
 - Name the properties in `transition`; never `transition: all` or a bare duration.
+- Phones **(Karthik, 31 Dec 2026)**: motion must stay smooth. Nothing inside a Native AI card plays while the cards are moving. No script writes styles on every frame. Under 1180px the stack takes its new height at once, soft colours are plain gradients without a blur filter, and only the hovering bars keep live frosted glass (12px). Ignore resize events that change only the height: that is the address bar hiding.
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
+- Native AI on the home page **(Karthik, 30 Dec 2026)**: its six sections are a stack of cards under the floating bar, to keep the page short and show what comes next. The cards still to come wait behind the front one with their names showing: at the right from 1180px, below on narrower screens. Tabs, arrows, the names, a swipe or the arrow keys move one card at a time, in 1.5 seconds; the mouse wheel still scrolls the page. The agents open as a fan when their card arrives, and choosing an agent or its dot turns the fan (`AGENT_STEPS` in `home.js` makes Next and Previous turn it too). With reduced motion the cards fade and the agents are a flat grid. Keep every card short enough to read in about one screen on a laptop.
+- Hovering bars **(Karthik, 30 Dec 2026)**: always frosted glass, never a solid fill. The page glows through, the top edge is lit, and a fine rim keeps the glass visible on white. Labels use the full text colour so they stay readable over navy.
+- Excel plugin video **(Karthik, 30 Dec 2026)**: the last Native AI card on the home page, where How it works used to be. Laid out like See it work: a large film, a short title about what Scutoid AI does in Excel, and hardly any text. It plays silently while its card is in front, and with the voice after Play with Sound. Under the film there is only a thin progress line, no numbered pills **(Karthik, 31 Dec 2026)**. No slide should be heavy with text. How it works now lives in the AI Principles drawer, and index.html#how opens it there.
+- Application preview **(Karthik, 30 Dec 2026)**: follows the Scutoid Books prototype of 30 Dec 2026 and brand tokens v3.7: white menu, navy main button, 8px corners, hairline borders, ruled tables, figures to the right. Colour only in statuses, the blue-green AI mark and the product icons. The prototype covers Books only; the other products use the same style with sample screens.
+- Product overviews **(Karthik, 30 Dec 2026)**: each product has its own page, product.html?p=books and so on. The seven cards on the Products page, the menu and the footer link to them. Words and pictures live in product-data.js. Old products.html?p= links are sent on.
+- Assisted and Delegated **(Karthik, 30 Dec 2026)**: told as one example, the same supplier bills handled both ways, step by step. The person's steps are white with navy, Scutoid's are purple, and the approval step looks the same in both. Sample data, marked as an example.
+- Product cards **(Karthik, 30 Dec 2026)**: a grid with a wide Books card first. Each card has the name, one line and a small picture of the product at work, drawn in HTML and CSS with sample data. The whole card opens the product.
+- Honeycomb **(Karthik, 30 Dec 2026)**: small and simple, beside the heading of the seven cards, never a section of its own. Books in the middle, the other six products around it, each cell the scutoid of the logo. The cells join once, in about a second, and are not links. With reduced motion the finished shape is shown.
+- Practice Management **(Karthik, 30 Dec 2026)**: its own wide panel after the seven cards on the Products page. It is for accountants and is not counted as an eighth product.
+- Practice Management page **(Karthik, 30 Dec 2026)**: practice.html, opened from the panel. Its content comes from the accountants page of the linked Scutoid site, each point said once. In India the client files returns, never the practice. Each drawing plays once when it is first seen and is shown finished with reduced motion.
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
 
 ## Works pricing
