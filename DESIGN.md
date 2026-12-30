@@ -54,6 +54,7 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 - Name the properties in `transition`; never `transition: all` or a bare duration.
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
 - Native AI on the home page **(Karthik, 30 Dec 2026)**: its six sections sit side by side under the floating bar, to keep the page short. The agents section holds still while its cards turn like a fan, one card per step, then the row moves on; with reduced motion the cards are a flat grid. Tabs, arrows, a swipe or the arrow keys move between them; the mouse wheel still scrolls the page. Keep every panel short enough to read in about one screen on a laptop.
+- Assisted and Delegated **(Karthik, 30 Dec 2026)**: told as one example, the same supplier bills handled both ways, step by step. The person's steps are white with navy, Scutoid's are purple, and the approval step looks the same in both. Sample data, marked as an example.
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
 
 ## Works pricing

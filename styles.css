@@ -941,12 +941,6 @@ body.demo-max{overflow:hidden}
 #capabilities .card:nth-child(2){border-top-color:var(--green)}
 #capabilities .card:nth-child(3){border-top-color:var(--purple)}
 #capabilities .card:nth-child(4){border-top-color:var(--orange)}
-/* modes: a confident light and dark pair */
-#modes .grid2 .card.big:first-child{background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 16%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--brand) 40%,var(--border))}
-#modes .grid2 .card.big:last-child{background:linear-gradient(145deg,#2a2d52,#16182C);border-color:#16182C;color:#fff}
-#modes .grid2 .card.big:last-child h3{color:#fff}
-#modes .grid2 .card.big:last-child p{color:rgba(255,255,255,.8)}
-#modes .grid2 .card.big:last-child .badge.purple{background:rgba(196,129,212,.25);color:#E6B8F0}
 /* scroll-in motion */
 .sr{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
 .sr.in{opacity:1;transform:none}
@@ -1593,8 +1587,6 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 .ai-track>.section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:-68px;display:flex;flex-direction:column;justify-content:center;padding:104px 0 48px}
 .ai-track>.section>.wrap{width:100%}
 .ai-track .head{margin-bottom:28px}
-.ai-track #modes .card.pad.big{padding:24px}
-.ai-track #modes .int-points{margin-top:24px;gap:18px 28px}
 /* the agent cards: a hand of cards that turns as the row moves; a flat grid without JS or with reduced motion */
 .ai-track>#agents.fan-on{--step:34%;position:relative;flex-basis:calc(100% + 5*var(--step));scroll-snap-align:none;align-items:flex-start;justify-content:flex-start;padding-bottom:0}
 .ai-track>.fan-on>.wrap{position:sticky;left:0;width:var(--view,100vw);max-width:none;margin:0;padding-inline:max(24px,calc((var(--view,100vw) - 1152px)/2));flex:1 0 auto;padding-bottom:40px;contain:paint}
@@ -1627,3 +1619,43 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
   .ai-track .fan-on .agent{width:max(230px,66vw);transform-origin:50% 940px}
 }
 @media(max-width:360px){.fan-on .grid3{height:480px}.ai-track .fan-on .agent{height:400px}}
+
+/* ===== Assisted and Delegated: one example, both ways (home) =====
+   White cells are the person's work, purple cells are Scutoid's, so the difference shows before anything is read. */
+.ab{position:relative;display:grid;gap:8px}
+.ab-row{display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.ab-k{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.ab-k i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-style:normal;font-size:12px}
+.ab-h{border-radius:var(--r-lg);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:14px}
+.ab-h b{font-size:18px}
+.ab-h.a{background:var(--c-teal-bg);color:var(--dark-blue)}
+.ab-h.d{background:var(--navy);color:#fff}
+.ab-c{border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:var(--r-md);padding:9px 14px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ab-c p{margin:0;font-size:14px;line-height:1.4;color:var(--fg)}
+.ab-c.by-ai{background:color-mix(in srgb,var(--purple) 9%,var(--card));border-color:color-mix(in srgb,var(--purple) 28%,var(--border));border-left-color:var(--purple)}
+.ab-c .ab-by{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ab-who{display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1;padding:4px 8px;border-radius:var(--r-pill);background:var(--navy);color:#fff}
+.ab-who.ai{background:var(--purple)}
+.ab-c .ab-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ab-chips span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:var(--r-sm);background:var(--muted);color:var(--fg);white-space:nowrap}
+.ab-chips .warn{background:var(--c-orange-bg);color:var(--c-orange-fg)}
+.ab-same .ab-c{background:color-mix(in srgb,var(--green) 12%,var(--card));border-left-color:var(--navy)}
+.ab-t{font-size:14px;padding:2px 4px 0}
+.ab-t b{font-size:22px;letter-spacing:-.01em;margin-right:4px}
+.ab-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:12px}
+.ab-foot .caption{margin:0;text-align:left;max-width:860px}
+.ab.wait .ab-row:not(.ab-head){opacity:0}
+.ab.play .ab-row:not(.ab-head)>*{animation:ab-in .5s var(--ease-out) both;animation-delay:calc(var(--r)*.75s)}
+.ab.play .ab-row:not(.ab-head)>.d{animation-delay:calc(var(--r)*.75s + .25s)}
+@keyframes ab-in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:1000px){.ab-c{grid-template-columns:minmax(0,1fr);align-content:start}.ab-c .ab-chips{justify-content:flex-start}}
+@media(max-width:760px){
+  .ab{gap:14px}
+  .ab-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px}
+  .ab-k{grid-column:1/-1}
+  .ab-head .ab-k{display:none}
+  .ab-h{padding:10px 12px;font-size:13px}
+  .ab-c{padding:10px}
+  .ab-c p{font-size:13px}
+  .ab-foot{flex-direction:column;align-items:flex-start}
+}

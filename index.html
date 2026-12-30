@@ -205,22 +205,47 @@
 <section class="section alt" id="modes">
   <div class="wrap">
     <div class="head">
-      <h2>Two ways of working. <mark class="hl">Each team chooses.</mark></h2>
-      <p class="sub">AI is not a separate product. It runs through every product, set per team, and within a team per role or process. It is designed so an agent can do any task a person can, through the same permissions, approvals and audit trail.</p>
+      <h2>Same bills. <mark class="hl">Two ways to work.</mark></h2>
+      <p class="sub">Monday morning. Twelve supplier bills are waiting, and Priya runs the accounts. Follow the work both ways, and see who does each step. Either way, nothing is posted until a person approves it.</p>
     </div>
-    <div class="grid2">
-      <article class="card pad big"><span class="badge teal">Assisted</span><h3>Your team does the work. Scutoid helps.</h3><p>Forms, lists and reports, worked by people. A team setting turns AI help on or off. On adds suggestions, auto-fill, anomaly flags and document reading into drafts. Off sends no data to an AI model.</p></article>
-      <article class="card pad big"><span class="badge purple">Delegated</span><h3>Scutoid prepares the work. Your team approves it.</h3><p>For each routine task that meets its published accuracy level, you state an intent by text or voice, such as “raise purchase orders for this week’s shortfalls”. An agent prepares the work, a person approves it, and the decision is recorded. Nothing is auto-approved.</p></article>
+    <div class="ab" id="abStory" role="table" aria-label="The same supplier bills handled in Assisted and in Delegated, step by step">
+      <div class="ab-row ab-head" role="row">
+        <div class="ab-k" role="columnheader"><span class="sr-only">Step</span></div>
+        <div class="ab-h a" role="columnheader"><b>Assisted</b><span>Priya does the work. Scutoid helps.</span></div>
+        <div class="ab-h d" role="columnheader"><b>Delegated</b><span>Scutoid prepares the work. Priya approves it.</span></div>
+      </div>
+      <div class="ab-row" role="row" style="--r:0">
+        <div class="ab-k" role="rowheader"><i aria-hidden="true">1</i>Start</div>
+          <div class="ab-c a by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span></p><p>Priya opens the bill and starts an entry.</p><p class="ab-chips"><span>Mehta Castings</span><span>₹4,81,440</span></p></div>
+          <div class="ab-c d by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span></p><p>Priya asks once: “Enter this week’s supplier bills and get them ready to approve.”</p></div>
+      </div>
+      <div class="ab-row" role="row" style="--r:1">
+        <div class="ab-k" role="rowheader"><i aria-hidden="true">2</i>Fill in</div>
+          <div class="ab-c a by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span><span class="ab-who ai">Scutoid suggests</span></p><p>Scutoid reads the bill and suggests the details. Priya checks each one.</p></div>
+          <div class="ab-c d by-ai" role="cell"><p class="ab-by"><span class="ab-who ai">Scutoid</span></p><p>The agent reads all 12 bills and drafts every entry.</p><p class="ab-chips"><span>12 bills read</span><span>12 drafts</span></p></div>
+      </div>
+      <div class="ab-row" role="row" style="--r:2">
+        <div class="ab-k" role="rowheader"><i aria-hidden="true">3</i>Match</div>
+          <div class="ab-c a by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span></p><p>Priya finds the order and the receipt, and compares them.</p><p class="ab-chips"><span>PO-7710</span><span>GRN-2291</span></p></div>
+          <div class="ab-c d by-ai" role="cell"><p class="ab-by"><span class="ab-who ai">Scutoid</span></p><p>The agent matches every bill to its order and receipt.</p><p class="ab-chips"><span>11 match</span><span class="warn">1 held</span></p></div>
+      </div>
+      <div class="ab-row" role="row" style="--r:3">
+        <div class="ab-k" role="rowheader"><i aria-hidden="true">4</i>Problem</div>
+          <div class="ab-c a by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span><span class="ab-who ai">Scutoid suggests</span></p><p>Scutoid flags that tax at source may apply. Priya looks it up and corrects the entry.</p></div>
+          <div class="ab-c d by-ai" role="cell"><p class="ab-by"><span class="ab-who ai">Scutoid</span></p><p>The agent holds the Mehta bill, gives the reason and suggests the fix.</p><p class="ab-chips"><span class="warn">Check tax at source</span></p></div>
+      </div>
+      <div class="ab-row ab-same" role="row" style="--r:4">
+        <div class="ab-k" role="rowheader"><i aria-hidden="true">5</i>Approve</div>
+          <div class="ab-c a by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span></p><p>Priya approves the bill and it is posted. Then on to the next one.</p></div>
+          <div class="ab-c d by-p" role="cell"><p class="ab-by"><span class="ab-who">Priya</span></p><p>Priya approves the 11, decides on the one held, and they are posted.</p></div>
+      </div>
+      <div class="ab-row ab-sum" role="row" style="--r:5">
+        <div class="ab-k" role="rowheader">In short</div>
+        <div class="ab-t a" role="cell"><b>5 of 5</b> steps need Priya, for every bill</div>
+        <div class="ab-t d" role="cell"><b>2 of 5</b> steps need Priya, once for all 12</div>
+      </div>
     </div>
-    <div class="grid3 int-points">
-      <div><b>A person stays accountable</b><p>Nothing is filed or posted to the accounts without human approval.</p></div>
-      <div><b>Explained and audited</b><p>Every AI action shows its reason and source, and is kept in the audit trail.</p></div>
-      <div><b>Accurate enough to trust</b><p>Accuracy is measured for each type of action. If it drops below its published level, the task falls back to Assisted with an alert.</p></div>
-      <div><b>Clear about your data</b><p>Our AI is still being built. We will explain how it uses your data before release.</p></div>
-      <div><b>Included in the price</b><p>Core AI is planned to be included in every plan through a monthly allowance. You choose whether to add more, with a cap you set.</p></div>
-      <div><b>You can start with one agent</b><p>Agents work alone or with the products, so a firm not yet using our products can begin with one.</p></div>
-    </div>
-    <p class="caption">AI capabilities are in design. Delegated is offered for a task only once it meets its published accuracy level.</p>
+    <div class="ab-foot"><p class="caption">Example with sample data. Both ways of working are in design. Each team chooses, and Delegated is offered for a task only once it meets its published accuracy level. If accuracy drops, the task goes back to Assisted.</p><button type="button" class="btn btn-t4" id="abReplay" hidden>Replay</button></div>
   </div>
 </section>
 

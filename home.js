@@ -533,3 +533,14 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
+
+/* Assisted and Delegated: the example plays once, step by step, when it is first seen. Without JS or with reduced motion it is simply shown. */
+(function () {
+  const story = document.getElementById('abStory'), again = document.getElementById('abReplay');
+  if (!story || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const play = () => { story.classList.remove('wait', 'play'); void story.offsetWidth; story.classList.add('play'); };
+  story.classList.add('wait'); again.hidden = false;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.2 });
+  io.observe(story);
+  again.addEventListener('click', play);
+})();
