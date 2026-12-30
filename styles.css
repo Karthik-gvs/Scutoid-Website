@@ -1781,3 +1781,18 @@ a.pchip{text-decoration:none}
   .qv-act .btn{flex:1;height:44px}
 }
 @media(prefers-reduced-motion:reduce){.qv-in{animation:none}.drawer{transition:none}}
+
+/* ===== Products: Practice Management, for accountants. Follows the seven cards and is not one of them. ===== */
+.pmgmt{--tone:var(--pink);margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px;border:1px solid var(--border);border-radius:var(--r-xl);background:linear-gradient(100deg,var(--card) 40%,color-mix(in srgb,var(--tone) 13%,var(--card)))}
+.pmgmt h3{margin:12px 0 8px;font-size:26px;line-height:1.2}
+.pmgmt-txt>p{margin:0;font-size:16px;color:var(--muted-fg)}
+.pmgmt .ticks{margin:16px 0}
+.pmgmt-pic{display:grid;gap:12px;font-size:14px;line-height:1.35}
+.pmgmt-list{padding:4px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-3)}
+.pmgmt-list p{margin:0;padding:12px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.pmgmt-list p b{font-size:15px}
+.pmgmt-list span{color:var(--muted-fg)}
+.pmgmt-list div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
+.pmgmt-list em{font-style:normal}
+@media(max-width:900px){.pmgmt{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px}}
+@media(max-width:480px){.pmgmt-list div{grid-template-columns:minmax(0,1fr) auto}.pmgmt-list div span{grid-column:1/-1;grid-row:2}}

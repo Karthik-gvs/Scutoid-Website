@@ -59,6 +59,7 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 - Product overviews **(Karthik, 30 Dec 2026)**: each product has its own page, product.html?p=books and so on. The seven cards on the Products page, the menu and the footer link to them. Words and pictures live in product-data.js. Old products.html?p= links are sent on.
 - Assisted and Delegated **(Karthik, 30 Dec 2026)**: told as one example, the same supplier bills handled both ways, step by step. The person's steps are white with navy, Scutoid's are purple, and the approval step looks the same in both. Sample data, marked as an example.
 - Product cards **(Karthik, 30 Dec 2026)**: a grid with a wide Books card first. Each card has the name, one line and a small picture of the product at work, drawn in HTML and CSS with sample data. The whole card opens the product.
+- Practice Management **(Karthik, 30 Dec 2026)**: its own wide panel after the seven cards on the Products page. It is for accountants and is not counted as an eighth product.
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
 
 ## Works pricing
