@@ -40,7 +40,7 @@ const APPS = {
     kpis: [['Open orders', '38', 'blue', null, '+5', 'up', '₹62,40,000.00 committed'], ['Awaiting approval', '6', 'orange', null, '+2', 'down', 'oldest 3 days'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Order', 'Supplier', 'Amount', 'Status', 'Delivery'],
     rows: [
-      { c: ['PO-7710', 'Mehta Castings', '₹4,81,440.00', ['Pending Approval', 'orange'], '24/11/2026'], facts: [['Item', 'Gear housing blank'], ['Terms', '30 days']],
+      { c: ['PO-7710', 'Mehta Castings', '₹4,81,440.00', ['Awaiting Approval', 'orange'], '24/11/2026'], facts: [['Item', 'Gear housing blank'], ['Terms', '30 days']],
         find: [['warn', 'Supplier tax registration is not verified yet.'], ['warn', 'Tax rate differs from the item master.'], ['ok', 'Price is within 3% of the last order.']],
         next: 'Verify the supplier registration and confirm the tax rate before approving.' },
       { c: ['PO-7708', 'Sai Fasteners', '₹92,300.00', ['Approved', 'teal'], '20/11/2026'], facts: [['Item', 'Fasteners M8'], ['Terms', '45 days']],
@@ -103,7 +103,7 @@ const APPS = {
     kpis: [['Payables', '₹16,00,000.00', 'orange', null, '−4.1%', 'down', '12 bills due'], ['Receivables', '₹12,00,000.00', 'purple', null, '+8.2%', 'up', '7 overdue'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Bill', 'Supplier', 'Amount', 'Status', 'Due'],
     rows: [
-      { c: ['BILL-0381', 'Mehta Castings', '₹4,81,440.00', ['Pending Approval', 'orange'], '20/11/2026'], facts: [['Order', 'PO-7710'], ['Terms', '30 days']],
+      { c: ['BILL-0381', 'Mehta Castings', '₹4,81,440.00', ['Awaiting Approval', 'orange'], '20/11/2026'], facts: [['Order', 'PO-7710'], ['Terms', '30 days']],
         find: [['warn', 'Check whether tax deducted at source applies to this bill.'], ['ok', 'Matches PO-7710 and the goods receipt.']],
         next: 'Confirm the deduction treatment, then approve the bill.' },
       { c: ['BILL-0377', 'Sai Fasteners', '₹92,300.00', ['Fully Paid', 'green'], '05/11/2026'], facts: [['Order', 'PO-7708'], ['Paid on', '04/11/2026']],
@@ -205,7 +205,7 @@ function openDrawer() {
   $('dX').onclick = $('dCancel').onclick = closeDrawer;
   $('dChk').onchange = e => { $('dOk').disabled = !e.target.checked; };
   $('dOk').onclick = () => { closeDrawer(); toast('Signed approval recorded with the record.', true); demoStep(5); };
-  $('dX').focus(); demoStep(4);
+  $('dX').focus({ preventScroll: true }); demoStep(4);
 }
 function closeDrawer() { drawer.classList.remove('on'); ov.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!drawer.classList.contains('on')) drawer.innerHTML = ''; }, 300); }
 ov.addEventListener('click', closeDrawer);

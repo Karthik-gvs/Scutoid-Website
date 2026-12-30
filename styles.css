@@ -1682,7 +1682,7 @@ a.pchip{text-decoration:none}
 .crumb b{color:var(--fg)}
 .tb-find{display:flex;align-items:center;gap:8px;width:250px;height:36px;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--card);color:var(--muted-fg);font-size:13px;white-space:nowrap}
 .tb-find .i{width:16px;height:16px}
-.tb-set{display:flex;align-items:center;gap:14px;height:36px;padding:0 12px;border-radius:var(--r-md);background:var(--c-neutral-bg);color:var(--icon)}
+.tb-set{display:flex;align-items:center;gap:14px;height:36px;padding:0 12px;border-radius:var(--r-md);background:rgb(255 255 255/.5);box-shadow:var(--rim);color:var(--icon)}
 .tb-bell{position:relative;display:grid}
 .tb-bell em{position:absolute;left:9px;top:-7px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--r-pill);background:#C73660;color:#fff;font-size:12px;line-height:16px;font-weight:700;text-align:center}
 .tb-me{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#5F6070;color:#fff;font-size:12px;font-weight:700}
