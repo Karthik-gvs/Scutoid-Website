@@ -674,20 +674,6 @@ body,.nav,.section,.hero,.card,.strip,.mega{transition:background-color var(--d-
 .flow b{display:block;font-size:17px;margin:2px 0 4px}
 .flow small{display:block;font-size:13.5px;color:var(--muted-fg);max-width:200px;margin:0 auto}
 
-.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.pcard{position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,border-color .25s}
-.pcard:hover{transform:translateY(-5px);border-color:var(--acc)}
-.pcard-top{height:104px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,var(--card)),color-mix(in srgb,var(--acc) 6%,var(--card)) 80%)}
-.pcard-top.art{height:150px;color:var(--acc);display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 65%),#0f0f1a}
-.pcard-top.art svg{width:100%;height:100%;color:#C481D4}
-.pcard-logo{position:absolute;left:20px;width:56px;height:56px;object-fit:contain;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:6px;box-shadow:var(--shadow-xs);top:76px}
-.pcard-top.art+.pcard-logo{top:122px}
-.pcard-body{padding:44px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pcard h3{margin:0;font-size:20px}
-.pcard .ptag{font-size:14px;color:var(--muted-fg);margin-bottom:8px}
-.pcard .ticks{margin:4px 0 14px}
-.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
-.pcard-foot .inline{background:none;border:0;cursor:pointer;padding:0}
 
 .cta .actions .btn.inv{background:#fff;color:var(--navy)}
 .cta .actions .btn.inv:hover{background:#eef0f7}
@@ -1092,7 +1078,7 @@ body.demo-max{overflow:hidden}
 .home #capabilities .card:nth-child(2){--tone:var(--green)}.home #capabilities .card:nth-child(3){--tone:var(--purple)}.home #capabilities .card:nth-child(4){--tone:var(--orange)}
 .home .story-ends .card{--gs:140px;--gx:28px;--gy:18px}
 .home #agents .agent,.home #integrations .int,.home #capabilities .card{background:linear-gradient(165deg,color-mix(in srgb,var(--tone) 13%,var(--card)),color-mix(in srgb,var(--tone) 4%,var(--card)) 62%,var(--card))}
-.home .story-ends .card::before,.home #agents .agent::before,.home #integrations .int::before,.home #capabilities .card::before,.pcard-top:not(.art)::before{
+.home .story-ends .card::before,.home #agents .agent::before,.home #integrations .int::before,.home #capabilities .card::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;right:-30px;bottom:-40px;width:var(--gs,96px);height:var(--gs,96px);border-radius:30%;
   background:linear-gradient(150deg,var(--gl-hi),color-mix(in srgb,var(--tone) 22%,transparent) 72%);
   border:1px solid var(--gl-edge);
@@ -1101,21 +1087,11 @@ body.demo-max{overflow:hidden}
 .home #capabilities .card::before{--gs:84px;--gx:22px;--gy:14px;top:-26px;bottom:auto;right:-20px}
 .home .story-ends .card::before{bottom:-54px}
 .home #integrations .int{--gs:80px;--gx:20px;--gy:13px}
-.home .story-ends .card:hover::before,.home #agents .agent:hover::before,.home #integrations .int:hover::before,.home #capabilities .card:hover::before,.pcard:hover .pcard-top::before{transform:rotate(-5deg) translate(-8px,-8px)}
+.home .story-ends .card:hover::before,.home #agents .agent:hover::before,.home #integrations .int:hover::before,.home #capabilities .card:hover::before{transform:rotate(-5deg) translate(-8px,-8px)}
 
 /* products: the banner carries the glass shapes, and each product has its own tint */
-.pcards .pcard{--tone:var(--acc)}
-.pcards .pcard:nth-child(6n+2){--tone:var(--purple)}
-.pcards .pcard:nth-child(6n+3){--tone:var(--green)}
-.pcards .pcard:nth-child(6n+4){--tone:var(--orange)}
-.pcards .pcard:nth-child(6n+5){--tone:var(--blue)}
-.pcards .pcard[style*="E84271"]{--tone:var(--pink)}
-.pcard-top:not(.art){position:relative;overflow:hidden;isolation:isolate;--gs:120px;--gx:32px;--gy:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 26%,var(--card)),color-mix(in srgb,var(--tone) 6%,var(--card)) 85%)}
-.pcard-top:not(.art)::before{right:-14px;bottom:-44px}
-.pcard:hover{border-color:var(--tone)}
-.pcard-foot .inline::after{content:" \2192"}
 
-@media(prefers-reduced-motion:reduce){.home .story-ends .card::before,.home #agents .agent::before,.home #integrations .int::before,.home #capabilities .card::before,.pcard-top:not(.art)::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.home .story-ends .card::before,.home #agents .agent::before,.home #integrations .int::before,.home #capabilities .card::before{transition:none}}
 
 /* ---------- Native AI story: an agent at work (orb, live status, checklist, result card, a person approves) ---------- */
 /* The stage is a container: type and spacing scale with its width (cqw), and the layers stack in one grid cell so it grows on small screens. */
@@ -1429,21 +1405,6 @@ body.demo-max{overflow:hidden}
 .o-drawer .o-ctl{margin-top:18px}
 .o-drawer .caption{margin-top:14px}
 @media(max-width:600px){.o-drawer .o-tabs{bottom:10px}.o-drawer .o-dbody{padding-bottom:10px}}
-/* ---------- Products: the product cards move sideways as the page scrolls ----------
-   Wide screens: the row is pinned and vertical scrolling slides it left (products.js adds .hs-on).
-   Phones: a row you swipe, with snap. Reduced motion on wide screens: the normal grid. */
-.hs-on .pcards{display:flex;gap:20px;width:max-content;will-change:transform}
-.hs-on .pcards .pcard{flex:0 0 340px}
-.hs-on .hs-pin{position:sticky;top:var(--hs-top,140px)}
-.hs-bar{height:3px;border-radius:var(--r-xs);background:var(--border);margin-top:22px;max-width:240px;overflow:hidden}
-.hs-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--hs-p,0));background:var(--brand)}
-.hs:not(.hs-on) .hs-bar{display:none}
-@media(max-width:760px){
-  .pcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 24px 18px;scroll-padding:0 24px}
-  .pcards::-webkit-scrollbar{display:none}
-  .pcards .pcard{flex:0 0 82%;scroll-snap-align:start}
-  .pcards .pcard:hover{transform:none}
-}
 /* ---------- Motion and consistency (17 Dec 2026, after the emil-design-eng guidance) ----------
    One set of curves and durations for the whole site (see DESIGN.md). Every control gives a slight
    press; cards share one hover lift, on mouse devices only; menus and the drawer are quicker. */
@@ -1659,3 +1620,90 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
   .ab-c p{font-size:13px}
   .ab-foot{flex-direction:column;align-items:flex-start}
 }
+
+/* ===== Products: cards that show each product at work ===== */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pcard{--tone:var(--brand);position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:var(--r-xl);background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 13%,var(--card)),var(--card) 70%)}
+.pc-books{--tone:var(--pink);grid-column:span 2}
+.pc-inv{--tone:var(--green)}.pc-pro{--tone:var(--orange)}.pc-plm{--tone:var(--blue)}.pc-qua{--tone:var(--purple)}
+.pcard:hover{border-color:var(--tone)}
+.pc-head{padding:22px 22px 0;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:6px 10px;align-items:center}
+.pc-head h3{margin:0;font-size:20px}
+.pc-head h3 button{all:unset;cursor:pointer}
+.pc-head h3 button::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r-xl)}
+.pc-head h3 button:focus-visible::after{outline:3px solid var(--brand);outline-offset:-3px}
+.pc-head p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.45;color:var(--muted-fg)}
+.pc-head .badge{justify-self:start}
+.pc-arrow{width:32px;height:32px;border-radius:var(--r-md);display:grid;place-items:center;transition:background-color var(--d-fast) ease}
+.pc-arrow::before{content:"\2197";font-size:18px;line-height:1;color:var(--fg)}
+.pcard:hover .pc-arrow{background:color-mix(in srgb,var(--tone) 30%,var(--card))}
+.pc-pic{position:relative;margin-top:auto;height:250px;padding:18px 22px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:13px;line-height:1.35;color:var(--fg)}
+.pc-pic small,.pc-pic em{font-style:normal;font-size:12px;color:var(--muted-fg)}
+.px-note,.px-doc,.px-entry,.px-wo,.px-rows>div,.px-tree>div{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md)}
+.px-note{padding:9px 12px;display:grid;box-shadow:var(--shadow-3);border-left:3px solid var(--tone);transition:transform var(--d-ui) var(--ease-out)}
+.px-note span{color:var(--muted-fg)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.pcard:hover .px-note,.pcard:hover .px-btn{transform:translateY(-3px)}}
+/* Books: three papers become one entry */
+.px-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.px-doc{padding:12px 14px;display:grid;gap:1px;box-shadow:var(--shadow-xs)}
+.px-doc b{font-size:15px}
+.px-doc+.px-doc span{color:var(--success);font-weight:600}
+.px-join{height:30px;margin:-12px 16.6% ;border:2px solid color-mix(in srgb,var(--tone) 55%,var(--border));border-top:0;border-radius:0 0 12px 12px;position:relative}
+.px-join::before{content:"";position:absolute;left:50%;top:0;height:44px;border-left:2px solid color-mix(in srgb,var(--tone) 55%,var(--border));margin-left:-1px}
+.px-entry{margin:14px 8% 0;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-3);position:relative}
+.px-entry>div{display:grid}
+.px-entry b{font-size:15px}
+.px-btn{background:var(--navy);color:#fff;font-weight:700;padding:9px 16px;border-radius:var(--r-md);transition:transform var(--d-ui) var(--ease-out)}
+/* Inventory: bins, one running low */
+.px-bins{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.px-bins i{height:54px;border:1px solid var(--border);border-radius:var(--r-sm);background:linear-gradient(0deg,color-mix(in srgb,var(--green) 55%,var(--card)) var(--n),var(--card) var(--n))}
+.px-bins .low{border:2px solid var(--orange);background:linear-gradient(0deg,var(--orange) var(--n),var(--card) var(--n))}
+.pc-inv .px-note{border-left-color:var(--orange)}
+/* Procurement: quotes side by side */
+.px-rows{display:grid;gap:7px}
+.px-rows>div{padding:8px 11px;display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:8px;align-items:baseline}
+.px-rows em{text-align:right}
+.px-rows .best{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--card))}
+/* PLM: a parts list and its change */
+.px-tree{display:grid;gap:6px}
+.px-tree>div{padding:6px 10px;display:flex;align-items:center;gap:6px}
+.px-tree b{margin-right:auto;font-size:13px}
+.px-tree .k{margin-left:20px}
+.px-tree span{font-size:12px;font-weight:600;padding:1px 6px;border-radius:var(--r-xs)}
+.px-tree .old{color:var(--muted-fg);text-decoration:line-through}
+.px-tree .new{background:var(--c-blue-bg);color:var(--c-blue-fg)}
+.px-tree .ch{border-color:var(--blue)}
+/* MES: a work order moving down the line */
+.px-wo{padding:10px 12px;display:grid;gap:4px}
+.px-bar{height:8px;border-radius:var(--r-pill);background:var(--muted);overflow:hidden;margin:2px 0}
+.px-bar i{display:block;height:100%;width:var(--w);background:var(--tone);border-radius:inherit}
+.px-line{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.px-line i{font-style:normal;font-size:12px;font-weight:600;text-align:center;padding:5px 0;border-radius:var(--r-sm);background:var(--muted);color:var(--fg)}
+.px-line .d{background:var(--c-teal-bg);color:var(--c-teal-fg)}
+.px-line .on{background:var(--navy);color:#fff}
+/* Quality: a control chart with one point over the limit */
+.px-ch{position:relative}
+.px-chart{display:block;width:100%;height:120px;overflow:visible}
+.px-chart path{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.px-chart .lim{stroke:var(--destructive);stroke-dasharray:5 4}
+.px-chart .mid{stroke:var(--border)}
+.px-chart .run{stroke:var(--purple);stroke-width:2.5;stroke-linejoin:round}
+.pc-qua .pc-pic{justify-content:flex-end}
+.px-dot{position:absolute;left:calc(72.3% - 6px);top:calc(9.2% - 6px);width:12px;height:12px;border-radius:50%;background:var(--destructive);border:2px solid var(--card)}
+/* Project Management: a plan and its budget */
+.px-gantt{display:grid;gap:8px;padding:10px 0;background:repeating-linear-gradient(90deg,var(--border) 0 1px,transparent 1px 25%)}
+.px-gantt div{margin-left:var(--s);width:var(--l);background:color-mix(in srgb,var(--tone) 34%,var(--card));border-radius:var(--r-sm);padding:6px 9px;font-weight:600;white-space:nowrap}
+.px-pair{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#products .caption{margin-top:18px}
+@media(max-width:1100px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .pcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:6px 24px 18px;scroll-padding:0 24px}
+  .pcards::-webkit-scrollbar{display:none}
+  .pcards .pcard{flex:0 0 min(84%,340px);scroll-snap-align:start}
+  .px-docs{gap:6px}
+  .px-doc{padding:8px}
+  .px-doc b{font-size:13px}
+  .px-entry{margin-inline:0;padding:10px}
+  .px-entry b{font-size:13px}
+}
+@media(max-width:360px){.pc-pic{padding-inline:14px;gap:9px}.px-docs{gap:4px}.px-doc{padding:6px}.px-doc b{font-size:12px}}

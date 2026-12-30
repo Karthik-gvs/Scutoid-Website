@@ -306,20 +306,28 @@ const META = {
   flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['books', 'Account', 'Cash, tax and close. First release']],
   cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive, without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
+/* Small pictures of each product at work, drawn in HTML and CSS. Sample data only. */
+const bin = (n, low) => `<i class="${low ? 'low' : ''}" style="--n:${n}%"></i>`;
+const PIC = {
+  books: `<div class="px-docs"><div class="px-doc"><small>Supplier bill</small><b>Mehta Castings</b><span>₹4,81,440</span></div><div class="px-doc"><small>Order</small><b>PO-7710</b><span>Matches</span></div><div class="px-doc"><small>Goods receipt</small><b>GRN-2291</b><span>Matches</span></div></div>
+    <div class="px-join"></div>
+    <div class="px-entry"><div><small>Entry drafted by Scutoid</small><b>Purchases, GST and payable</b></div><span class="px-btn">Approve</span></div>`,
+  inv: `<div class="px-bins">${bin(80)}${bin(55)}${bin(90)}${bin(70)}${bin(35)}${bin(16, 1)}${bin(85)}${bin(60)}${bin(75)}${bin(45)}${bin(95)}${bin(65)}</div><div class="px-note"><b>Connector J7</b><span>Low. 12 left in bin B2</span></div>`,
+  pro: `<div class="px-rows"><div><b>Supplier A</b><span>₹98,400</span><em>9 days</em></div><div class="best"><b>Supplier B</b><span>₹92,300</span><em>6 days</em></div><div><b>Supplier C</b><span>₹95,100</span><em>14 days</em></div></div><div class="px-note"><b>Supplier B suggested</b><span>Lowest price, soonest delivery</span></div>`,
+  plm: `<div class="px-tree"><div><b>Controller board</b><span class="old">Rev B</span><span class="new">Rev C</span></div><div class="k"><b>Bare board</b></div><div class="k ch"><b>Connector J7</b><span class="new">Changed</span></div><div class="k"><b>Regulator</b></div></div><div class="px-note"><b>Before you approve</b><span>2 open orders use Rev B</span></div>`,
+  mes: `<div class="px-wo"><small>Work order</small><b>WO-2231, Line 2</b><div class="px-bar"><i style="--w:70%"></i></div><span>168 of 240 boards</span></div><div class="px-line"><i class="d">Load</i><i class="d">Solder</i><i class="on">Test</i><i>Pack</i></div><div class="px-note"><b>Board 168</b><span>Built from reel R-88</span></div>`,
+  qua: `<div class="px-ch"><svg class="px-chart" viewBox="0 0 260 130" preserveAspectRatio="none"><path class="lim" d="M0 24H260M0 106H260"/><path class="mid" d="M0 65H260"/><path class="run" d="M8 70L38 58L68 74L98 52L128 66L158 44L188 12L218 60L248 64"/></svg><i class="px-dot"></i></div><div class="px-note"><b>Above the limit</b><span>Lot held, corrective action opened</span></div>`,
+  pm: `<div class="px-gantt"><div style="--s:0%;--l:42%"><span>Design</span></div><div style="--s:26%;--l:44%"><span>Tooling</span></div><div style="--s:56%;--l:38%"><span>First build</span></div></div><div class="px-wo"><span class="px-pair"><b>Budget</b><em>62% used or committed</em></span><div class="px-bar"><i style="--w:62%"></i></div></div>`
+};
 function renderPage() {
   const m = META;
   $('flowTitle').textContent = m.flowTitle; $('flowSub').textContent = m.flowSub;
   $('pcTitle').textContent = m.cardsTitle; $('pcSub').textContent = m.cardsSub;
   const fl = $('pFlow'); fl.style.setProperty('--n', m.flow.length);
   fl.innerHTML = m.flow.map(([k, step, d], i) => `<li><div class="node" style="--acc:${ACC[k]}"><img src="${APPS[k].logo}" alt=""></div><span class="step">Step ${i + 1}</span><b>${step}</b><small>${d}</small></li>`).join('');
-  $('pCards').innerHTML = KEYS.map(k => {
-    const d = PD[k], a = APPS[k];
-    return `<article class="card pcard" style="--acc:${ACC[k]}"><div class="pcard-top"></div>
-      <img class="pcard-logo" src="${a.logo}" alt="" width="56" height="56">
-      <div class="pcard-body"><h3>${a.label}</h3><p class="ptag">${d.tag}</p>
-        <ul class="ticks tight">${d.points.slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul>
-        <div class="pcard-foot"><span class="badge ${k === 'books' ? 'pink' : 'purple'} dot">${k === 'books' ? 'First release' : 'In development'}</span><button type="button" class="inline" data-p="${k}">Explore overview</button></div></div></article>`;
-  }).join('');
+  $('pCards').innerHTML = KEYS.map(k => `<article class="pcard pc-${k}">
+      <div class="pc-head"><h3><button type="button" data-p="${k}">${APPS[k].label}</button></h3><span class="pc-arrow" aria-hidden="true"></span><p>${PD[k].tag}</p>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</div>
+      <div class="pc-pic" aria-hidden="true">${PIC[k]}</div></article>`).join('');
   document.querySelectorAll('#pChips [data-p], #pCards [data-p]').forEach(b => b.addEventListener('click', () => goTo('p-' + b.dataset.p)));
 }
 
@@ -357,55 +365,3 @@ buildRail(); render(KEYS[0]); renderPage(); buildProducts(); demoStep(2);
 const wantP = new URLSearchParams(location.search).get('p');
 const startProduct = wantP === 'fin' ? 'books' : wantP;
 if (KEYS.includes(startProduct)) setTimeout(() => goTo('p-' + startProduct), 60);
-
-/* ---------- Product cards move sideways as the page scrolls (wide screens, motion allowed) ----------
-   The row is pinned below the bars; each pixel scrolled down moves it one pixel left.
-   Phones get a swipe row (CSS). Reduced motion keeps the grid. Keyboard focus scrolls the card into view. */
-(() => {
-  const hs = document.getElementById('pHs'), track = document.getElementById('pCards');
-  if (!hs || !track) return;
-  const pin = hs.querySelector('.hs-pin');
-  const bar = document.createElement('div'); bar.className = 'hs-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
-  pin.appendChild(bar);
-  const wide = matchMedia('(min-width: 761px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  let dist = 0, top = 140, raf = 0;
-  const barsBottom = () => {
-    // header plus the floating section bar, which shows two rows (sections and product chips) over this part of the page
-    const nav = document.querySelector('.nav');
-    return (nav ? nav.getBoundingClientRect().height : 64) + 128;
-  };
-  const paint = () => {
-    raf = 0;
-    if (!hs.classList.contains('hs-on')) return;
-    const x = Math.min(Math.max(top - hs.getBoundingClientRect().top, 0), dist);
-    track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-    hs.style.setProperty('--hs-p', dist ? (x / dist).toFixed(4) : 0);
-  };
-  const layout = () => {
-    hs.classList.remove('hs-on'); hs.style.height = ''; track.style.transform = '';
-    if (!wide.matches || still.matches) return;
-    hs.classList.add('hs-on');
-    dist = Math.ceil(track.scrollWidth - hs.clientWidth);
-    if (dist <= 8) { hs.classList.remove('hs-on'); track.style.transform = ''; return; }
-    const h = pin.getBoundingClientRect().height;
-    top = Math.round(Math.max(barsBottom(), (innerHeight - h) / 2));
-    if (top + h > innerHeight) { hs.classList.remove('hs-on'); track.style.transform = ''; return; } // too short a window: keep the grid
-    hs.style.setProperty('--hs-top', top + 'px');
-    hs.style.height = (h + dist) + 'px';
-    paint();
-  };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
-  addEventListener('resize', layout);
-  addEventListener('load', layout);
-  wide.addEventListener('change', layout); still.addEventListener('change', layout);
-  new MutationObserver(layout).observe(track, { childList: true });
-  // Keyboard: bring a focused card into the visible part of the row
-  track.addEventListener('focusin', ev => {
-    if (!hs.classList.contains('hs-on')) return;
-    const card = ev.target.closest('.pcard'); if (!card) return;
-    const x = Math.min(Math.max(card.offsetLeft, 0), dist);
-    // after the browser's own focus scrolling, move the page so the row shows this card
-    setTimeout(() => scrollTo({ top: scrollY + hs.getBoundingClientRect().top - top + x, behavior: 'instant' }), 0);
-  });
-  layout();
-})();
