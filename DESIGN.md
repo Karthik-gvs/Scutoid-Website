@@ -17,15 +17,15 @@ The look of this site, written down so every page stays the same. Values come fr
 ## Type
 - Font: Manrope. Body 16 px, line height 1.5. `Manrope Fallback` is Arial sized to match, so text does not move while the web font loads.
 - Form fields are 16 px on touch screens, so iOS does not zoom in.
-- `h1` clamp(34–56 px), weight 700, tight tracking. `h2` clamp(28–40 px). `h3` 18 px.
-- Section head: `p.label` (14 px, 600) → `h2` → `p.sub` (18 px, muted). Hero intro `.lead` 19 px.
-- Highlight a short phrase in an `h2` with `<mark class="hl">`; gradient text with `.grad`.
+- `h1` clamp(34–56 px), weight 700, tight tracking. `h2` clamp(26–36 px). `h3` 18 px.
+- Section head: `h2` → `p.sub` (18 px, muted). Add a `p.label` above only when it says something the heading does not, and on no more than one section in three. Hero intro `.lead` 19 px.
+- Highlight a short phrase in an `h2` with `<mark class="hl">`. No gradient text **(Karthik, 30 Dec 2026)**: `.grad` is a solid light teal.
 
 ## Shape and space
 - Card radius 12 px, button radius 8 px, pills and chips 999 px, large panels 16 px.
 - Use the radius tokens, never a raw value: `--r-xs` 4, `--r-sm` 6, `--r-md` 8, `--r-lg` 12, `--r-xl` 16, `--r-pill` 999 px.
 - Section padding 88 px top and bottom; content width 1200 px (`.wrap`, 24 px side padding).
-- Cards: 1 px `--border`, `--shadow-xs`. Glass surfaces use `.glass`.
+- Cards: 1 px `--border`, `--shadow-xs`, 24 px padding and 24 px gaps. Shadows come only from `--shadow-xs`, `-2` (selected controls), `-3` (menus, floating cards), `-4` (large frames, dialogs) and `-side` (drawers). Glass surfaces use `.glass`.
 
 ## Components
 - Buttons: always `class="btn btn-t1"` … `btn-t4` (t1 primary, t2 outline primary, t3 soft, t4 outline neutral), with `lg` or `sm` for size. Do not use the short `t1` form; hero overrides only match `btn-t1`.
@@ -43,13 +43,14 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 | `--ease-drawer` | `cubic-bezier(.32,.72,0,1)` | the AI Principles drawer opening |
 | `--d-press` | 140 ms | press feedback |
 | `--d-fast` | 180 ms | colour and border changes, menu closing |
-| `--d-ui` | 240 ms | card lift, shadows |
+| `--d-ui` | 240 ms | card lift |
 
 - Every control scales to `.97` while pressed.
 - Cards lift 3 px on hover, only on mouse devices (`(hover:hover) and (pointer:fine)`); never on touch.
 - Menus: open about 300 ms, items follow 30 ms apart; close in 180 ms. Closing is always faster than opening. No `ease-in`.
 - Drawer: opens in 420 ms, closes in 280 ms.
 - Scroll-in reveal (`.sr` → `.sr.in`): 16 px rise and fade, 600 ms.
+- Hover never changes a shadow. Animate only transform, opacity and colour, never width or height. Backgrounds do not drift.
 - Name the properties in `transition`; never `transition: all` or a bare duration.
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
