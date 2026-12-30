@@ -1,9 +1,10 @@
-/* Pricing: switch the plans between Scutoid Works, Works with Finance and Finance only */
+/* Pricing: switch the plans between Scutoid Books and Scutoid Works */
 (function () {
   const tabs = [...document.querySelectorAll('[data-pack-btn]')];
   const panel = document.getElementById('plans');
   if (!tabs.length || !panel) return;
-  const QS = { fin: 'finance', finonly: 'finance-only' };
+  const QS = { works: 'works' };
+  const OLD = { finance: 'works', 'works-with-books': 'works' };   // older links
   const set = (pack, focus) => {
     tabs.forEach(t => {
       const on = t.dataset.packBtn === pack;
@@ -22,7 +23,7 @@
       set(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.packBtn, true);
     });
   });
-  const want = new URLSearchParams(location.search).get('pack');
+  const asked = new URLSearchParams(location.search).get('pack'), want = OLD[asked] || asked;
   const hit = Object.keys(QS).find(k => QS[k] === want);
   if (hit) set(hit);
 })();

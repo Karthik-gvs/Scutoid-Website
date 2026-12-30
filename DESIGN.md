@@ -3,11 +3,16 @@
 The look of this site, written down so every page stays the same. Values come from `styles.css`. Decisions marked **(Karthik)** were made by the site owner; keep them unless he changes them.
 
 ## Brand and colour
-- Brand teal `--brand #2DA2B5` (dark `#24818F`, light `#81C7D3`). Navy `--navy #16182C`. Finance pink `#E84271`. Space purple `#9C2DB7`.
+- Brand teal `--brand #2DA2B5` (dark `#24818F`, light `#81C7D3`). Navy `--navy #16182C`. Books pink `#E84271`. Purple `#9C2DB7` marks AI.
 - Neutral first: background `--bg #F6F6F6`, cards `--card #FFFFFF`, text `--fg`, secondary text `--muted-fg`, lines `--border`.
 - Use the CSS variables, never raw hex in new rules, so light and dark (`:root[data-theme=dark]`) both work. Tints are `color-mix(in srgb, var(--brand) N%, …)`.
-- Scutoid Space pages are always dark.
-- Name: Scutoid AI Labs, Scutoid Works, Scutoid Space, Scutoid Agents. Not OANI **(Karthik, 17 Dec 2026)**. The four AI Principles are 1 Real work, 2 Open about AI, 3 Built in, 4 People decide **(Karthik)**.
+- Pages are light. The application preview on the Products page can switch to dark.
+- Name: Scutoid AI Labs, Scutoid Works, Scutoid Books, Scutoid Agents. Not OANI **(Karthik, 17 Dec 2026)**. Scutoid Space is not being built, so it does not appear on the site **(Karthik, 30 Dec 2026)**. The four AI Principles are 1 Real work, 2 Open about AI, 3 Built in, 4 People decide **(Karthik)**.
+
+## Products and claims
+- Scutoid Works is the only product line. Books is its first release and leads every list: Books, Inventory, Procurement, PLM, MES, Quality, Project Management **(Karthik, 30 Dec 2026)**. The accounting product is Books, not Finance.
+- Books content comes from the Books PRDs. India comes first.
+- AI drafts. A person posts, files and pays. Never say that Books makes a customer "compliant", and make no comparisons with competitors: name them only as systems people move from.
 
 ## Type
 - Font: Manrope. Body 16 px, line height 1.5.
@@ -47,6 +52,8 @@ One set of curves and durations (end of `styles.css`, "Motion and consistency"):
 - Reduced motion: no transitions, no press scale, no lift (the global rule near the top of `styles.css` plus the block at the end).
 - Removed at Karthik's request, do not bring back: ripple rings behind the hero story cards.
 
-## Placeholders to replace before launch
+## Works pricing
+- Not set yet **(Karthik, 30 Dec 2026)**. The pricing page says prices are to be announced. Do not show amounts or an offer until he gives them.
 
-- **Pricing (pricing.html), set 17/12/2026, illustrative only:** per month, excluding GST. Scutoid Works: 1 user ₹2,500, 5 users ₹10,000, 5 users with AI ₹15,000. Works with Finance: ₹3,000, ₹12,000, ₹18,000. Finance only: ₹1,200, ₹5,000, ₹7,500. All 50% off for the first 12 months. Values live in pricing.html (comment above #plans-section) and in the generator note in this file.
+## Books pricing
+- Final **(Karthik, 30 Dec 2026)**. From the Books PRD price book, SB-PRD-001 Appendix P13: Free ₹0, Starter ₹719, Standard ₹1,439, Professional ₹2,879, Premium ₹5,399 a month, before GST. A year costs 10 months. No first-year discount. When the price book changes, change pricing.html.
