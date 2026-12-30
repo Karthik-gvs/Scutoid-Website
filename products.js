@@ -2,13 +2,9 @@
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 /* ---------- Application glimpse (illustrative data) ---------- */
-// Accents follow the design system: operations = teal, Books = pink (color-tokens.md, App accent tokens)
-const TEAL = { brand: '#2DA2B5', dark: '#24818F', light: '#81C7D3', fg: '#0C0C0C' };
-const PINK = { brand: '#E84271', dark: '#C73660', light: '#F18EAA', fg: '#FFFFFF' };
-
 const APPS = {
   plm: {
-    label: 'PLM', logo: 'assets/1.PLM.png', accent: TEAL, crumb: 'Design', title: 'Parts', view: 'All Parts', newLabel: 'New Part',
+    label: 'PLM', logo: 'assets/1.PLM.png', crumb: 'Design', title: 'Parts', view: 'All Parts', newLabel: 'New Part',
     kpis: [['Active parts', '1,248', 'purple', null, '+4.2%', 'up', 'across 18 assemblies'], ['Open changes', '14', 'blue', null, '−2', 'down', '3 awaiting approval'], ['AI flags', '3', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Part', 'Name', 'Phase', 'Revision', 'Owner'],
     rows: [
@@ -24,7 +20,7 @@ const APPS = {
     ]
   },
   mes: {
-    label: 'MES', logo: 'assets/1.MES_Manufactoring.png', accent: TEAL, crumb: 'Manufacturing', title: 'Work Orders', view: 'All Work Orders', newLabel: 'New Work Order',
+    label: 'MES', logo: 'assets/1.MES_Manufactoring.png', crumb: 'Manufacturing', title: 'Work Orders', view: 'All Work Orders', newLabel: 'New Work Order',
     kpis: [['In progress', '23', 'blue', null, '+3', 'up', 'on 4 lines'], ['On hold', '2', 'orange', null, '+1', 'down', 'quality hold'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Work order', 'Item', 'Quantity', 'Status', 'Due'],
     rows: [
@@ -40,7 +36,7 @@ const APPS = {
     ]
   },
   pro: {
-    label: 'Procurement', logo: 'assets/1.Procurement.png', accent: TEAL, crumb: 'Buy', title: 'Purchase Orders', view: 'All Orders', newLabel: 'New Order',
+    label: 'Procurement', logo: 'assets/1.Procurement.png', crumb: 'Buy', title: 'Purchase Orders', view: 'All Orders', newLabel: 'New Order',
     kpis: [['Open orders', '38', 'blue', null, '+5', 'up', '₹62,40,000.00 committed'], ['Awaiting approval', '6', 'orange', null, '+2', 'down', 'oldest 3 days'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Order', 'Supplier', 'Amount', 'Status', 'Delivery'],
     rows: [
@@ -56,7 +52,7 @@ const APPS = {
     ]
   },
   inv: {
-    label: 'Inventory', logo: 'assets/1.Inventory.png', accent: TEAL, crumb: 'Stock', title: 'Batches', view: 'All Batches', newLabel: 'New Batch',
+    label: 'Inventory', logo: 'assets/1.Inventory.png', crumb: 'Stock', title: 'Batches', view: 'All Batches', newLabel: 'New Batch',
     kpis: [['Items in stock', '3,420', 'blue', null, '+1.8%', 'up', 'across 4 locations'], ['With job workers', '5', 'orange', null, '+1', 'down', 'goods out'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Batch', 'Item', 'Quantity', 'Location', 'Status'],
     rows: [
@@ -71,7 +67,7 @@ const APPS = {
     ]
   },
   qua: {
-    label: 'Quality', logo: 'assets/3.Quality.svg', accent: TEAL, crumb: 'Assure', title: 'Corrective Actions', view: 'All Corrective Actions', newLabel: 'New Corrective Action',
+    label: 'Quality', logo: 'assets/3.Quality.svg', crumb: 'Assure', title: 'Corrective Actions', view: 'All Corrective Actions', newLabel: 'New Corrective Action',
     kpis: [['Open corrective actions', '9', 'blue', null, '+2', 'up', '3 due this week'], ['Supplier requests', '4', 'orange', null, '+1', 'down', 'awaiting reply'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Action', 'Subject', 'Method', 'Status', 'Due'],
     rows: [
@@ -87,7 +83,7 @@ const APPS = {
     ]
   },
   pm: {
-    label: 'Project Management', logo: 'assets/3.Project.svg', accent: TEAL, crumb: 'Deliver', title: 'Projects', view: 'All Projects', newLabel: 'New Project',
+    label: 'Project Management', logo: 'assets/3.Project.svg', crumb: 'Deliver', title: 'Projects', view: 'All Projects', newLabel: 'New Project',
     kpis: [['Active projects', '11', 'blue', null, '+1', 'up', '2 at a stage gate'], ['Committed cost', '₹1,48,20,000.00', 'orange', null, '+6.4%', 'up', 'of ₹1,62,00,000.00 budget'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Project', 'Name', 'Type', 'Stage', 'Due'],
     rows: [
@@ -103,7 +99,7 @@ const APPS = {
     ]
   },
   books: {
-    label: 'Books', logo: 'assets/2.Books.png', accent: PINK, crumb: 'Purchases', title: 'Bills', view: 'All Bills', newLabel: 'New Bill',
+    label: 'Books', logo: 'assets/2.Books.png', crumb: 'Purchases', title: 'Bills', view: 'All Bills', newLabel: 'New Bill',
     kpis: [['Payables', '₹16,00,000.00', 'orange', null, '−4.1%', 'down', '12 bills due'], ['Receivables', '₹12,00,000.00', 'purple', null, '+8.2%', 'up', '7 overdue'], ['AI flags', '2', 'purple', 'sparkles', '+1', 'down', 'to review']],
     cols: ['Bill', 'Supplier', 'Amount', 'Status', 'Due'],
     rows: [
@@ -127,82 +123,91 @@ const icon = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>
 const badge = ([t, tone]) => `<span class="badge ${tone}${tone === 'outline' ? '' : ' dot'}">${t}</span>`;
 
 function buildRail() {
-  rail.innerHTML = `<img class="mark" src="assets/Scutoid_Mark_Vector.svg" alt="Scutoid">` +
-    KEYS.map(k => { const a = APPS[k]; return `<button data-app="${k}" aria-label="${a.label}" title="${a.label}"><img src="${a.logo}" alt=""><span>${a.label}</span></button>`; }).join('');
+  rail.innerHTML = `<div class="rail-top"><img src="assets/Scutoid_Mark_Vector.svg" alt=""><b>Scutoid Works</b></div>` +
+    KEYS.map(k => { const a = APPS[k]; return `<button type="button" data-app="${k}"><img src="${a.logo}" alt=""><span>${a.label}</span></button>`; }).join('');
   rail.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { render(b.dataset.app); demoStep(2); }));
 }
 
+const flagsOf = r => r.find.filter(f => f[0] === 'warn').length;
+const isFigure = v => typeof v === 'string' && /^[₹\d][\d,.]*$/.test(v);
+
 function render(key) {
-  current = key; const a = APPS[key];
-  app.style.setProperty('--brand', a.accent.brand);
-  app.style.setProperty('--brand-dark', a.accent.dark);
-  app.style.setProperty('--brand-light', a.accent.light);
-  app.style.setProperty('--brand-fg', a.accent.fg);
+  current = key; const a = APPS[key], last = a.cols.length - 1;
   rail.querySelectorAll('button').forEach(b => {
     if (b.dataset.app === key) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
   });
-  $('crumb').textContent = a.crumb; $('ptitle').textContent = a.title;
-  $('viewName').textContent = a.view; $('newLabel').textContent = a.newLabel;
-  $('kpis').innerHTML = a.kpis.map(([label, val, tone, ic, delta, dir, note]) => `
-    <div class="kpi"><div class="kpi-top"><span>${label}</span><div class="tile sm ${tone}">${icon(ic || 'file')}</div></div>
-    <strong>${val}</strong><div class="kpi-foot"><span class="badge outline ${dir}">${icon(dir === 'up' ? 'up' : 'down')}${delta}</span><small>${note}</small></div></div>`).join('');
-  const last = a.cols.length - 1;
-  thead.innerHTML = `<tr>${a.cols.map((c, i) => `<th class="${i === last ? 'col-x' : ''}">${c}</th>`).join('')}</tr>`;
-  tbody.innerHTML = a.rows.map((r, ri) => `<tr tabindex="0" data-i="${ri}" aria-selected="false">${r.c.map((v, i) =>
-    `<td class="${i > 0 && !Array.isArray(v) ? 'sub' : ''} ${i === last ? 'col-x' : ''}">${Array.isArray(v) ? badge(v) : v}</td>`).join('')}</tr>`).join('');
+  $('crumb').textContent = a.crumb; $('ptitle').textContent = a.title; $('newLabel').textContent = a.newLabel;
+  $('kpis').innerHTML = a.kpis.map(([label, val, , ic, delta, dir, note]) => `
+    <div class="kpi"><span>${ic ? icon(ic, 'ai-mark') : ''}${label}</span><strong>${val}</strong><small><b>${delta}</b> ${note}</small></div>`).join('');
+  const cls = (i, v) => [isFigure(v) ? 'num' : '', i === last ? 'col-x' : ''].join(' ').trim();
+  thead.innerHTML = `<tr>${a.cols.map((c, i) => `<th scope="col" class="${cls(i, a.rows[0].c[i])}">${c}</th>`).join('')}</tr>`;
+  tbody.innerHTML = a.rows.map((r, ri) => `<tr tabindex="0" data-i="${ri}">${r.c.map((v, i) =>
+    `<td class="${cls(i, v)}">${Array.isArray(v) ? badge(v) : v}</td>`).join('')}</tr>`).join('');
   tbody.querySelectorAll('tr').forEach(tr => {
     tr.addEventListener('click', () => { clearTimeout(clickTimer); clickTimer = setTimeout(() => toggleRow(+tr.dataset.i), 200); });
     tr.addEventListener('dblclick', () => { clearTimeout(clickTimer); toast('Double click opens the full record on its own page.'); });
     tr.addEventListener('keydown', e => { if (e.key === 'Enter') toggleRow(+tr.dataset.i); });
   });
-  closeQV();
+  const views = [[a.view, () => true], ['To Review', r => flagsOf(r) > 0], ['All Clear', r => !flagsOf(r)]];
+  $('views').innerHTML = views.map(([n, f], i) => `<button type="button" data-v="${i}">${n}<em>${a.rows.filter(f).length}</em></button>`).join('');
+  const show = v => {
+    closeQV();
+    $('views').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === v)));
+    tbody.querySelectorAll('tr').forEach(tr => { tr.hidden = !views[v][1](a.rows[+tr.dataset.i]); });
+    $('shown').textContent = a.rows.filter(views[v][1]).length + ' of ' + a.rows.length + ' shown';
+  };
+  $('views').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => show(i)));
+  show(0);
 }
 
 function toggleRow(i) { selected === i ? closeQV() : openQV(i); }
 
+const findings = r => `<div class="finds">${r.find.map(([t, x]) => `<div class="find ${t}">${icon(t === 'ok' ? 'check' : 'alert')}<span>${x}</span></div>`).join('')}</div>`;
+const aiTag = `<span class="ai-tag">${icon('sparkles', 'ai-mark')}AI’s Work</span>`;
+
 function openQV(i) {
-  selected = i; const a = APPS[current], r = a.rows[i];
-  tbody.querySelectorAll('tr').forEach(tr => tr.setAttribute('aria-selected', +tr.dataset.i === i));
-  const flags = r.find.filter(f => f[0] === 'warn').length;
+  selected = i; const a = APPS[current], r = a.rows[i], flags = flagsOf(r), st = r.c.findIndex(Array.isArray);
+  tbody.querySelectorAll('tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.i === i));
+  // four key figures, ruled like the record page in the prototype
+  const more = a.cols.map((c, n) => [c, r.c[n]]).filter(([, v], n) => n > 1 && !Array.isArray(v));
   qv.innerHTML = `<div class="qv-in">
-    <div class="qv-head"><img src="${a.logo}" alt=""><div><h5>${r.c[0]}</h5><p>${r.c[1]}</p></div>
+    <div class="qv-head"><div>${badge(r.c[st])}<h3>${r.c[0]}</h3><p>${r.c[1]}</p></div>
       <button class="ib" id="qvExp" aria-label="Open full record" title="Open full record">${icon('expand')}</button>
       <button class="ib" id="qvX" aria-label="Close" title="Close">${icon('x')}</button></div>
-    <div class="panel">${r.facts.map(([l, v]) => `<div class="lv"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
-    <div class="panel"><h6>${icon('sparkles')}Compliance AI ${flags ? `<span class="badge orange dot">${flags} to review</span>` : `<span class="badge green dot">All clear</span>`}</h6>
-      <div class="finds">${r.find.map(([t, x]) => `<div class="find ${t}"><span class="dotc">${icon(t === 'ok' ? 'check' : 'alert')}</span><span>${x}</span></div>`).join('')}</div></div>
-    <div class="qv-act">${flags ? `<button class="btn btn-t2 sm" id="qvReview">Review Findings</button>` : ''}<a class="inline" href="#experience" id="qvFull">View Full Entry</a></div></div>`;
-  qv.classList.add('open');
-  $('qvX').onclick = closeQV;
-  $('qvExp').onclick = $('qvFull').onclick = e => { e.preventDefault(); toast('The full record opens on its own page in the application.'); };
+    <dl class="keys">${[...more, ...r.facts].slice(0, 4).map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <div class="ai-box"><div class="ai-top">${aiTag}${flags ? `<span class="badge orange">${icon('alert')}Check</span>` : `<span class="badge green">${icon('check')}Ready</span>`}</div>${findings(r)}</div>
+    <div class="qv-act">${flags ? '<button type="button" class="btn btn-t1" id="qvReview">Review and Decide</button>' : ''}<button type="button" class="btn btn-t4" id="qvLater">${flags ? 'Later' : 'Close'}</button></div></div>`;
+  app.classList.add('open'); qv.classList.add('open');
+  $('qvX').onclick = $('qvLater').onclick = closeQV;
+  $('qvExp').onclick = () => toast('The full record opens on its own page in the application.');
   const rv = $('qvReview'); if (rv) rv.onclick = openDrawer;
   demoStep(rv ? 3 : 2.5);
 }
 
 function closeQV() {
-  selected = null; qv.classList.remove('open');
-  tbody.querySelectorAll('tr').forEach(tr => tr.setAttribute('aria-selected', 'false'));
+  selected = null; app.classList.remove('open'); qv.classList.remove('open');
+  tbody.querySelectorAll('tr').forEach(tr => tr.classList.remove('on'));
 }
 
 function openDrawer() {
   const r = APPS[current].rows[selected];
   drawer.innerHTML = `
-    <div class="dh"><h5>Review Findings</h5><button class="ib" id="dX" aria-label="Close">${icon('x')}</button></div>
+    <div class="dh"><h3>Review and Decide</h3><button class="ib" id="dX" aria-label="Close">${icon('x')}</button></div>
     <div class="db">
-      <div class="dsec"><h6>${r.c[0]} · ${r.c[1]}</h6><div class="finds">${r.find.map(([t, x]) => `<div class="find ${t}"><span class="dotc">${icon(t === 'ok' ? 'check' : 'alert')}</span><span>${x}</span></div>`).join('')}</div></div>
-      <div class="dsec"><h6>Suggested next step</h6><p style="margin:0;color:var(--fg)">${r.next}</p><p>Prepared by Compliance AI. Nothing changes until you approve.</p></div>
-      <div class="dsec"><h6>Signed approval</h6>
-        <label class="fld">Approval note<input type="text" placeholder="Add a note for the record"></label>
-        <label class="chk"><input type="checkbox" id="dChk"><span>I have reviewed these findings and approve the suggested next step.</span></label></div>
+      <p class="d-by">${icon('sparkles', 'ai-mark')}Prepared by Scutoid. A person approves.</p>
+      <div class="d-rec"><b>${r.c[0]}</b><span>${r.c[1]}</span></div>
+      <div class="ai-box"><h4>What Scutoid prepared</h4><p>${r.next}</p>${findings(r)}</div>
+      <label class="fld">Approval note<input type="text" placeholder="Add a note for the record"></label>
+      <label class="chk"><input type="checkbox" id="dChk"><span>I have reviewed these findings and approve the suggested next step.</span></label>
     </div>
-    <div class="df"><button class="btn btn-t4" id="dCancel">Cancel</button><button class="btn btn-t1" id="dOk" disabled>Sign and Approve</button></div>`;
+    <div class="df"><button type="button" class="btn btn-t4" id="dCancel">Later</button><button type="button" class="btn btn-t1" id="dOk" disabled>Sign and Approve</button></div>`;
   drawer.setAttribute('aria-hidden', 'false'); drawer.classList.add('on'); ov.classList.add('on');
   $('dX').onclick = $('dCancel').onclick = closeDrawer;
   $('dChk').onchange = e => { $('dOk').disabled = !e.target.checked; };
   $('dOk').onclick = () => { closeDrawer(); toast('Signed approval recorded with the record.', true); demoStep(5); };
   $('dX').focus(); demoStep(4);
 }
-function closeDrawer() { drawer.classList.remove('on'); ov.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); }
+function closeDrawer() { drawer.classList.remove('on'); ov.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!drawer.classList.contains('on')) drawer.innerHTML = ''; }, 300); }
 ov.addEventListener('click', closeDrawer);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (drawer.classList.contains('on')) closeDrawer(); else if (document.querySelector('.frame.max')) setMax(false); else if (selected !== null) closeQV(); } });
 
@@ -252,10 +257,10 @@ function renderPage() {
 
 /* ---------- Demo guide: steps, reset, full screen ---------- */
 const HINTS = {
-  1: 'Start by choosing a product in the left rail.',
+  1: 'Start by choosing a product in the menu.',
   2: 'Now select any row in the table to preview it.',
   2.5: 'This one is all clear. Try a row marked to review.',
-  3: 'Compliance AI found something. Choose Review Findings.',
+  3: 'Scutoid found something to check. Choose Review and Decide.',
   4: 'Read the findings, tick the box, then choose Sign and Approve.',
   5: 'Done. Your signed approval is recorded. Reset to try another product.'
 };
@@ -276,7 +281,8 @@ function setMax(on) {
 $('demoMax').addEventListener('click', () => setMax(!document.querySelector('.frame.max')));
 $('demoReset').addEventListener('click', () => { closeDrawer(); render(current); demoStep(2); });
 
-$('newBtn').addEventListener('click', () => toast('New records open in a form drawer.'));
+$('newBtn').addEventListener('click', () => toast('New records open in a full-width form.'));
+app.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => toast(b.dataset.say)));
 
 // links from before the overviews moved: products.html?p=books now lives at product.html?p=books
 if (askedFor('p')) location.replace('product.html?p=' + askedFor('p'));
