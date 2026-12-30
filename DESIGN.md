@@ -15,13 +15,15 @@ The look of this site, written down so every page stays the same. Values come fr
 - AI drafts. A person posts, files and pays. Never say that Books makes a customer "compliant", and make no comparisons with competitors: name them only as systems people move from.
 
 ## Type
-- Font: Manrope. Body 16 px, line height 1.5.
+- Font: Manrope. Body 16 px, line height 1.5. `Manrope Fallback` is Arial sized to match, so text does not move while the web font loads.
+- Form fields are 16 px on touch screens, so iOS does not zoom in.
 - `h1` clamp(34–56 px), weight 700, tight tracking. `h2` clamp(28–40 px). `h3` 18 px.
 - Section head: `p.label` (14 px, 600) → `h2` → `p.sub` (18 px, muted). Hero intro `.lead` 19 px.
 - Highlight a short phrase in an `h2` with `<mark class="hl">`; gradient text with `.grad`.
 
 ## Shape and space
 - Card radius 12 px, button radius 8 px, pills and chips 999 px, large panels 16 px.
+- Use the radius tokens, never a raw value: `--r-xs` 4, `--r-sm` 6, `--r-md` 8, `--r-lg` 12, `--r-xl` 16, `--r-pill` 999 px.
 - Section padding 88 px top and bottom; content width 1200 px (`.wrap`, 24 px side padding).
 - Cards: 1 px `--border`, `--shadow-xs`. Glass surfaces use `.glass`.
 

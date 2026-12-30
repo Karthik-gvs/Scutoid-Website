@@ -302,18 +302,14 @@ window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; r
 /* ---------- Hero, flow and cards ---------- */
 const ACC = { plm: '#2DA2B5', mes: '#2DA2B5', pro: '#2DA2B5', inv: '#2DA2B5', qua: '#2DA2B5', pm: '#2DA2B5', books: '#E84271' };
 const META = {
-  title: 'Scutoid Works', tag: 'Seven products · Six agents · One record',
-  lead: 'AI-native operations software for small and mid-size manufacturers. It runs the whole business on one record, from design to accounting, with local compliance built in. Scutoid Books is the first release. Each team decides how much of the work AI does, and people make every decision.',
   flowTitle: 'One record, from first quote to final payment.', flowSub: 'Quote, design, plan, buy, make, deliver and account, with projects, quality and traceability running through every step. Books, at the end of the line, is being released first. Each product works alone; used together they share one data model, so nothing is typed twice.',
   flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['books', 'Account', 'Cash, tax and close. First release']],
   cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive, without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
 function renderPage() {
   const m = META;
-  $('phTitle').textContent = m.title; $('phTag').textContent = m.tag; $('phLead').textContent = m.lead;
   $('flowTitle').textContent = m.flowTitle; $('flowSub').textContent = m.flowSub;
   $('pcTitle').textContent = m.cardsTitle; $('pcSub').textContent = m.cardsSub;
-  $('pChips').innerHTML = KEYS.map(k => `<button type="button" class="pchip" data-p="${k}"><img src="${APPS[k].logo}" alt="">${APPS[k].label}</button>`).join('');
   const fl = $('pFlow'); fl.style.setProperty('--n', m.flow.length);
   fl.innerHTML = m.flow.map(([k, step, d], i) => `<li><div class="node" style="--acc:${ACC[k]}"><img src="${APPS[k].logo}" alt=""></div><span class="step">Step ${i + 1}</span><b>${step}</b><small>${d}</small></li>`).join('');
   $('pCards').innerHTML = KEYS.map(k => {

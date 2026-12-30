@@ -10,7 +10,7 @@ form.addEventListener('submit', e => {
   });
   msg.classList.toggle('err', !ok);
   msg.textContent = ok ? 'Thanks. We will be in touch soon.' : 'Enter a valid email and your company name.';
-  if (ok) form.reset(); // front end only — connect to a backend before launch
+  if (ok) form.reset(); // front end only: connect to a backend before launch
 });
 
 
@@ -236,7 +236,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     btns.forEach((b, i) => {
       if (i === si) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       b.classList.toggle('done', i < si);
-      b.querySelector('u').style.width = (i < si ? 100 : i === si ? Math.min(100, el / SCENES[i].d * 100) : 0) + '%';
+      b.querySelector('u').style.transform = 'scaleX(' + (i < si ? 1 : i === si ? Math.min(1, el / SCENES[i].d) : 0) + ')';
     });
   }
   function tick(ts) {
@@ -305,7 +305,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     slides.forEach((s, i) => s.toggleAttribute('inert', i !== cur));   // hidden slides cannot be tabbed into
     prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
     count.textContent = (cur + 1) + ' / ' + slides.length;
-    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+    bar.style.transform = 'scaleX(' + (cur + 1) / slides.length + ')';
     fit();
     const sc = root.closest('.o-dbody');              // a new slide starts at its top
     if (sc) sc.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
