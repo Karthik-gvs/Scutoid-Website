@@ -14,123 +14,152 @@ form.addEventListener('submit', e => {
 });
 
 
-/* ---------- Native AI: six panels side by side, moved by the tabs, the arrows, a swipe or the arrow keys.
-   The agents panel holds still for five extra steps while its cards turn like a fan. ---------- */
+/* ---------- Native AI: six sections as a stack of cards. The cards still to come wait behind the front one with their
+   names showing: at the right on wide screens, below on narrow ones. ---------- */
+const AGENT_STEPS = false;   // true: Next and Previous turn the agent cards one by one before the stack moves on
+// is the card holding this element at the front? The cards behind it are on the page too, so being in view is not enough
+const atFront = el => { const c = el.closest('.sc'); return !c || c.classList.contains('front'); };
 (function () {
   const track = document.getElementById('aiTrack'), wrap = document.getElementById('native-ai');
   const tabs = [...document.querySelectorAll('#aiTabs button')], panels = [...track.children];
   const prev = document.getElementById('aiPrev'), next = document.getElementById('aiNext');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const agents = document.getElementById('agents'), cards = [...document.getElementById('agentDeck').children];
-  const fan = !calm.matches;                 // reduced motion keeps the flat grid of cards
-  let stops = [], cur = -1, goal = -1, shown = -1, settle = 0, frame = 0;
-  const ends = 'onscrollend' in window;      // the row only changes height once it has come to rest, or the move would be cut short
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:1180px)');
+  const agents = document.getElementById('agents'), deck = document.getElementById('agentDeck'), hand = [...deck.children];
+  const fan = !calm.matches;                 // reduced motion keeps the flat grid of agents
+  const A = panels.indexOf(agents), LAST = panels.length - 1;
+  let cur = 0, at = AGENT_STEPS ? 0 : 2, told = 0, opened = 0, quiet = 0, wheel = 0, locked = false;
 
-  // every place the row can rest: one per panel, and one per card while the agents panel holds still
+  const sheets = panels.map((p, n) => {
+    const s = document.createElement('div'), b = document.createElement('button');
+    s.className = 'sc'; s.style.zIndex = String(20 - n);
+    b.type = 'button'; b.className = 'sc-name'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');   // the tabs already offer the same move
+    b.innerHTML = '<span>' + tabs[n].textContent + '</span>';
+    b.addEventListener('click', () => { go(n); toStart(false, true); });
+    p.before(s); s.append(p, b);
+    return s;
+  });
+  track.classList.add('stack');
+
+  // the agents: a hand of cards on one pivot far below them; choosing a card or its dot brings it upright
+  const dots = [];
   if (fan) {
     agents.classList.add('fan-on');
-    cards.forEach((c, n) => {
-      const s = document.createElement('i'); s.className = 'fan-stop'; s.style.setProperty('--n', n); s.setAttribute('aria-hidden', 'true');
-      agents.append(s);
-      c.addEventListener('click', () => go(first(panels.indexOf(agents)) + n, true));
+    const row = document.createElement('div'); row.className = 'fan-dots'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Choose an agent');
+    hand.forEach((c, n) => {
+      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', c.querySelector('h3').textContent);
+      const pick = () => { agents.classList.remove('opening'); turn(n); };
+      d.addEventListener('click', pick); c.addEventListener('click', pick);
+      dots.push(d); row.append(d);
     });
+    deck.before(row);
   }
-  function measure() {
-    track.style.setProperty('--view', track.clientWidth + 'px');
-    const w = track.clientWidth, step = fan ? (agents.offsetWidth - w) / (cards.length - 1) : 0;
-    let left = 0; stops = [];
-    panels.forEach((p, n) => {
-      if (p === agents && fan) cards.forEach((c, m) => stops.push({ panel: n, left: left + m * step }));
-      else stops.push({ panel: n, left });
-      left += p.offsetWidth;
-    });
-  }
-  const first = n => stops.findIndex(s => s.panel === n);
-  // the cards share one pivot far below them; the card at the front stands upright
-  function turn() {
-    frame = 0;
+  function turn(n) {
+    at = n;
     if (!fan) return;
-    const a = first(panels.indexOf(agents)), step = stops[a + 1].left - stops[a].left;
-    const at = Math.max(0, Math.min(cards.length - 1, (track.scrollLeft - stops[a].left) / step));
-    cards.forEach((c, n) => {
-      const d = n - at, far = Math.abs(d);
-      c.style.transform = 'rotate(' + (d * 11).toFixed(2) + 'deg) scale(' + (1 - Math.min(far, 3) * 0.04).toFixed(3) + ')';
-      c.style.zIndex = String(20 - Math.round(far * 2));
-      c.style.opacity = far > 3 ? Math.max(0, 4 - far).toFixed(2) : '1';
+    const open = cur === A;                  // closed while it waits in the stack
+    hand.forEach((c, m) => {
+      const d = m - at, far = Math.abs(d);
+      c.style.transform = open ? 'rotate(' + d * 11 + 'deg) scale(' + (1 - Math.min(far, 3) * 0.04) + ')' : 'rotate(' + (d * 1.2).toFixed(1) + 'deg)';
+      c.style.zIndex = String(20 - far * 2);
+      c.style.opacity = far > 3 ? '0' : '1';
     });
+    dots.forEach((d, m) => d.setAttribute('aria-pressed', String(m === at)));
   }
 
-  // on narrow screens the panels differ a lot in height, so the row takes the height of the one in view
-  // and the others are cut to it, so nothing in the row can scroll up or down
+  // wide screens: every card is as tall as the tallest, so the page keeps its height. Narrow ones: the card in front sets it
   function fit() {
-    const narrow = innerWidth <= 1000 && cur >= 0, on = narrow ? panels[stops[cur].panel] : null;
-    if (on) on.style.maxHeight = '';
-    const h = on ? on.offsetHeight + 'px' : '';
-    panels.forEach(p => { if (p !== on) p.style.maxHeight = h; });
-    track.style.height = h;
+    const tall = panels.map(p => { const s = getComputedStyle(p); return p.firstElementChild.offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom); });
+    const t = getComputedStyle(track);
+    track.style.height = Math.ceil((wide.matches ? Math.max(...tall) : tall[cur]) + parseFloat(t.paddingTop) + parseFloat(t.paddingBottom)) + 'px';
   }
-  function mark(i) {
-    if (i === cur) return;
-    cur = i;
+  function draw() {
+    // how far each card behind shows, in pixels, by its place in the queue
+    const out = wide.matches ? [0, 56, 112, 168, 186, 196] : [0, 44, 88, 88, 88, 88], left = LAST - cur;
+    const lead = wide.matches ? (out[LAST] - out[left]) / 2 : 0;   // the stack stays centred as it gets smaller
+    sheets.forEach((s, n) => {
+      const d = n - cur;
+      s.classList.toggle('front', d === 0); s.classList.toggle('gone', d < 0);
+      s.dataset.d = d < 0 ? 0 : d;
+      panels[n].inert = d !== 0;
+      s.style.transform = d < 0 ? (calm.matches ? 'none' : 'translateX(-112vw) rotate(-7deg)')
+        : wide.matches ? 'translateX(' + (lead + out[d]) + 'px) scale(' + (1 - d * 0.035) + ')'
+        : 'translateY(' + out[d] + 'px) scaleX(' + (1 - Math.min(d, 3) * 0.035) + ')';
+    });
     tabs.forEach((b, n) => {
-      if (n !== stops[i].panel) b.removeAttribute('aria-current');
+      if (n !== cur) b.removeAttribute('aria-current');
       else if (!b.hasAttribute('aria-current')) b.setAttribute('aria-current', 'true');
     });
-    prev.setAttribute('aria-disabled', String(i === 0)); next.setAttribute('aria-disabled', String(i === stops.length - 1));
+    const inner = AGENT_STEPS && fan && cur === A;
+    prev.setAttribute('aria-disabled', String(cur === 0 && !(inner && at > 0)));
+    next.setAttribute('aria-disabled', String(cur === LAST && !(inner && at < hand.length - 1)));
   }
-  const nearest = () => stops.reduce((b, s, i) => Math.abs(s.left - track.scrollLeft) < Math.abs(stops[b].left - track.scrollLeft) ? i : b, 0);
-  // a new panel is read from its heading: go back up if the page is already past the start of the row
+  function go(n, now) {
+    if (n < 0 || n > LAST) return;
+    if (n === cur && !now) return;
+    if (sheets[cur].contains(document.activeElement)) track.focus({ preventScroll: true });
+    if (AGENT_STEPS && n !== cur) at = n === A ? (n > cur ? 0 : hand.length - 1) : at;
+    cur = n;
+    track.classList.toggle('now', !!now);
+    clearTimeout(opened); agents.classList.toggle('opening', n === A && !now);   // the hand opens once its card has arrived
+    opened = setTimeout(() => agents.classList.remove('opening'), 2000);
+    draw(); turn(at); fit();
+    if (now) { void track.offsetWidth; track.classList.remove('now'); }
+    // the examples inside a card start once it has arrived
+    clearTimeout(told); told = setTimeout(() => document.dispatchEvent(new Event('ai-front')), now || calm.matches ? 0 : 900);
+  }
+  function step(by) {
+    if (AGENT_STEPS && fan && cur === A && at + by >= 0 && at + by < hand.length) { agents.classList.remove('opening'); turn(at + by); draw(); return; }
+    go(cur + by);
+  }
+  // a new card is read from its heading: go back up if the page is already past the start of the stack
   function toStart(always, smooth) {
     const top = wrap.getBoundingClientRect().top - 64;
     if (always ? Math.abs(top) > 2 : top < -60) window.scrollTo({ top: scrollY + top, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
   }
-  function go(i, smooth) {
-    if (i < 0 || i >= stops.length) return;
-    goal = i; mark(i);
-    if (Math.abs(track.scrollLeft - stops[i].left) < 2) { done(); return; }
-    track.scrollTo({ left: stops[i].left, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
-    if (!ends) { clearTimeout(settle); settle = setTimeout(done, 180); }
-  }
-  function done() {
-    const swiped = goal < 0, was = shown;
-    goal = -1; mark(nearest()); fit(); shown = stops[cur].panel;
-    if (swiped && was >= 0 && was !== shown) toStart(false, true);
-  }
-  track.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(turn);
-    if (goal < 0) mark(nearest());
-    if (!ends) { clearTimeout(settle); settle = setTimeout(done, 140); }
-  }, { passive: true });
-  if (ends) track.addEventListener('scrollend', done);
-  tabs.forEach((b, i) => b.addEventListener('click', () => { go(first(i), true); toStart(false, true); }));
-  prev.addEventListener('click', () => { go(cur - 1, true); toStart(false, true); });
-  next.addEventListener('click', () => { go(cur + 1, true); toStart(false, true); });
+
+  tabs.forEach((b, n) => b.addEventListener('click', () => { go(n); toStart(false, true); }));
+  prev.addEventListener('click', () => { step(-1); toStart(false, true); });
+  next.addEventListener('click', () => { step(1); toStart(false, true); });
   track.addEventListener('keydown', e => {
     if (e.target !== track || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
+    e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1);
   });
+  // a finger swipe moves one card; so does a sideways push on a trackpad, once per push
+  let x = null, y = 0;
+  track.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) { step(dx < 0 ? 1 : -1); toStart(false, true); }
+  }, { passive: true });
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(quiet); quiet = setTimeout(() => { wheel = 0; locked = false; }, 320);   // the push has ended
+    if (locked) return;
+    wheel += e.deltaX;
+    if (Math.abs(wheel) > 50) { locked = true; step(wheel > 0 ? 1 : -1); }
+  }, { passive: false });
 
-  // links such as index.html#agents (menu, footer, other pages) open the matching panel
+  // links such as index.html#agents (menu, footer, other pages) bring the matching card to the front
   const fromHash = () => {
-    const i = panels.findIndex(p => '#' + p.id === location.hash);
-    if (i >= 0) { go(first(i), false); toStart(true, false); }
-    return i >= 0;
+    const n = panels.findIndex(p => '#' + p.id === location.hash);
+    if (n >= 0) { go(n, true); toStart(true, false); }
+    return n >= 0;
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="#"]');
     if (!a || a.pathname !== location.pathname || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const i = panels.findIndex(p => '#' + p.id === a.hash);
-    if (i < 0) return;
-    e.preventDefault(); history.pushState(null, '', a.hash); go(first(i), false); toStart(true, true);
+    const n = panels.findIndex(p => '#' + p.id === a.hash);
+    if (n < 0) return;
+    e.preventDefault(); history.pushState(null, '', a.hash); go(n, true); toStart(true, true);
   });
   addEventListener('hashchange', fromHash);
   addEventListener('popstate', fromHash);
-  let width = track.clientWidth;
-  addEventListener('resize', () => { if (track.clientWidth !== width) { width = track.clientWidth; measure(); go(cur, false); turn(); } fit(); });
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { if (goal < 0) fit(); }); panels.forEach(p => ro.observe(p)); }
-  measure();
-  if (!fromHash()) go(nearest(), false);
-  turn();
+  wide.addEventListener('change', () => go(cur, true));
+  addEventListener('resize', fit);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); panels.forEach(p => ro.observe(p.firstElementChild)); }
+  if (!fromHash()) go(0, true);
   addEventListener('load', () => { if (location.hash) fromHash(); });
 })();
 
@@ -358,10 +387,10 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
 
   btns.forEach(b => b.addEventListener('click', () => { t = starts[+b.dataset.i]; apply(t); play(); }));
   // start when scrolled into view, pause when out of view (stays still for reduced-motion users until a step is chosen)
-  new IntersectionObserver(es => {
-    if (es[0].isIntersecting) { if (!reduce && !playing) play(); }
-    else pause();
-  }, { threshold: 0.4 }).observe(document.getElementById('vid'));
+  let seen = false;
+  const sync = () => { if (!seen || !atFront(stage)) pause(); else if (!reduce && !playing) play(); };
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.4 }).observe(document.getElementById('vid'));
+  document.addEventListener('ai-front', sync);
 
   apply(7.9);   // poster frame: first scene, approved and fully drawn
 })();
@@ -540,7 +569,10 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   if (!story || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const play = () => { story.classList.remove('wait', 'play'); void story.offsetWidth; story.classList.add('play'); };
   story.classList.add('wait'); again.hidden = false;
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.2 });
+  let seen = false, done = false;
+  const start = () => { if (seen && !done && atFront(story)) { done = true; io.disconnect(); play(); } };
+  const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; start(); }, { threshold: 0.2 });
   io.observe(story);
+  document.addEventListener('ai-front', start);
   again.addEventListener('click', play);
 })();

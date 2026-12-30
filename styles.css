@@ -1541,20 +1541,37 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 @media(pointer:coarse){.form input,.wf textarea,.login-card .fld input{font-size:16px}}
 @media(max-width:360px){.about-tabs button{padding:8px 12px;font-size:13px;white-space:nowrap}}
 
-/* ===== Native AI: six panels side by side under the floating bar (home) ===== */
-.ai-track{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto}
-.ai-track::-webkit-scrollbar{display:none}
+/* ===== Native AI: six sections as a stack of cards under the floating bar (home) ===== */
+.ai-track.stack{--move:1.5s cubic-bezier(.5,0,.3,1);position:relative;box-sizing:border-box;overflow:clip;touch-action:pan-y pinch-zoom;padding:84px 0 48px;background:color-mix(in srgb,var(--brand) 16%,var(--bg));transition:height .9s cubic-bezier(.5,0,.3,1)}
 .ai-track:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
-.ai-track>.section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:-68px;display:flex;flex-direction:column;justify-content:center;padding:104px 0 48px}
-.ai-track>.section>.wrap{width:100%}
-.ai-track .head{margin-bottom:28px}
-/* the agent cards: a hand of cards that turns as the row moves; a flat grid without JS or with reduced motion */
-.ai-track>#agents.fan-on{--step:34%;position:relative;flex-basis:calc(100% + 5*var(--step));scroll-snap-align:none;align-items:flex-start;justify-content:flex-start;padding-bottom:0}
-.ai-track>.fan-on>.wrap{position:sticky;left:0;width:var(--view,100vw);max-width:none;margin:0;padding-inline:max(24px,calc((var(--view,100vw) - 1152px)/2));flex:1 0 auto;padding-bottom:40px;contain:paint}
-.fan-stop{position:absolute;top:0;left:calc(var(--n)*(100% - var(--view,100vw))/5);width:1px;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.sc{--gap:max(32px,calc((100vw - 1440px)/2 + 32px));position:absolute;top:84px;bottom:48px;left:var(--gap);right:calc(var(--gap) + 196px);overflow:clip;border-radius:var(--r-xl);background:var(--bg);box-shadow:0 24px 56px -20px rgb(22 24 44/.5);transform-origin:100% 50%;transition:transform var(--move),opacity .35s ease}
+.sc.gone{opacity:0;transition-delay:0s,1.1s}
+.sc>.section{height:100%;box-sizing:border-box;border:0;padding:36px 0;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:16px}
+.sc>.section>.wrap{width:100%;padding-inline:40px;box-sizing:border-box}
+.sc .head{margin-bottom:28px}
+.sc .sr{opacity:1;transform:none}
+.stack.now,.stack.now .sc,.stack.now .sc-name,.stack.now .agent{transition:none!important}
+/* the name on each card still to come */
+.sc-name{position:absolute;z-index:30;top:0;right:0;bottom:0;width:64px;border:0;padding:0;display:grid;place-items:center;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;background:var(--navy);color:#fff;transition:opacity .6s ease .3s,background-color .8s ease,color .8s ease}
+.sc-name span{writing-mode:vertical-rl;white-space:nowrap}
+.sc[data-d="2"] .sc-name{background:var(--c-teal-fg)}
+.sc[data-d="3"] .sc-name{background:var(--brand-light);color:var(--navy)}
+.sc:is([data-d="4"],[data-d="5"]) .sc-name{background:color-mix(in srgb,var(--brand-light) 45%,var(--card));color:transparent}
+.sc:is(.front,.gone) .sc-name{opacity:0;pointer-events:none}
+.sc.gone .sc-name{visibility:hidden}
+@media(hover:hover) and (pointer:fine){.sc-name:hover span{text-decoration:underline;text-underline-offset:4px}}
+/* the agents: a hand of cards that opens when its card arrives; a flat grid without JS or with reduced motion */
 .fan-on .grid3{display:grid;grid-template-columns:1fr;justify-items:center;padding-top:8px;height:430px}
-.ai-track .fan-on .agent{grid-area:1/1;width:min(310px,76vw);height:350px;margin:0;display:flex;flex-direction:column;transform-origin:50% 1240px;transition:none;box-shadow:var(--shadow-3);cursor:pointer;will-change:transform}
+.stack .fan-on .agent{grid-area:1/1;width:min(310px,76vw);height:350px;margin:0;display:flex;flex-direction:column;transform-origin:50% 1240px;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .5s ease;box-shadow:var(--shadow-3);cursor:pointer}
+.sc:not(.front) .fan-on .agent{transition-duration:.6s,.5s}
+.stack .fan-on.opening .agent{transition-delay:.95s}
 .fan-on .agent .steps-mini{margin-top:auto}
+.fan-dots{display:flex;justify-content:center;margin-bottom:12px}
+.fan-dots button{width:28px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.fan-dots button::before{content:"";width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid var(--dark-blue);transition:background-color var(--d-ui) ease}
+.fan-dots button[aria-pressed=true]::before{background:var(--dark-blue)}
+.fan-dots button:focus-visible{outline:3px solid var(--brand);border-radius:var(--r-sm)}
+@media(prefers-reduced-motion:reduce){.ai-track.stack{transition:none}.sc{transition:opacity .8s ease}.sc.gone{transition-delay:0s}}
 #aiNav .wrap.subnav-in{background:color-mix(in srgb,var(--card) 92%,transparent)} /* readable over the navy panel */
 .ai-arrow{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--card);color:var(--fg);cursor:pointer;
   transition:background-color var(--d-fast) ease,opacity var(--d-fast) ease,transform var(--d-press) var(--ease-out)}
@@ -1564,11 +1581,19 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 .ai-arrow:active{transform:scale(.97)}
 .ai-arrow[aria-disabled=true]{opacity:.4;cursor:default}
 .ai-arrow:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:1179px){
+  .ai-track.stack{padding:84px 0 116px}
+  .sc{--gap:16px;right:var(--gap);bottom:116px;transform-origin:50% 100%}
+  .sc>.section{padding:36px 0 40px;justify-content:flex-start}
+  .sc>.section>.wrap{padding-inline:clamp(16px,4vw,32px)}
+  .sc-name{top:auto;left:0;width:auto;height:44px;font-size:15px}
+  .sc-name span{writing-mode:horizontal-tb}
+  .sc:is([data-d="3"],[data-d="4"],[data-d="5"]) .sc-name{opacity:0}
+}
 @media(max-width:1000px){
-  .ai-track{align-items:flex-start}
-  .ai-track>.section{overflow:clip;box-sizing:border-box}
-  .ai-track>.section{padding:136px 0 48px}
-  .ai-track>#agents.fan-on{padding-bottom:0}
+  .ai-track.stack{padding-top:128px}
+  .sc{top:128px}
+  .sc>.section{scroll-margin-top:60px}
   #aiNav .subnav-in{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
   #aiNav .subnav-suite{grid-area:1/2;text-align:center}
   #aiNav #aiPrev{grid-area:1/1}#aiNav #aiNext{grid-area:1/3}
@@ -1576,10 +1601,10 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
   .ai-arrow{width:44px;height:44px}
 }
 @media(max-width:620px){
-  .ai-track>#agents.fan-on{--step:50%}
-  .ai-track .fan-on .agent{width:max(230px,66vw);transform-origin:50% 940px}
+  .sc{--gap:10px}
+  .stack .fan-on .agent{width:max(220px,62vw);transform-origin:50% 940px}
 }
-@media(max-width:360px){.fan-on .grid3{height:480px}.ai-track .fan-on .agent{height:400px}}
+@media(max-width:360px){.fan-on .grid3{height:480px}.stack .fan-on .agent{height:400px}}
 
 /* ===== Assisted and Delegated: one example, both ways (home) =====
    White cells are the person's work, purple cells are Scutoid's, so the difference shows before anything is read. */
