@@ -350,17 +350,8 @@ function setMax(on) {
 $('demoMax').addEventListener('click', () => setMax(!document.querySelector('.frame.max')));
 $('demoReset').addEventListener('click', () => { closeDrawer(); render(current); demoStep(2); });
 
-/* Theme: the application preview can switch between light and dark */
-function setAppMode(m) {
-  app.classList.toggle('dark', m === 'dark');
-  $('modeBtn').innerHTML = icon(m === 'dark' ? 'sun' : 'moon');
-}
-$('modeBtn').addEventListener('click', () => {
-  setAppMode(app.classList.contains('dark') ? 'light' : 'dark');
-});
 $('newBtn').addEventListener('click', () => toast('New records open in a form drawer.'));
 
-setAppMode('light');
 buildRail(); render(KEYS[0]); renderPage(); buildProducts(); demoStep(2);
 // ?p=books opens a product. Older links used p=fin for Finance, now Books.
 const wantP = new URLSearchParams(location.search).get('p');

@@ -5,8 +5,8 @@ The look of this site, written down so every page stays the same. Values come fr
 ## Brand and colour
 - Brand teal `--brand #2DA2B5` (dark `#24818F`, light `#81C7D3`). Navy `--navy #16182C`. Books pink `#E84271`. Purple `#9C2DB7` marks AI.
 - Neutral first: background `--bg #F6F6F6`, cards `--card #FFFFFF`, text `--fg`, secondary text `--muted-fg`, lines `--border`.
-- Use the CSS variables, never raw hex in new rules, so light and dark (`:root[data-theme=dark]`) both work. Tints are `color-mix(in srgb, var(--brand) N%, …)`.
-- Pages are light. The application preview on the Products page can switch to dark.
+- Use the CSS variables, never raw hex in new rules, so colours stay consistent. Tints are `color-mix(in srgb, var(--brand) N%, …)`.
+- Light mode only **(Karthik, 30 Dec 2026)**: no dark theme, no switch, and `color-scheme: only light` so devices and browsers do not darken the pages.
 - Name: Scutoid AI Labs, Scutoid Works, Scutoid Books, Scutoid Agents. Not OANI **(Karthik, 17 Dec 2026)**. Scutoid Space is not being built, so it does not appear on the site **(Karthik, 30 Dec 2026)**. The four AI Principles are 1 Real work, 2 Open about AI, 3 Built in, 4 People decide **(Karthik)**.
 
 ## Products and claims
