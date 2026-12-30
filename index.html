@@ -56,7 +56,7 @@
             <a href="index.html#capabilities"><b>Compliance AI</b><span>Read, check, explain and prepare.</span></a>
             <a href="index.html#agents"><b>Agents</b><span>One job each, with a full trail.</span></a>
             <a href="index.html#workflows"><b>Custom workflows</b><span>Describe it. AI builds it.</span></a>
-            <a href="index.html#how"><b>How it works</b><span>From a transaction to a signed approval.</span></a>
+            <a href="index.html#how"><b>How it works</b><span>Part of the AI Principles, in four steps.</span></a>
           </div>
         </div>
       </div>
@@ -174,7 +174,7 @@
       <button type="button" data-t="capabilities">Compliance AI</button>
       <button type="button" data-t="agents">Agents</button>
       <button type="button" data-t="workflows">Workflows</button>
-      <button type="button" data-t="how">How it works</button>
+      <button type="button" data-t="excel">In Excel</button>
     </nav>
     <button type="button" class="ai-arrow" id="aiNext" aria-label="Next"><span class="i next" aria-hidden="true"></span></button>
   </div>
@@ -312,19 +312,25 @@
 </section>
 
 
-<!-- HOW -->
-<section class="section navy" id="how">
-  <div class="wrap">
-    <div class="head">
-      <p class="label">How it works</p>
-      <h2>From a request to <mark class="hl">a decision you can defend.</mark></h2>
+<!-- EXCEL -->
+<section class="section alt story" id="excel">
+  <div class="wrap story-split xl">
+    <div class="story-text">
+      <p class="story-step">Planned</p>
+      <h2>Scutoid AI turns sales orders into invoices, inside Excel.</h2>
+      <div class="story-now"><b id="xlWord">Pull</b><span id="xlNote">orders into the sheet</span></div>
+      <button type="button" class="btn btn-t1 xl-sound" id="xlSound" style="visibility:hidden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg>Play with Sound</button>
     </div>
-    <ol class="steps">
-      <li><b>1</b><h3>Work happens</h3><p>A purchase, a work order, a despatch or an entry is recorded in the suite.</p></li>
-      <li><b>2</b><h3>AI prepares</h3><p>In Assisted, it reads and checks the record and suggests. In Delegated, an agent prepares the task you asked for.</p></li>
-      <li><b>3</b><h3>You see why</h3><p>Issues come with the reason, the source and a suggested fix.</p></li>
-      <li><b>4</b><h3>A person approves</h3><p>A signed approval is recorded. The full trail stays with the record.</p></li>
-    </ol>
+    <div class="walk story-walk">
+      <div class="xl-film">
+        <video id="xlVideo" controls playsinline loop preload="none" width="1920" height="1080" poster="assets/scutoid-excel-plugin-poster.jpg" aria-label="Video, 72 seconds: the Scutoid plugin for Excel pulls sales orders into a sheet, drafts the invoices and sends them for approval">
+          <source src="assets/scutoid-excel-plugin.mp4" type="video/mp4">
+          <track kind="subtitles" src="assets/scutoid-excel-plugin.en.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <ol class="walk-steps" id="xlSteps" aria-label="Jump to a part of the video"></ol>
+      <p class="caption">Illustration with sample data.</p>
+    </div>
   </div>
 </section>
 </div>
@@ -395,7 +401,7 @@
     <button type="button" class="o-close" id="oClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <div class="o-dbody">
-    <p class="o-dsub">Four principles behind every Scutoid product, on the shop floor and in the accounts. Choose a tab or slide through.</p>
+    <p class="o-dsub">Four principles behind every Scutoid product, on the shop floor and in the accounts, and how they work in practice. Choose a tab or slide through.</p>
     <div class="oslider" id="oSlider">
       <div class="o-view">
         <div class="o-track" id="oTrack">
@@ -531,8 +537,23 @@
             </div>
           </article>
 
-          <!-- 5 · Across the suite -->
-          <article class="o-slide" role="tabpanel" id="op-5" aria-labelledby="ot-5" style="--ot:var(--navy)" inert>
+          <!-- 5 · How it works -->
+          <article class="o-slide" role="tabpanel" id="op-5" aria-labelledby="ot-5" style="--ot:var(--brand)" inert>
+            <div class="o-main">
+              <p class="o-kick"><b><svg class="i"><use href="#i-check"/></svg></b>How it works</p>
+              <h3>From a request to a decision you can defend.</h3>
+              <p class="o-lead">The four principles, in the order you meet them in a day’s work.</p>
+              <ol class="o-tests">
+                <li style="--t:var(--blue)"><b>1</b><span>Work happens<em>A purchase, a work order, a despatch or an entry is recorded in the suite.</em></span></li>
+                <li style="--t:var(--purple)"><b>2</b><span>AI prepares<em>In Assisted, it reads and checks the record and suggests. In Delegated, an agent prepares the task you asked for.</em></span></li>
+                <li style="--t:var(--green)"><b>3</b><span>You see why<em>Issues come with the reason, the source and a suggested fix.</em></span></li>
+                <li style="--t:var(--orange)"><b>4</b><span>A person approves<em>A signed approval is recorded. The full trail stays with the record.</em></span></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- 6 · Across the suite -->
+          <article class="o-slide" role="tabpanel" id="op-6" aria-labelledby="ot-6" style="--ot:var(--navy)" inert>
             <div class="o-main">
               <p class="o-kick"><b><svg class="i"><use href="#i-sparkles"/></svg></b>Across the suite</p>
               <h3>Four principles. Seven products. One record.</h3>
@@ -569,7 +590,7 @@
 
       <div class="o-ctl">
         <button type="button" class="o-nav o-prev" aria-label="Previous"><svg class="i"><use href="#i-chev"/></svg></button>
-        <span class="o-count" aria-live="polite">1 / 6</span>
+        <span class="o-count" aria-live="polite">1 / 7</span>
         <div class="o-bar" aria-hidden="true"><i></i></div>
         <button type="button" class="o-nav o-next" aria-label="Next"><svg class="i"><use href="#i-chev"/></svg></button>
       </div>
@@ -581,7 +602,8 @@
         <button type="button" role="tab" id="ot-2" aria-controls="op-2" aria-selected="false" tabindex="-1" style="--ot:var(--purple)"><i>2</i>Open about AI</button>
         <button type="button" role="tab" id="ot-3" aria-controls="op-3" aria-selected="false" tabindex="-1" style="--ot:var(--green)"><i>3</i>Built in</button>
         <button type="button" role="tab" id="ot-4" aria-controls="op-4" aria-selected="false" tabindex="-1" style="--ot:var(--orange)"><i>4</i>People decide</button>
-        <button type="button" role="tab" id="ot-5" aria-controls="op-5" aria-selected="false" tabindex="-1" style="--ot:var(--navy)"><i><svg class="i"><use href="#i-sparkles"/></svg></i>Across the suite</button>
+        <button type="button" role="tab" id="ot-5" aria-controls="op-5" aria-selected="false" tabindex="-1" style="--ot:var(--brand)"><i><svg class="i"><use href="#i-check"/></svg></i>How it works</button>
+        <button type="button" role="tab" id="ot-6" aria-controls="op-6" aria-selected="false" tabindex="-1" style="--ot:var(--navy)"><i><svg class="i"><use href="#i-sparkles"/></svg></i>Across the suite</button>
       </div>
     </div>
     

@@ -463,6 +463,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   });
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('principle', e => go(slides.findIndex(s => s.id === e.detail)));
   root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
 
   // swipe on touch screens (vertical scrolling is left to the browser)
@@ -556,8 +557,13 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  // links such as index.html#ai-principles (menu, footer, About) open the drawer
-  const fromHash = () => { if (location.hash === '#ai-principles' || location.hash === '#oani') open(); };
+  // links such as index.html#ai-principles (menu, footer, About) open the drawer; index.html#how opens it on How it works
+  const fromHash = () => {
+    const how = location.hash === '#how';
+    if (!how && location.hash !== '#ai-principles' && location.hash !== '#oani') return;
+    open();
+    if (how) document.dispatchEvent(new CustomEvent('principle', { detail: 'op-5' }));
+  };
   dr.addEventListener('pointermove', e => { const r = dr.getBoundingClientRect(); dr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); dr.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
   window.addEventListener('hashchange', fromHash);
   fromHash();
@@ -575,4 +581,46 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   io.observe(story);
   document.addEventListener('ai-front', start);
   again.addEventListener('click', play);
+})();
+
+/* The Excel plugin video. Like See it work, it plays silently while its card is in front; Play with Sound starts it again with the voice.
+   With reduced motion it waits for a click. The word beside it and the dots under it follow the film. */
+(function () {
+  const film = document.getElementById('xlVideo');
+  if (!film) return;
+  const sound = document.getElementById('xlSound'), word = document.getElementById('xlWord'), note = document.getElementById('xlNote'), box = document.getElementById('xlSteps');
+  const PARTS = [[0, 'Pull', 'orders into the sheet'], [15.5, 'Check', 'rates, tax and totals'], [30, 'Draft', 'invoices in Books'], [36, 'Review', 'each one as a sheet'], [45.5, 'Submit', 'without leaving Excel'], [56.5, 'Approve', 'a person decides']], END = 71.5;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  box.innerHTML = PARTS.map((p, n) => `<li><button type="button" aria-label="Part ${n + 1}: ${p[1]}"><b>${n + 1}</b><span class="bar"><u></u></span></button></li>`).join('');
+  const dots = [...box.querySelectorAll('button')];
+  let at = -1, seen = false, stopped = false, touched = 0;
+
+  function follow() {
+    const t = film.currentTime; let n = 0;
+    PARTS.forEach((p, m) => { if (t >= p[0]) n = m; });
+    const to = n < PARTS.length - 1 ? PARTS[n + 1][0] : END;
+    dots[n].querySelector('u').style.transform = 'scaleX(' + Math.min(1, (t - PARTS[n][0]) / (to - PARTS[n][0])) + ')';
+    if (n === at) return;
+    at = n; word.textContent = PARTS[n][1]; note.textContent = PARTS[n][2];
+    dots.forEach((d, m) => { d.classList.toggle('done', m < n); if (m === n) d.setAttribute('aria-current', 'true'); else { d.removeAttribute('aria-current'); d.querySelector('u').style.transform = ''; } });
+  }
+  const start = () => { const p = film.play(); if (p) p.catch(() => {}); };
+  const hold = () => { if (!film.paused) film.pause(); };
+  // silent playing starts and stops with the card; once there is sound, only the visitor starts it
+  const sync = () => {
+    if (!seen || !atFront(film)) hold();
+    else if (film.muted && !stopped && !calm.matches && film.paused) start();
+  };
+  film.muted = true; sound.style.visibility = ''; follow();
+  film.addEventListener('timeupdate', follow);
+  ['pointerdown', 'keydown'].forEach(e => film.addEventListener(e, () => { touched = Date.now(); }));
+  film.addEventListener('pause', () => { if (Date.now() - touched < 800) stopped = true; else setTimeout(sync, 300); });   // only a visitor's own pause lasts
+  film.addEventListener('play', () => { stopped = false; });
+  film.addEventListener('volumechange', () => { sound.style.visibility = film.muted ? '' : 'hidden'; });
+  sound.addEventListener('click', () => { film.muted = false; film.volume = 1; film.currentTime = 0; start(); film.focus({ preventScroll: true }); });
+  dots.forEach((d, n) => d.addEventListener('click', () => { film.currentTime = PARTS[n][0] + .05; start(); follow(); }));
+  document.addEventListener('ai-front', sync);
+  document.getElementById('aiTabs').addEventListener('click', () => setTimeout(sync));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .35 }).observe(film);
+  new MutationObserver(sync).observe(document.getElementById('aiTrack'), { attributes: true, attributeFilter: ['inert'], subtree: true });
 })();

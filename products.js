@@ -228,7 +228,7 @@ function mark(sel, attr, val) {
 function updateSpy() {
   const line = 170;
   let top = null;
-  ['pflow', 'see-app', 'products'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) top = id; });
+  ['see-app', 'products'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) top = id; });
   mark('#snTop button', 'go', top);
 }
 let spyTick = false;
@@ -237,22 +237,29 @@ window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; r
 
 
 /* ---------- Hero, flow and cards ---------- */
-const ACC = { plm: '#2DA2B5', mes: '#2DA2B5', pro: '#2DA2B5', inv: '#2DA2B5', qua: '#2DA2B5', pm: '#2DA2B5', books: '#E84271' };
 const META = {
-  flowTitle: 'One record, from first quote to final payment.', flowSub: 'Quote, design, plan, buy, make, deliver and account, with projects, quality and traceability running through every step. Books, at the end of the line, is being released first. Each product works alone; used together they share one data model, so nothing is typed twice.',
-  flow: [['plm', 'Design', 'Parts lists, revisions and change'], ['inv', 'Plan and stock', 'Lots, serials and material planning'], ['pro', 'Buy', 'Quotes, orders and receipts'], ['mes', 'Make', 'Work orders and traceability'], ['qua', 'Assure', 'Corrective action and audits'], ['pm', 'Deliver', 'Projects on plan and budget'], ['books', 'Account', 'Cash, tax and close. First release']],
-  cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive, without moving data. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
+  cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive. They share one record, so nothing is typed twice and no data moves. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
 function renderPage() {
   const m = META;
-  $('flowTitle').textContent = m.flowTitle; $('flowSub').textContent = m.flowSub;
   $('pcTitle').textContent = m.cardsTitle; $('pcSub').textContent = m.cardsSub;
-  const fl = $('pFlow'); fl.style.setProperty('--n', m.flow.length);
-  fl.innerHTML = m.flow.map(([k, step, d], i) => `<li><div class="node" style="--acc:${ACC[k]}"><img src="${APPS[k].logo}" alt=""></div><span class="step">Step ${i + 1}</span><b>${step}</b><small>${d}</small></li>`).join('');
   $('pCards').innerHTML = KEYS.map(k => `<article class="pcard pc-${k}">
       <div class="pc-head"><h3><a href="product.html?p=${k}">${APPS[k].label}</a></h3><span class="pc-arrow" aria-hidden="true"></span><p>${PD[k].tag}</p>${k === 'books' ? '<span class="badge pink dot">First release</span>' : ''}</div>
       <div class="pc-pic" aria-hidden="true">${PIC[k]}</div></article>`).join('');
 }
+
+
+/* ---------- The small honeycomb: Books in the middle, the other six around it. A place is [across, down], in cells and rows ---------- */
+(function () {
+  const hive = $('hive'), around = [['plm', -.5, -1], ['inv', .5, -1], ['pro', 1, 0], ['mes', .5, 1], ['qua', -.5, 1], ['pm', -1, 0]];
+  // one scutoid seen from the front: a lid, two faces, and the small triangle where the edge splits
+  const face = '<svg viewBox="-2 -2 104 119.5"><path class="h-l" d="M0 28.9L33 70L50 97V115.5L0 86.6Z"/><path class="h-r" d="M100 28.9L67 70L50 97V115.5L100 86.6Z"/><path class="h-t" d="M0 28.9L50 0L100 28.9L67 70H33Z"/><path class="h-y" d="M33 70H67L50 97Z"/><path class="h-o" d="M50 0L100 28.9V86.6L50 115.5L0 86.6V28.9Z"/></svg>';
+  hive.innerHTML = [['books', 0, 0], ...around].map(([k, x, y], i) => `<span class="cell${i ? '' : ' core'}" style="--c:${x};--r:${y};--i:${i}">${face}<img src="${INFO[k].logo}" alt=""></span>`).join('');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  hive.classList.add('wait');
+  const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { io.disconnect(); hive.classList.replace('wait', 'play'); } }, { threshold: .4 });
+  io.observe(hive);
+})();
 
 
 /* ---------- Demo guide: steps, reset, full screen ---------- */
