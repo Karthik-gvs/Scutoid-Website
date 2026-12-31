@@ -200,6 +200,7 @@ h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
 .form input.bad{border-color:var(--destructive);box-shadow:var(--ring-error)}
 .form-msg{font-size:13px;min-height:20px;color:var(--success)}
 .form-msg.err{color:var(--destructive)}
+.cta .form-msg{margin:0;font-size:14px;color:var(--fg)}.cta .form-msg.err{color:var(--destructive)}.cta .form-msg .inline{font-size:inherit}
 .footer{background:var(--navy);color:#c8cbe0;border-top:1px solid rgb(255 255 255/.12);padding-top:56px}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px}
 .footer .logo-tag{color:#c8cbe0;border-color:rgb(255 255 255/.3)}
