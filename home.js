@@ -602,7 +602,7 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
   again.addEventListener('click', play);
 })();
 
-/* The Excel plugin video. Like See it work, it plays silently while its card is in front; Play with Sound starts it again with the voice.
+/* The Excel plugin video. Like See it work, it plays silently while its card is in front; Unmute and Mute turn the voice on and off without moving it.
    With reduced motion it waits for a click. The word beside it and the thin line under it follow the film. */
 (function () {
   const film = document.getElementById('xlVideo');
@@ -623,19 +623,21 @@ document.querySelectorAll('#wfChips .chip-btn').forEach(b => b.addEventListener(
     at = n; word.textContent = PARTS[n][1]; note.textContent = PARTS[n][2];
   }
   const start = () => { const p = film.play(); if (p) p.catch(() => {}); };
-  const hold = () => { if (!film.paused) film.pause(); };
-  // silent playing starts and stops with the card; once there is sound, only the visitor starts it
+  // leaving the card stops the film and mutes it, so coming back never starts the voice by surprise
+  const hold = () => { if (!film.paused) film.pause(); if (!film.muted) film.muted = true; };
+  const label = () => { document.getElementById('xlSoundText').textContent = film.muted ? 'Unmute' : 'Mute'; sound.classList.toggle('live', !film.muted); };
   const sync = () => {
     if (!seen || !atFront(film)) hold();
     else if (film.muted && !stopped && !calm.matches && film.paused) start();
   };
-  film.muted = true; sound.style.visibility = ''; follow();
+  film.muted = true; sound.style.visibility = ''; label(); follow();
   film.addEventListener('timeupdate', follow);
   ['pointerdown', 'keydown'].forEach(e => film.addEventListener(e, () => { touched = Date.now(); }));
   film.addEventListener('pause', () => { if (Date.now() - touched < 800) stopped = true; else setTimeout(sync, 300); });   // only a visitor's own pause lasts
   film.addEventListener('play', () => { stopped = false; });
-  film.addEventListener('volumechange', () => { sound.style.visibility = film.muted ? '' : 'hidden'; });
-  sound.addEventListener('click', () => { film.muted = false; film.volume = 1; film.currentTime = 0; start(); film.focus({ preventScroll: true }); });
+  film.addEventListener('volumechange', label);
+  // sound on or off, and the film keeps its place
+  sound.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) { if (!film.volume) film.volume = 1; if (film.paused) start(); } });
   document.addEventListener('ai-front', sync);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .35 }).observe(film);
 })();

@@ -249,16 +249,43 @@ function renderPage() {
 }
 
 
-/* ---------- The small honeycomb: Books in the middle, the other six around it. A place is [across, down], in cells and rows ---------- */
+/* ---------- Plug and play: Books in the middle, and six scutoids that lock around it, seen from above. Each has a pentagon on top and
+   a hexagon underneath: its outer corner splits in two on the way down, and leaves the scutoid's small triangle ---------- */
 (function () {
-  const hive = $('hive'), around = [['plm', -.5, -1], ['inv', .5, -1], ['pro', 1, 0], ['mes', .5, 1], ['qua', -.5, 1], ['pm', -1, 0]];
-  // one scutoid seen from the front: a lid, two faces, and the small triangle where the edge splits
-  const face = '<svg viewBox="-2 -2 104 119.5"><path class="h-l" d="M0 28.9L33 70L50 97V115.5L0 86.6Z"/><path class="h-r" d="M100 28.9L67 70L50 97V115.5L100 86.6Z"/><path class="h-t" d="M0 28.9L50 0L100 28.9L67 70H33Z"/><path class="h-y" d="M33 70H67L50 97Z"/><path class="h-o" d="M50 0L100 28.9V86.6L50 115.5L0 86.6V28.9Z"/></svg>';
-  hive.innerHTML = [['books', 0, 0], ...around].map(([k, x, y], i) => `<span class="cell${i ? '' : ' core'}" style="--c:${x};--r:${y};--i:${i}">${face}<img src="${INFO[k].logo}" alt=""></span>`).join('');
+  const hive = $('hive'), IN = 66, SIDE = 136, TIP = 158, DEEP = 30, SPLIT = .42;                  // distances from the centre, height, where the corner splits
+  const RING = [['inv', -60], ['pro', 0], ['mes', 60], ['qua', 120], ['pm', 180], ['plm', 240]];  // product, direction in degrees, in the order they arrive
+  const at = (r, deg) => [r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180) * .84];
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], down = p => [p[0], p[1] + DEEP];
+  const shrink = (pts, by) => { const c = [0, 1].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length); return pts.map(p => mix(p, c, by / Math.hypot(p[0] - c[0], p[1] - c[1]))); };
+  const poly = (cls, pts) => '<polygon class="' + cls + '" points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>';
+  const outline = deg => [at(IN, deg - 30), at(SIDE, deg - 30), at(TIP, deg), at(SIDE, deg + 30), at(IN, deg + 30)];
+  function solid(top, tip) {                       // the walls that face the viewer, then the lid
+    let walls = '';
+    top.forEach((a, i) => {
+      const j = (i + 1) % top.length, b = top[j], side = b[1] - a[1];
+      if (a[0] - b[0] < .5) return;
+      walls += poly(side > 8 ? 'w-r' : 'w-l', [a, b, down(j === tip ? mix(b, a, SPLIT) : b), down(i === tip ? mix(a, b, SPLIT) : a)]);
+    });
+    if (tip >= 0 && top[tip][1] > -20) walls += poly('w-y', [top[tip], down(mix(top[tip], top[tip - 1], SPLIT)), down(mix(top[tip], top[tip + 1], SPLIT))]);
+    return walls + poly('lid', top);
+  }
+  function piece(k, cls, i, c, body) {
+    const words = INFO[k].label.split(' '), long = words.join('').length > 10, x = c[0] + (words.length > 1 ? 5 : long ? -3 : 0);
+    return '<a class="' + cls + '" href="product.html?p=' + k + '" aria-label="' + INFO[k].label + '" style="--i:' + i + ';--x:' + (c[0] * .3).toFixed() + 'px;--y:' + (c[1] * .3).toFixed() + 'px">' + body
+      + '<image href="' + INFO[k].logo + '" x="' + (c[0] - 15).toFixed(1) + '" y="' + (c[1] - 28).toFixed(1) + '" width="30" height="30"/>'
+      + words.map((w, n) => '<text' + (long ? ' class="s"' : '') + ' x="' + x.toFixed(1) + '" y="' + (c[1] + 21 + (words.length > 1 ? n * 12.5 - 4 : 0)).toFixed(1) + '">' + w + '</text>').join(' ') + '</a>';
+  }
+  const all = RING.map(([k, deg], i) => { const c = at((IN + SIDE) / 2 + 3, deg); return { y: c[1], html: piece(k, 'sc-p ' + (i % 2 ? 'blue' : 'green'), i, c, solid(shrink(outline(deg), 2.8), 2)) }; });
+  all.push({ y: .1, html: piece('books', 'sc-p core', 0, [0, 0], solid(shrink([30, 90, 150, 210, 270, 330].map(d => at(IN, d)), 2.8), -1)) });
+  hive.innerHTML = '<svg viewBox="-164 -126 328 286">' + RING.map(([, deg], i) => '<g class="slot" style="--i:' + i + '">' + poly('', shrink(outline(deg), 4)) + '</g>').join('')
+    + all.sort((a, b) => a.y - b.y).map(p => p.html).join('') + '</svg>';                           // the nearest is drawn last
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   hive.classList.add('wait');
-  const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { io.disconnect(); hive.classList.replace('wait', 'play'); } }, { threshold: .4 });
-  io.observe(hive);
+  // plays each time it comes back into view
+  new IntersectionObserver(es => {
+    const r = es[es.length - 1].intersectionRatio;
+    if (r >= .5) hive.classList.replace('wait', 'play'); else if (r === 0) hive.classList.replace('play', 'wait');
+  }, { threshold: [0, .5] }).observe(hive);
 })();
 
 
