@@ -1,9 +1,12 @@
-/* Books page: the board of functions (Karthik, 31 Dec 2026). Loads after product-data.js and product.js.
+/* The board of Books functions (Karthik, 31 Dec 2026): on the Books page, and in a dialog that opens from the Books card on the
+   Products page (Karthik, 1 Jan 2027). Loads after product-data.js and the page's own script.
    It opens close on Banking, then pulls back to show every card. Picking a card moves in and lists its functions.
    The lists cover the 1,056 requirements in Books PRDs 02 to 14, and the platform PRDs in the last card. */
 (function () {
   const host = document.getElementById('bkFns');
-  if (!host || (askedFor('p') || KEYS[0]) !== 'books') return;
+  if (!host) return;
+  const dlg = host.closest('dialog');
+  if (!dlg && (askedFor('p') || KEYS[0]) !== 'books') return;
   host.hidden = false;
   const AREAS = [
     { id: 'bank', tone: 'blue', t: 'Banking', s: 'Every statement line is matched, explained or put in front of you.',
@@ -91,7 +94,9 @@
     cols.forEach(c => { let y = 0; const w = Math.max(...c.map(k => SIZE[k][0])); c.forEach(k => { p[k] = [x, y, w]; y += SIZE[k][1] + GAP; }); H = Math.max(H, y - GAP); x += w + GAP; });
     L = { p, W: x - GAP, H };
     Object.entries(p).forEach(([k, [px, py, w]]) => { const s = cards[k].style; s.width = w + 'px'; s.height = SIZE[k][1] + 'px'; s.setProperty('--x', px + 'px'); s.setProperty('--y', py + 'px'); });
-    const pad = narrow.matches ? 24 : 56, k = Math.min((board.clientWidth - pad) / L.W, 1.1);
+    const pad = narrow.matches ? 24 : 56, wide = Math.min((board.clientWidth - pad) / L.W, 1.1), room = dlg && !sheet.matches ? board.closest('.bk-scroll').clientHeight - 92 : 0; // leaves the FAQs in sight below
+    // in the dialog the whole board fits the height too, unless that would make it too small to read
+    const k = room ? Math.max(Math.min(wide, (room - pad) / L.H), Math.min(wide, .56)) : wide;
     L.k = k; board.style.height = Math.round(L.H * k + pad) + 'px'; cam.style.width = L.W + 'px'; cam.style.height = L.H + 'px';
   }
   function look(s, x, y, ms) { cam.style.transitionDuration = (still ? 0 : ms) + 'ms'; cam.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
@@ -126,6 +131,7 @@
     panel.innerHTML = `<button type="button" class="bk-x">Back to the Board</button><h3>${a.t}</h3><p>${a.s}</p><ul>${a.f.map((x, i) => `<li style="--i:${i}">${x}</li>`).join('')}</ul>${a.later ? `<div class="bk-later"><b>After the first release</b><p>${a.later}</p></div>` : ''}`;
     panel.scrollTop = 0; veil.classList.add('open');
     panel.querySelector('.bk-x').onclick = hide; panel.querySelector('.bk-x').focus({ preventScroll: true });
+    if (dlg && !sheet.matches) board.closest('.bk-scroll').scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     if (!sheet.matches) near(id, Math.min(1.7, board.clientHeight / SIZE[id][1] * .8), .27, .5, 900);
   }
   function hide() {
@@ -136,14 +142,53 @@
   veil.onclick = hide;
   document.addEventListener('keydown', e => {
     if (!open) return;
-    if (e.key === 'Escape') hide();
+    if (e.key === 'Escape') { e.preventDefault(); hide(); } // in the dialog, the first Esc goes back to the board
     if (e.key === 'Tab' && sheet.matches) { e.preventDefault(); panel.querySelector('.bk-x').focus(); } // the sheet covers the page and holds one button
   });
   // focus on a card must not scroll the board under its frame
   board.addEventListener('scroll', () => { board.scrollTop = 0; board.scrollLeft = 0; });
 
-  place(); let seen = false;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } if (!e.isIntersecting && e.intersectionRatio === 0 && !open) seen = false; }, { threshold: [0, .2] }).observe(board);
+  if (!dlg) {
+    place(); let seen = false;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } if (!e.isIntersecting && e.intersectionRatio === 0 && !open) seen = false; }, { threshold: [0, .2] }).observe(board);
+  }
   let w = innerWidth, wait;
-  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (open) hide(); place(); all(0); }, 150); });
+  addEventListener('resize', () => { if (innerWidth === w || !board.clientWidth) return; w = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (open) hide(); place(); all(0); }, 150); });
+
+  /* The dialog: the Books card itself grows into the board, and shrinks back into its place */
+  if (!dlg) return;
+  const link = document.querySelector('.pc-books h3 a'), card = link.closest('.pcard'), scroller = dlg.querySelector('.bk-scroll');
+  dlg.querySelector('#bkFaqs').innerHTML = PD.books.faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const from = () => { const c = card.getBoundingClientRect(), d = dlg.getBoundingClientRect(); return `inset(${Math.max(0, c.top - d.top)}px ${Math.max(0, d.right - c.right)}px ${Math.max(0, d.bottom - c.bottom)}px ${Math.max(0, c.left - d.left)}px round 16px)`; };
+  const FULL = 'inset(0px 0px 0px 0px round 20px)';
+  let moving = null;
+  function grow(back) {
+    if (still) return Promise.resolve();
+    if (moving) moving.cancel();
+    const a = [{ clipPath: from() }, { clipPath: FULL }];
+    moving = dlg.animate(back ? a.reverse() : a, { duration: back ? 380 : 560, easing: 'cubic-bezier(.32,.72,0,1)', fill: back ? 'forwards' : 'none' });
+    return moving.finished.catch(() => {});
+  }
+  function openBoard() {
+    if (dlg.open) return;
+    dlg.showModal(); document.documentElement.classList.add('bk-lock'); scroller.scrollTop = 0; dlg.classList.add('on');
+    grow(false); play();
+    try { history.pushState({ board: 1 }, ''); } catch { /* no history here, so Close closes the board itself */ }
+  }
+  async function closeBoard() {
+    if (!dlg.open || !dlg.classList.contains('on')) return;
+    if (open) hide();
+    dlg.classList.remove('on'); await grow(true);
+    clearTimeout(timer); dlg.close(); if (moving) moving.cancel();
+    document.documentElement.classList.remove('bk-lock'); link.focus({ preventScroll: true });
+  }
+  // Close, Esc and a click outside all go through the browser's Back, so Back on a phone closes the board and not the page
+  const leave = () => { if (history.state && history.state.board) history.back(); else closeBoard(); };
+  if (history.state && history.state.board) history.replaceState(null, '');
+  addEventListener('popstate', closeBoard);
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openBoard(); });
+  dlg.querySelector('.bk-close').onclick = leave;
+  dlg.addEventListener('cancel', e => { e.preventDefault(); leave(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) leave(); });
 })();
