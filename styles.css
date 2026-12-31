@@ -636,6 +636,9 @@ body.demo-max{overflow:hidden}
 .mega-products .mega-group h6 a{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--fg);padding:8px 14px;border-radius:var(--r-md)}
 .mega-products .mega-group h6 a::after{content:"\2192";color:var(--primary)}
 .mega-products .mega-group h6 a:hover{background:var(--accent)}
+/* Books and Scutoid Works are two products, side by side; Works lists its software (Karthik, 1 Jan 2027) */
+.mega-products .mega-group>p{grid-column:1/-1;margin:0;padding:0 14px 8px;font-size:13px;color:var(--muted-fg)}
+@media(min-width:1001px){.mega-products{grid-template-columns:1fr 3fr;gap:24px}.mega-products .mega-group{grid-template-columns:repeat(3,1fr)}.mega-products .mega-group+.mega-group{border-left:1px solid var(--border);padding-left:24px}}
 .mega-products .mega-group h6{padding:0}
 
 /* ---------- Products hero motif: manufacturing ---------- */

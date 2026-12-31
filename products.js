@@ -238,7 +238,7 @@ window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; r
 
 /* ---------- Hero, flow and cards ---------- */
 const META = {
-  cardsTitle: 'Books first, then the software in Scutoid Works.', cardsSub: 'Start with Books and add the others as they arrive. They share one record, so nothing is typed twice and no data moves. Quoting, basic quality, documents and the audit trail are in the shared foundation. All of it follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
+  cardsTitle: 'One product for operations. One for accounts.', cardsSub: 'Scutoid Works runs design, buying, stock, production, quality and projects. Scutoid Books keeps the accounts, and comes first. They share one record, so nothing is typed twice and no data moves. Quoting, basic quality, documents and the audit trail are in the shared foundation. All of it follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
 function renderPage() {
   const m = META;
