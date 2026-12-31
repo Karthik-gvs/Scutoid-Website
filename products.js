@@ -228,7 +228,7 @@ function mark(sel, attr, val) {
 function updateSpy() {
   const line = 170;
   let top = null;
-  ['see-app', 'products'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) top = id; });
+  ['products', 'see-app'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) top = id; });
   mark('#snTop button', 'go', top);
 }
 let spyTick = false;
