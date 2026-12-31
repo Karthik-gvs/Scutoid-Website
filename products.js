@@ -249,16 +249,22 @@ function renderPage() {
 }
 
 
-/* ---------- The small honeycomb: Books in the middle, the other six around it. A place is [across, down], in cells and rows ---------- */
+/* ---------- Plug and play: Books in the middle, and the other six slide into the empty places around it. A place is [across, down], in cells and rows ---------- */
 (function () {
-  const hive = $('hive'), around = [['plm', -.5, -1], ['inv', .5, -1], ['pro', 1, 0], ['mes', .5, 1], ['qua', -.5, 1], ['pm', -1, 0]];
+  const hive = $('hive'), around = [['inv', .5, -1], ['pro', 1, 0], ['mes', .5, 1], ['qua', -.5, 1], ['pm', -1, 0], ['plm', -.5, -1]];
+  const place = (x, y, i) => 'style="--c:' + x + ';--r:' + y + ';--i:' + i + '"';
   // one scutoid seen from the front: a lid, two faces, and the small triangle where the edge splits
-  const face = '<svg viewBox="-2 -2 104 119.5"><path class="h-l" d="M0 28.9L33 70L50 97V115.5L0 86.6Z"/><path class="h-r" d="M100 28.9L67 70L50 97V115.5L100 86.6Z"/><path class="h-t" d="M0 28.9L50 0L100 28.9L67 70H33Z"/><path class="h-y" d="M33 70H67L50 97Z"/><path class="h-o" d="M50 0L100 28.9V86.6L50 115.5L0 86.6V28.9Z"/></svg>';
-  hive.innerHTML = [['books', 0, 0], ...around].map(([k, x, y], i) => `<span class="cell${i ? '' : ' core'}" style="--c:${x};--r:${y};--i:${i}">${face}<img src="${INFO[k].logo}" alt=""></span>`).join('');
+  const face = '<svg viewBox="-2 -2 104 119.5" aria-hidden="true"><path class="h-l" d="M0 28.9L33 70L50 97V115.5L0 86.6Z"/><path class="h-r" d="M100 28.9L67 70L50 97V115.5L100 86.6Z"/><path class="h-t" d="M0 28.9L50 0L100 28.9L67 70H33Z"/><path class="h-y" d="M33 70H67L50 97Z"/><path class="h-o" d="M50 0L100 28.9V86.6L50 115.5L0 86.6V28.9Z"/></svg>';
+  const slot = '<svg viewBox="-2 -2 104 119.5" aria-hidden="true"><path d="M50 0L100 28.9V86.6L50 115.5L0 86.6V28.9Z"/></svg>';
+  hive.innerHTML = around.map(([, x, y], i) => '<span class="slot" ' + place(x, y, i) + '>' + slot + '</span>').join('')
+    + [['books', 0, 0], ...around].map(([k, x, y], i) => '<a class="cell' + (i ? '' : ' core') + '" href="product.html?p=' + k + '" ' + place(x, y, i) + '>' + face + '<img src="' + INFO[k].logo + '" alt=""><b>' + INFO[k].label.replace(' ', '<br>') + '</b></a>').join('');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   hive.classList.add('wait');
-  const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { io.disconnect(); hive.classList.replace('wait', 'play'); } }, { threshold: .4 });
-  io.observe(hive);
+  // plays each time it comes back into view
+  new IntersectionObserver(es => {
+    const r = es[es.length - 1].intersectionRatio;
+    if (r >= .5) hive.classList.replace('wait', 'play'); else if (r === 0) hive.classList.replace('play', 'wait');
+  }, { threshold: [0, .5] }).observe(hive);
 })();
 
 
