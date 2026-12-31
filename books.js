@@ -1,19 +1,20 @@
-/* The board of Books functions (Karthik, 31 Dec 2026): on the Books page, and in a dialog that opens from each product's card
-   on the Products page (Karthik, 1 Jan 2027), where boards.js holds the other six boards. Loads after product-data.js and the page's own script.
+/* The board of Books functions (Karthik, 31 Dec 2026): on its page, and in a dialog that opens from each
+   card on the Products page (Karthik, 1 Jan 2027). boards.js holds the boards for the software in Scutoid Works, shown the same two ways. Loads after product-data.js and the page's own script.
    It opens close on Banking, then pulls back to show every card. Picking a card moves in and lists its functions.
    The lists cover the 1,056 requirements in Books PRDs 02 to 14, and the platform PRDs in the last card. */
+// the line under each board, here and on the page
+const boardNote = k => `Examples with sample data. ${INFO[k].label} is in development${k === 'books' ? ', and these functions are planned for the first release in India unless marked otherwise' : BOARDS[k].some(a => a[0] === 'agent') ? ', and its AI agent is planned' : ''}.`;
 (function () {
   const host = document.getElementById('bkFns');
   if (!host) return;
   const dlg = host.closest('dialog');
-  if (!dlg && (askedFor('p') || KEYS[0]) !== 'books') return;
   host.hidden = false;
   const AREAS = [
     { id: 'bank', tone: 'blue', t: 'Banking', s: 'Every statement line is matched, explained or put in front of you.',
       f: ['Bank, credit card, cash, petty cash, wallet and loan accounts', 'Live bank feeds, with alerts before consent runs out', 'Statements read from CSV, Excel, PDF and bank formats, with repeated lines dropped', 'Lines matched to invoices, bills, transfers and settlements', 'Bank rules you approve once, with a log of what they posted', 'Reconciliation drafted, exceptions first', 'Statement balance proof, reconciliation report and undo', 'Possible duplicate payments, and payments made without an approved run', 'Cheque books, post-dated cheques and returned cheques', 'Cash counts, cash limits and petty cash floats', 'Payment files in your bank’s format, or a connected bank for release', 'Cash position across every account', 'Loans, working-capital limits, drawing power and covenants', 'Deposits, investments, currency exposure and forward contracts'],
       later: 'Account Aggregator feeds, and bank feeds for the UK, US and EU' },
     { id: 'ledger', tone: 'purple', t: 'Ledger and contacts', s: 'One double-entry ledger under every document.',
-      f: ['Journals: manual, imported, recurring, reversing and memorandum', 'Journals drafted from a description and its evidence', 'Posted entries that never change, only get corrected', 'Trial balance, day book and suspense, tied to customer and supplier balances', 'Opening balances that must tie before you go live', 'Shared costs split by rule, and posted lines moved in bulk', 'Entries from other Scutoid Works products posted to the same books', 'A starter chart of accounts, with clean-up and merge', 'Accounts mapped to statutory and group layouts', 'Accrual or cash basis, plus management and tax adjustment books', 'Many currencies, with exchange gains, revaluation and translation', 'Customers and suppliers in one record, with GSTIN lookup and duplicate checks', 'Bank details that need a second person to change', 'Balance confirmations and party ledgers compared', 'Retention, and loans and guarantees between group companies'],
+      f: ['Journals: manual, imported, recurring, reversing and memorandum', 'Journals drafted from a description and its evidence', 'Posted entries that never change, only get corrected', 'Trial balance, day book and suspense, tied to customer and supplier balances', 'Opening balances that must tie before you go live', 'Shared costs split by rule, and posted lines moved in bulk', 'Entries from other Scutoid Works software posted to the same books', 'A starter chart of accounts, with clean-up and merge', 'Accounts mapped to statutory and group layouts', 'Accrual or cash basis, plus management and tax adjustment books', 'Many currencies, with exchange gains, revaluation and translation', 'Customers and suppliers in one record, with GSTIN lookup and duplicate checks', 'Bank details that need a second person to change', 'Balance confirmations and party ledgers compared', 'Retention, and loans and guarantees between group companies'],
       later: 'Full parallel books, intercompany entries posted once, and party details for other countries' },
     { id: 'sales', tone: 'green', t: 'Sales', s: 'From quote to money received.',
       f: ['Quotes with revisions and customer acceptance, or drafted from an enquiry', 'Sales orders, part deliveries, delivery challans and proformas', 'Tax invoices, cash sales and export invoices, sent by email or link', 'Credit notes and debit notes, kept within the original invoice', 'Recurring invoices, instalments and late-payment charges', 'Projects, timesheets, billable expenses and project profit', 'Revenue contracts with recognition over time', 'Receipts, part payments, advances, refunds and TDS deducted by customers', 'Payment links, UPI and Bharat Connect', 'UPI AutoPay and e-NACH mandates', 'Reminders, statements, disputes and promises to pay', 'Credit limits, holds and write-offs, with no AI scoring of customers', 'Export realisation and invoice finance', 'A customer portal to view, accept, pay and send remittances'],
@@ -34,7 +35,7 @@
       f: ['An asset register with tags, locations and custodians', 'Bill lines that look like assets, flagged for you', 'Work in progress until the asset is ready for use', 'Straight-line, written-down value or usage-based depreciation', 'Monthly depreciation inside the close, and a forecast', 'Companies Act books and the income-tax block kept apart', 'Revaluation, impairment and components', 'Transfers, sales, scrapping and part disposals', 'Assets verified by phone scan', 'Schedules, statutory notes and an opening register'],
       later: 'Lease accounting, and tax depreciation for the UK, US and EU' },
     { id: 'close', tone: 'teal', t: 'Month-end close', s: 'A checklist that runs its own checks all month.',
-      f: ['Close tasks with owners, order and automatic checks', 'The close drafted for you: accruals, schedules and depreciation', 'Unusual movements explained, and questions for the owner listed', 'Balance-sheet accounts reconciled', 'Periods locked by a person, with later changes reported', 'Closing stock, net realisable value and credit loss allowance', 'Year end, profit allocation, audit adjustments and adoption', 'Tax workings, current-tax provision and deferred tax', 'Revenue recognised each period', 'Evidence pack, control register and journal testing export', 'Days to close, tracked over time', 'Other Scutoid Works products checked against the ledger'],
+      f: ['Close tasks with owners, order and automatic checks', 'The close drafted for you: accruals, schedules and depreciation', 'Unusual movements explained, and questions for the owner listed', 'Balance-sheet accounts reconciled', 'Periods locked by a person, with later changes reported', 'Closing stock, net realisable value and credit loss allowance', 'Year end, profit allocation, audit adjustments and adoption', 'Tax workings, current-tax provision and deferred tax', 'Revenue recognised each period', 'Evidence pack, control register and journal testing export', 'Days to close, tracked over time', 'Other Scutoid Works software checked against the ledger'],
       later: '' },
     { id: 'reports', tone: 'green', t: 'Reports and budgets', s: 'Every figure opens the entries behind it.',
       f: ['Profit and loss, balance sheet, cash flow and trial balance', 'Schedule III statements, notes and disclosures', 'Tax-audit data pack and help for the statutory audit', 'GST and tax reports', 'Combined group statements', 'Report packs with drafted commentary, sent on a schedule', 'Lender statements and non-profit reports', 'Budgets, scenarios and budget against actual', 'Rolling forecast and 13-week cash flow', 'Your own reports, built from plain words', 'Dashboards, KPIs, unusual-entry flags and a daily digest', 'Ask the books a question'],
@@ -124,7 +125,8 @@
   function reveal(anim) {
     const order = Object.keys(L.p).sort((a, b) => (a === FIRST ? -1 : b === FIRST ? 1 : Math.hypot(...L.p[a]) - Math.hypot(...L.p[b])));
     order.forEach((id, i) => { const d = cards[id], wait = anim ? (i ? 620 + i * 80 : 60) : 0; d.style.setProperty('--d', wait + 'ms'); d.classList.add('in'); if (anim) count(d, wait + 250); });
-    if (anim) setTimeout(() => Object.values(cards).forEach(d => d.style.setProperty('--d', '0ms')), 2600);
+    const these = Object.values(cards);
+    if (anim) setTimeout(() => these.forEach(d => d.style.setProperty('--d', '0ms')), 2600);
   }
   function play() {
     clearTimeout(timer); place();
@@ -144,10 +146,11 @@
     if (dlg && !sheet.matches) board.closest('.bk-scroll').scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     if (!sheet.matches) near(id, Math.min(1.7, board.clientHeight / SIZE[id][1] * .8), .27, .5, 900);
   }
-  function hide() {
+  function hide(quiet) {
     const was = open; open = null; if (!was) return;
     Object.values(cards).forEach(d => { d.classList.remove('dim'); d.setAttribute('aria-expanded', 'false'); });
-    panel.classList.remove('open'); veil.classList.remove('open'); cards[was].focus({ preventScroll: true }); all(900);
+    panel.classList.remove('open'); veil.classList.remove('open'); if (quiet === true) return;
+    cards[was].focus({ preventScroll: true }); all(900);
   }
   veil.onclick = hide;
   document.addEventListener('keydown', e => {
@@ -159,7 +162,10 @@
   board.addEventListener('scroll', () => { board.scrollTop = 0; board.scrollLeft = 0; });
 
   if (!dlg) {
-    load('books'); place(); let seen = false;
+    let seen = false;
+    // product.js calls this when another page is chosen; a board already in view starts at once
+    window.showBoard = k => { if (open) hide(true); clearTimeout(timer); load(k); place(); if (seen) play(); };
+    load(askedFor('p') || KEYS[0]); place();
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } if (!e.isIntersecting && e.intersectionRatio === 0 && !open) seen = false; }, { threshold: [0, .2] }).observe(board);
   }
   let w = innerWidth, wait;
@@ -171,7 +177,7 @@
   function fill(k) {
     const name = k === 'books' ? 'Scutoid Books' : INFO[k].label, find = s => dlg.querySelector(s);
     find('.bk-top img').src = INFO[k].logo; find('#bkTitle').textContent = name;
-    find('.caption').textContent = `Examples with sample data. ${INFO[k].label} is in development${k === 'books' ? ', and these functions are planned for the first release in India unless marked otherwise' : by.agent ? ', and its AI agent is planned' : ''}.`;
+    find('.caption').textContent = boardNote(k);
     find('#bkFaqs').innerHTML = PD[k].faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
     const more = find('.bk-faqs>p a'); more.href = 'product.html?p=' + k; more.textContent = 'More about ' + INFO[k].label;
   }

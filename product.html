@@ -49,7 +49,7 @@
         <button class="menu-btn" aria-expanded="false">Native AI <svg class="i"><use href="#i-chev"/></svg></button>
         <div class="mega">
           <div class="wrap mega-in">
-            <a class="mega-title" href="index.html#top"><b>Native AI</b><span>Compliance AI, agents and custom workflows built into every Scutoid product.</span></a>
+            <a class="mega-title" href="index.html#top"><b>Native AI</b><span>Compliance AI, agents and custom workflows built into all Scutoid software.</span></a>
             <a href="index.html#story"><b>See it work</b><span>One order, from quote to payment.</span></a>
             <a href="index.html#modes"><b>Assisted and Delegated</b><span>You choose how much AI does.</span></a>
             <a href="index.html#capabilities"><b>Compliance AI</b><span>Read, check, explain and prepare.</span></a>
@@ -91,12 +91,12 @@
   </div>
 </header>
 <main id="main">
-<!-- One product: product.js fills this in from product-data.js -->
+<!-- One page for Books and for each software in Scutoid Works: product.js fills this in, and swaps it in place when another is chosen -->
 <section class="phero hero-dark pp-hero" id="product">
   <div class="wrap pp-in">
     <div>
       <p class="pp-top"><img id="ppLogo" src="assets/2.Books.png" alt="" width="52" height="52"><span class="badge purple dot" id="ppBadge">First release</span></p>
-      <h1 id="ppName">Scutoid Books</h1>
+      <h1 id="ppName" tabindex="-1">Scutoid Books</h1>
       <p class="phero-tag" id="ppTag"></p>
       <p class="lead" id="ppLead"></p>
       <div class="actions">
@@ -107,7 +107,7 @@
     </div>
     <div>
       <div class="pcard" id="ppPic" aria-hidden="true"></div>
-      <p class="caption">Example with sample data. This product is in development.</p>
+      <p class="caption">Example with sample data. This software is in development.</p>
     </div>
   </div>
 </section>
@@ -115,14 +115,14 @@
 <div class="subnav flush">
   <div class="wrap subnav-in">
     <span class="subnav-suite">Products</span>
-    <nav class="sn-products" id="ppNav" aria-label="Products"></nav>
+    <nav class="sn-products" id="ppNav" aria-label="Books and the software in Scutoid Works"></nav>
   </div>
 </div>
-<!-- Books only: books.js fills this board -->
+<!-- books.js fills this board, with boards.js for all but Books -->
 <section class="bk" id="bkFns" aria-labelledby="bkTitle" hidden>
   <div class="wrap">
     <div class="head">
-      <h2 id="bkTitle">Everything your accounts team does in a month.</h2>
+      <h2 id="bkTitle"></h2>
       <p class="sub">Pick a card to see what it covers.</p>
     </div>
   </div>
@@ -131,7 +131,7 @@
     <div class="bk-veil"></div>
     <aside class="bk-panel" role="region"></aside>
   </div>
-  <p class="caption">Examples with sample data. Books is in development, and these functions are planned for the first release in India unless marked otherwise.</p>
+  <p class="caption"></p>
 </section>
 <section class="section">
   <div class="wrap pblock" id="ppBody"></div>
@@ -166,7 +166,8 @@
 </footer>
 <script src="site.js"></script>
 <script src="product-data.js"></script>
-<script src="product.js"></script>
+<script src="boards.js"></script>
 <script src="books.js"></script>
+<script src="product.js"></script>
 </body>
 </html>

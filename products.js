@@ -238,7 +238,7 @@ window.addEventListener('scroll', () => { if (spyTick) return; spyTick = true; r
 
 /* ---------- Hero, flow and cards ---------- */
 const META = {
-  cardsTitle: 'Seven products. Books comes first.', cardsSub: 'Start with Books and add the others as they arrive. They share one record, so nothing is typed twice and no data moves. Quoting, basic quality, documents and the audit trail are in the shared foundation. Every product follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
+  cardsTitle: 'Books first, then the software in Scutoid Works.', cardsSub: 'Start with Books and add the others as they arrive. They share one record, so nothing is typed twice and no data moves. Quoting, basic quality, documents and the audit trail are in the shared foundation. All of it follows Scutoid’s AI Principles: AI that works inside the task, shows its reason, runs on the same record and leaves the decision to a person.'
 };
 function renderPage() {
   const m = META;
@@ -291,12 +291,12 @@ function renderPage() {
 
 /* ---------- Demo guide: steps, reset, full screen ---------- */
 const HINTS = {
-  1: 'Start by choosing a product in the menu.',
+  1: 'Start by choosing the software in the menu.',
   2: 'Now select any row in the table to preview it.',
   2.5: 'This one is all clear. Try a row marked to review.',
   3: 'Scutoid found something to check. Choose Review and Decide.',
   4: 'Read the findings, tick the box, then choose Sign and Approve.',
-  5: 'Done. Your signed approval is recorded. Reset to try another product.'
+  5: 'Done. Your signed approval is recorded. Reset to try another.'
 };
 function demoStep(n) {
   const cur = Math.min(Math.floor(n), 4);
