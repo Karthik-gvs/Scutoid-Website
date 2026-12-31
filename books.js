@@ -157,11 +157,11 @@
 
   /* The dialog: the Books card itself grows into the board, and shrinks back into its place */
   if (!dlg) return;
-  const link = document.querySelector('.pc-books h3 a'), card = link.closest('.pcard'), scroller = dlg.querySelector('.bk-scroll');
+  const links = document.querySelectorAll('.pc-books h3 a, #hive a[href$="p=books"]'), root = document.documentElement, scroller = dlg.querySelector('.bk-scroll');
   dlg.querySelector('#bkFaqs').innerHTML = PD.books.faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
-  const from = () => { const c = card.getBoundingClientRect(), d = dlg.getBoundingClientRect(); return `inset(${Math.max(0, c.top - d.top)}px ${Math.max(0, d.right - c.right)}px ${Math.max(0, d.bottom - c.bottom)}px ${Math.max(0, c.left - d.left)}px round 16px)`; };
+  const from = () => { const c = (link.closest('.pcard') || link).getBoundingClientRect(), d = dlg.getBoundingClientRect(); return `inset(${Math.max(0, c.top - d.top)}px ${Math.max(0, d.right - c.right)}px ${Math.max(0, d.bottom - c.bottom)}px ${Math.max(0, c.left - d.left)}px round 16px)`; };
   const FULL = 'inset(0px 0px 0px 0px round 20px)';
-  let moving = null;
+  let moving = null, link = links[0];                        // the link that opened it: on the card, or on the drawing at the top
   function grow(back) {
     if (still) return Promise.resolve();
     if (moving) moving.cancel();
@@ -171,7 +171,8 @@
   }
   function openBoard() {
     if (dlg.open) return;
-    dlg.showModal(); document.documentElement.classList.add('bk-lock'); scroller.scrollTop = 0; dlg.classList.add('on');
+    root.style.setProperty('--bk-bar', innerWidth - root.clientWidth + 'px'); // the page must not shift when its scrollbar goes
+    dlg.showModal(); root.classList.add('bk-lock'); scroller.scrollTop = 0; dlg.classList.add('on');
     grow(false); play();
     try { history.pushState({ board: 1 }, ''); } catch { /* no history here, so Close closes the board itself */ }
   }
@@ -180,14 +181,16 @@
     if (open) hide();
     dlg.classList.remove('on'); await grow(true);
     clearTimeout(timer); dlg.close(); if (moving) moving.cancel();
-    document.documentElement.classList.remove('bk-lock'); link.focus({ preventScroll: true });
+    root.classList.remove('bk-lock'); link.focus({ preventScroll: true });
   }
   // Close, Esc and a click outside all go through the browser's Back, so Back on a phone closes the board and not the page
   const leave = () => { if (history.state && history.state.board) history.back(); else closeBoard(); };
   if (history.state && history.state.board) history.replaceState(null, '');
   addEventListener('popstate', closeBoard);
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openBoard(); });
+  links.forEach(l => {
+    l.setAttribute('aria-haspopup', 'dialog');
+    l.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); link = l; openBoard(); });
+  });
   dlg.querySelector('.bk-close').onclick = leave;
   dlg.addEventListener('cancel', e => { e.preventDefault(); leave(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) leave(); });

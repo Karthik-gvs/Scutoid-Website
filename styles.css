@@ -2058,7 +2058,7 @@ a.pchip{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.bk *,.bk *::before,.bk *::after{animation:none!important;transition:none!important}}
 
 /* The same board in a dialog that grows out of the Books card on the Products page (Karthik, 1 Jan 2027) */
-.bk-lock{overflow:hidden;scrollbar-gutter:stable}
+.bk-lock{overflow:hidden}.bk-lock body{padding-right:var(--bk-bar,0)}
 .bk-dlg{width:calc(100% - 48px);max-width:1440px;height:calc(100% - 48px);max-height:900px;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;color:var(--fg)}
 .bk-dlg::backdrop{background:rgb(10 12 30/0);transition:background-color .4s ease}.bk-dlg.on::backdrop{background:rgb(10 12 30/.55)}
 .bk-dlg .bk{height:100%;display:flex;flex-direction:column;padding:0}.bk-dlg .bk[hidden]{display:none}
