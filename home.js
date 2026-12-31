@@ -9,8 +9,16 @@ form.addEventListener('submit', e => {
     if (bad) ok = false;
   });
   msg.classList.toggle('err', !ok);
-  msg.textContent = ok ? 'Thanks. We will be in touch soon.' : 'Enter a valid email and your company name.';
-  if (ok) form.reset(); // front end only: connect to a backend before launch
+  if (!ok) { msg.textContent = 'Enter a valid email and your company name.'; return; }
+  // no server yet: open the visitor's own email app with the request written out. Nothing arrives until they press send.
+  const line = v => v.trim().replace(/\s+/g, ' ');
+  const company = line(form.elements.company.value), email = line(form.elements.email.value);
+  const url = 'mailto:hello@scutoid.ai?subject=' + encodeURIComponent('Book a demo: ' + company) +
+    '&body=' + encodeURIComponent('Hello Scutoid,\r\n\r\nPlease book a demo for us.\r\n\r\nCompany: ' + company + '\r\nWork email: ' + email + '\r\n');
+  const a = document.createElement('a');
+  a.href = url; a.textContent = 'hello@scutoid.ai'; a.className = 'inline';
+  msg.replaceChildren('Your request is ready in your email app. Press send there to finish. If no email opened, write to ', a, '.');
+  location.href = url;
 });
 
 
