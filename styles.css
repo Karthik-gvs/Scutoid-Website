@@ -1807,7 +1807,9 @@ a.pchip{text-decoration:none}
 .xl-line i.jump{transition:none}
 .xl-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-xl);border:1px solid var(--glass-border);background:var(--card);box-shadow:var(--shadow-4)}
 .xl-film video:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.xl-sound{margin-top:20px}
+.xl-sound{margin-top:20px;min-width:124px}
+.xl-sound .waves,.xl-sound.live .cross{display:none}
+.xl-sound.live .waves{display:inline}
 .xl-sound .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.story-split.xl{grid-template-columns:minmax(0,1fr);gap:20px}.xl .story-now{display:flex;gap:12px;min-height:0}.xl h2{margin-bottom:10px}}
 /* a principle page with one panel uses the whole width */
