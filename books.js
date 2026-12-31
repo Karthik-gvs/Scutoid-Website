@@ -1,5 +1,5 @@
-/* The board of Books functions (Karthik, 31 Dec 2026): on the Books page, and in a dialog that opens from the Books card on the
-   Products page (Karthik, 1 Jan 2027). Loads after product-data.js and the page's own script.
+/* The board of Books functions (Karthik, 31 Dec 2026): on the Books page, and in a dialog that opens from each product's card
+   on the Products page (Karthik, 1 Jan 2027), where boards.js holds the other six boards. Loads after product-data.js and the page's own script.
    It opens close on Banking, then pulls back to show every card. Picking a card moves in and lists its functions.
    The lists cover the 1,056 requirements in Books PRDs 02 to 14, and the platform PRDs in the last card. */
 (function () {
@@ -55,7 +55,6 @@
       f: ['Roles, field rights, passkeys and single sign-on', 'Approval rules by amount, with a second person where it matters', 'An edit log on every change', 'Several companies, branches, GSTINs and period locks', 'AI off, Assisted or Delegated, for each team', 'A reason and source on every AI draft', 'Lists, saved views, bulk actions and undo', 'Keyboard entry, command palette and search', 'Custom fields, tags, cost centres and projects', 'Print and email templates, document numbering and files', 'Alerts and due-date reminders', 'Indian languages, number formats and state holidays', 'Tax rules kept up to date for your country', 'Personal data rights, backups and data kept in Mumbai', 'Import, and a full export when you leave', 'Set-up drafted from your business details', 'Screens that work by keyboard, on a phone and with a screen reader'],
       later: 'Balance sheets by branch' }
   ];
-  const by = Object.fromEntries(AREAS.map(a => [a.id, a]));
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = matchMedia('(max-width:759px)'), sheet = matchMedia('(max-width:999px)');
   const r = (a, b) => `<p class="bk-r"><span>${a}</span><b>${b}</b></p>`, chip = (t, c) => `<em class="bk-chip ${c}">${t}</em>`;
   const V = {
@@ -75,17 +74,28 @@
   practice: `${r('Client A', chip('Draft Ready','g'))}${r('Client B', chip('Needs Review','o'))}`,
   control: `<ul class="bk-men"><li>Prepared by Scutoid</li><li>Checked by Asha</li><li class="on">Approved by Ravi</li></ul><span class="bk-sw"><i></i>Delegated</span>`
   };
-  const SIZE = { bank: [300, 270], ledger: [300, 220], move: [300, 150], control: [220, 250], mobile: [220, 230], connect: [220, 160], gst: [300, 240], close: [300, 220], assets: [300, 180], pay: [220, 230], reports: [220, 240], practice: [220, 170], sales: [300, 220], buy: [300, 240], stock: [300, 180] };
-  const WIDE = [['bank', 'ledger', 'move'], ['control', 'mobile', 'connect'], ['gst', 'close', 'assets'], ['pay', 'reports', 'practice'], ['sales', 'buy', 'stock']];
-  const TALL = [['bank', 'gst', 'close', 'ledger', 'assets', 'move', 'stock', 'practice'], ['sales', 'pay', 'buy', 'control', 'reports', 'mobile', 'connect']];
+  const SIZES = { bank: [300, 270], ledger: [300, 220], move: [300, 150], control: [220, 250], mobile: [220, 230], connect: [220, 160], gst: [300, 240], close: [300, 220], assets: [300, 180], pay: [220, 230], reports: [220, 240], practice: [220, 170], sales: [300, 220], buy: [300, 240], stock: [300, 180] };
+  const BOOKS_WIDE = [['bank', 'ledger', 'move'], ['control', 'mobile', 'connect'], ['gst', 'close', 'assets'], ['pay', 'reports', 'practice'], ['sales', 'buy', 'stock']];
+  const BOOKS_TALL = [['bank', 'gst', 'close', 'ledger', 'assets', 'move', 'stock', 'practice'], ['sales', 'pay', 'buy', 'control', 'reports', 'mobile', 'connect']];
   const board = host.querySelector('.bk-board'), cam = host.querySelector('.bk-cam'), panel = host.querySelector('.bk-panel'), veil = host.querySelector('.bk-veil');
-  const GAP = 16, cards = {}; let L, open = null, timer;
+  const GAP = 16; let L, open = null, timer, key, by, SIZE, WIDE, TALL, FIRST, cards;
 
+  function load(k) {
+    if (k === key) return;
+    key = k; cards = {}; cam.innerHTML = ''; let pic = V;
+    if (k === 'books') { by = Object.fromEntries(AREAS.map(a => [a.id, a])); SIZE = SIZES; WIDE = BOOKS_WIDE; TALL = BOOKS_TALL; }
+    else {
+      const A = BOARDS[k], id = A.map(a => a[0]);
+      by = {}; SIZE = {}; pic = {}; A.forEach(([i, tone, t, s, f, w, h, v, wash]) => { by[i] = { t, s, f, tone: tone + (wash ? ' bk-wash' : '') }; SIZE[i] = [w, h]; pic[i] = v; });
+      WIDE = [0, 2, 4, 6].map(i => id.slice(i, i + 2)); TALL = [[...id.slice(0, 2), ...id.slice(4, 6)], [...id.slice(2, 4), ...id.slice(6)]];
+    }
+    FIRST = WIDE[0][0]; draw(pic);
+  }
   // tab order follows the board, column by column
-  WIDE.flat().forEach(id => {
+  const draw = pic => WIDE.flat().forEach(id => {
     const a = by[id], d = document.createElement('button');
     d.type = 'button'; d.className = `bk-cd bk-${a.tone} k-${id}`; d.setAttribute('aria-expanded', 'false');
-    d.innerHTML = `<strong>${a.t}</strong><span class="bk-v" aria-hidden="true">${V[id]}</span>`;
+    d.innerHTML = `<strong>${a.t}</strong><span class="bk-v" aria-hidden="true">${pic[id]}</span>`;
     d.onclick = () => show(id); cam.append(d); cards[id] = d;
   });
 
@@ -112,7 +122,7 @@
     });
   }
   function reveal(anim) {
-    const order = Object.keys(L.p).sort((a, b) => (a === 'bank' ? -1 : b === 'bank' ? 1 : Math.hypot(...L.p[a]) - Math.hypot(...L.p[b])));
+    const order = Object.keys(L.p).sort((a, b) => (a === FIRST ? -1 : b === FIRST ? 1 : Math.hypot(...L.p[a]) - Math.hypot(...L.p[b])));
     order.forEach((id, i) => { const d = cards[id], wait = anim ? (i ? 620 + i * 80 : 60) : 0; d.style.setProperty('--d', wait + 'ms'); d.classList.add('in'); if (anim) count(d, wait + 250); });
     if (anim) setTimeout(() => Object.values(cards).forEach(d => d.style.setProperty('--d', '0ms')), 2600);
   }
@@ -120,7 +130,7 @@
     clearTimeout(timer); place();
     if (still) { reveal(false); all(0); return; }
     Object.values(cards).forEach(d => d.classList.remove('in'));
-    near('bank', narrow.matches ? 1.05 : 1.9, .5, narrow.matches ? .18 : .5, 0); void cam.offsetWidth;
+    near(FIRST, narrow.matches ? 1.05 : 1.9, .5, narrow.matches ? .18 : .5, 0); void cam.offsetWidth;
     reveal(true); timer = setTimeout(() => { if (!open) all(2200); }, 750);
   }
 
@@ -149,16 +159,22 @@
   board.addEventListener('scroll', () => { board.scrollTop = 0; board.scrollLeft = 0; });
 
   if (!dlg) {
-    place(); let seen = false;
+    load('books'); place(); let seen = false;
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } if (!e.isIntersecting && e.intersectionRatio === 0 && !open) seen = false; }, { threshold: [0, .2] }).observe(board);
   }
   let w = innerWidth, wait;
   addEventListener('resize', () => { if (innerWidth === w || !board.clientWidth) return; w = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (open) hide(); place(); all(0); }, 150); });
 
-  /* The dialog: the Books card itself grows into the board, and shrinks back into its place */
+  /* The dialog: the product's card itself grows into the board, and shrinks back into its place */
   if (!dlg) return;
-  const links = document.querySelectorAll('.pc-books h3 a, #hive a[href$="p=books"]'), root = document.documentElement, scroller = dlg.querySelector('.bk-scroll');
-  dlg.querySelector('#bkFaqs').innerHTML = PD.books.faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const links = document.querySelectorAll('#pCards h3 a, #hive a[href*="p="]'), root = document.documentElement, scroller = dlg.querySelector('.bk-scroll');
+  function fill(k) {
+    const name = k === 'books' ? 'Scutoid Books' : INFO[k].label, find = s => dlg.querySelector(s);
+    find('.bk-top img').src = INFO[k].logo; find('#bkTitle').textContent = name;
+    find('.caption').textContent = `Examples with sample data. ${INFO[k].label} is in development${k === 'books' ? ', and these functions are planned for the first release in India unless marked otherwise' : by.agent ? ', and its AI agent is planned' : ''}.`;
+    find('#bkFaqs').innerHTML = PD[k].faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+    const more = find('.bk-faqs>p a'); more.href = 'product.html?p=' + k; more.textContent = 'More about ' + INFO[k].label;
+  }
   const from = () => { const c = (link.closest('.pcard') || link).getBoundingClientRect(), d = dlg.getBoundingClientRect(); return `inset(${Math.max(0, c.top - d.top)}px ${Math.max(0, d.right - c.right)}px ${Math.max(0, d.bottom - c.bottom)}px ${Math.max(0, c.left - d.left)}px round 16px)`; };
   const FULL = 'inset(0px 0px 0px 0px round 20px)';
   let moving = null, link = links[0];                        // the link that opened it: on the card, or on the drawing at the top
@@ -171,6 +187,7 @@
   }
   function openBoard() {
     if (dlg.open) return;
+    const k = new URLSearchParams(link.getAttribute('href').split('?')[1]).get('p'); load(k); fill(k);
     root.style.setProperty('--bk-bar', innerWidth - root.clientWidth + 'px'); // the page must not shift when its scrollbar goes
     dlg.showModal(); root.classList.add('bk-lock'); scroller.scrollTop = 0; dlg.classList.add('on');
     grow(false); play();

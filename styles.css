@@ -2057,7 +2057,8 @@ a.pchip{text-decoration:none}
   .bk .bk-panel{position:fixed;inset:auto 0 0;z-index:60;width:auto;max-width:640px;margin:0 auto;max-height:80vh;max-height:80dvh;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:20px 20px calc(28px + env(safe-area-inset-bottom));transform:translateY(60px)}.bk .bk-panel.open{transform:none}.bk .bk-panel h3{font-size:24px}.bk .bk-x{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.bk *,.bk *::before,.bk *::after{animation:none!important;transition:none!important}}
 
-/* The same board in a dialog that grows out of the Books card on the Products page (Karthik, 1 Jan 2027) */
+/* The same board in a dialog that grows out of a product's card on the Products page (Karthik, 1 Jan 2027) */
+.bk .bk-wash.bk-green{background:#E9FAF1}.bk .bk-wash.bk-pink{background:#FDEBF0}.bk .bk-wash.bk-blue{background:#E4F2FA}.bk .bk-wash.bk-purple{background:#F6ECF8}.bk .bk-wash.bk-orange{background:#FEF1E1}.bk .bk-wash.bk-teal{background:#E6F5F7}.bk .bk-panel.bk-wash{background:#fff}
 .bk-lock{overflow:hidden}.bk-lock body{padding-right:var(--bk-bar,0)}
 .bk-dlg{width:calc(100% - 48px);max-width:1440px;height:calc(100% - 48px);max-height:900px;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;color:var(--fg)}
 .bk-dlg::backdrop{background:rgb(10 12 30/0);transition:background-color .4s ease}.bk-dlg.on::backdrop{background:rgb(10 12 30/.55)}
@@ -2070,7 +2071,7 @@ a.pchip{text-decoration:none}
 .bk-dlg .caption{margin:0;padding:10px 20px 0;font-size:12px}
 .bk-dlg .bk-faqs{width:min(100% - 40px,820px);margin:0 auto;padding:20px 0 40px}.bk-dlg .bk-faqs h3{margin:0 0 6px;font-size:24px}.bk-dlg .bk-faqs>p{margin:24px 4px 0;font-size:15px}
 .bk-dlg .bk-close:focus-visible,.bk .bk-x:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.pc-books .pc-arrow::before{content:"\2922"}
+.pcards .pc-arrow::before{content:"\2922"}
 @media(max-width:999px){.bk-dlg{width:100%;max-width:none;height:100%;max-height:none;border-radius:0}.bk-dlg .bk-top{padding:12px 16px}}
 @media(max-width:759px){.bk-dlg .bk-top{gap:10px}.bk-dlg .bk-top img{width:32px;height:32px}.bk-dlg .bk-stage{width:calc(100% - 16px)}}
 @media(prefers-reduced-motion:reduce){.bk-dlg::backdrop{transition:none}}

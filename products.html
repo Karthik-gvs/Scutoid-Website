@@ -260,12 +260,12 @@
 </footer>
 <script src="site.js"></script>
 <script src="product-data.js"></script>
-<!-- The Books card opens this; books.js fills the board -->
+<!-- Every product card opens this; books.js fills it, with the boards from boards.js -->
 <dialog class="bk-dlg" aria-labelledby="bkTitle">
   <section class="bk" id="bkFns" hidden>
     <header class="bk-top">
       <img src="assets/2.Books.png" alt="" width="40" height="40">
-      <div><h2 id="bkTitle">Scutoid Books</h2><p>Pick a card to see what it covers.</p></div>
+      <div><h2 id="bkTitle"></h2><p>Pick a card to see what it covers.</p></div>
       <button type="button" class="bk-x bk-close" autofocus>Close</button>
     </header>
     <div class="bk-scroll" tabindex="-1">
@@ -274,12 +274,13 @@
       <div class="bk-veil"></div>
       <aside class="bk-panel" role="region"></aside>
     </div>
-    <p class="caption">Examples with sample data. Books is in development, and these functions are planned for the first release in India unless marked otherwise.</p>
-    <div class="bk-faqs"><h3>FAQs</h3><div id="bkFaqs"></div><p><a class="inline" href="product.html?p=books">More about Books</a></p></div>
+    <p class="caption"></p>
+    <div class="bk-faqs"><h3>FAQs</h3><div id="bkFaqs"></div><p><a class="inline" href="products.html"></a></p></div>
     </div>
   </section>
 </dialog>
 <script src="products.js"></script>
+<script src="boards.js"></script>
 <script src="books.js"></script>
 </body>
 </html>
