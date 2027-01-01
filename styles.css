@@ -1973,9 +1973,9 @@ a.pchip{text-decoration:none}
 .bk .bk-navy{--t:#54ACDD}
 .bk .bk-cd.k-sales{background:#E9FAF1}
 .bk .bk-cd.k-gst{background:#FDEBF0}
-.bk .bk-cd.k-connect{background:#E4F2FA}
-.bk .bk-cd.k-pay{background:#F6ECF8}
-.bk .bk-cd.k-move{background:#FEF1E1}
+.bk .bk-cd.k-settings{background:#E4F2FA}
+.bk .bk-cd.k-proj{background:#F6ECF8}
+.bk .bk-cd.k-contacts{background:#FEF1E1}
 .bk .bk-cd.bk-navy{background:var(--navy);color:#fff}
 .bk .bk-cd small{font-size:13px;color:var(--muted-fg)}
 .bk .bk-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgb(22 24 44/.1);color:var(--muted-fg)}

@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id), nav = $('ppNav'), wrap = document.querySelector('.pp-wrap');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TITLE = {
-    books: 'Everything your accounts team does in a month.', inv: 'From the first bin to the last despatch.', pro: 'From a request to a bill that matches.',
+    books: 'Everything in Scutoid Books, area by area.', inv: 'From the first bin to the last despatch.', pro: 'From a request to a bill that matches.',
     plm: 'Every part, file and change under control.', mes: 'What the shop floor sees, does and records.', qua: 'From the first defect to a fix that holds.', pm: 'From the first task to the last invoice.'
   };
   let now = askedFor('p') || KEYS[0], turn = 0;
