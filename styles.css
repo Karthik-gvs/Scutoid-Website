@@ -636,6 +636,9 @@ body.demo-max{overflow:hidden}
 .mega-products .mega-group h6 a{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--fg);padding:8px 14px;border-radius:var(--r-md)}
 .mega-products .mega-group h6 a::after{content:"\2192";color:var(--primary)}
 .mega-products .mega-group h6 a:hover{background:var(--accent)}
+/* Books and Scutoid Works are two products, side by side; Works lists its software (Karthik, 1 Jan 2027) */
+.mega-products .mega-group>p{grid-column:1/-1;margin:0;padding:0 14px 8px;font-size:13px;color:var(--muted-fg)}
+@media(min-width:1001px){.mega-products{grid-template-columns:1fr 3fr;gap:24px}.mega-products .mega-group{grid-template-columns:repeat(3,1fr)}.mega-products .mega-group+.mega-group{border-left:1px solid var(--border);padding-left:24px}}
 .mega-products .mega-group h6{padding:0}
 
 /* ---------- Products hero motif: manufacturing ---------- */
@@ -1630,15 +1633,18 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 .pp-wrap{overflow:clip}
 .pp-wrap>.section{padding:96px 0 40px}
 .pp-wrap .pblock{padding:0 24px}
-.pp-ticks{columns:2;column-gap:40px}
-.pp-ticks li{break-inside:avoid}
 .pp-next{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 24px}
 .sn-products a{flex:none;border-radius:var(--r-pill);padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--fg);white-space:nowrap;transition:background .2s}
 .sn-products a:hover{background:color-mix(in srgb,var(--brand) 16%,transparent)}
 .sn-products a[aria-current]{background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-2)}
+/* on the page for Books and each software, one dark pill slides to the chosen name */
+#ppNav{position:relative}#ppNav a{position:relative;z-index:1;transition:background .2s,color .25s}#ppNav a[aria-current]{background:none;box-shadow:none}
+.sn-pill{position:absolute;left:0;top:0;bottom:0;z-index:0;border-radius:var(--r-pill);background:var(--primary);transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1)}
+.pp-hero h1:focus{outline:0}.pp-wrap>.section{overflow:clip}
+@media(min-width:1001px){.pp-hero .pp-in{min-height:408px}}
+@media(prefers-reduced-motion:reduce){.sn-pill{transition:none}}
 a.pchip{text-decoration:none}
 @media(max-width:1000px){.pp-in{grid-template-columns:minmax(0,1fr);gap:36px}.pp-wrap>.section{padding-top:136px}.sn-products a{padding:12px 14px;min-height:44px}}
-@media(max-width:700px){.pp-ticks{columns:1}}
 
 /* ===== Application preview, in the Books prototype's style (brand tokens v3.7) =====
    Flat and neutral: white menu, hairline borders, ruled tables. Colour only in statuses, the AI mark and the product icons. */
@@ -1947,7 +1953,7 @@ a.pchip{text-decoration:none}
   .nav,.subnav .wrap.subnav-in{-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7)}
 }
 
-/* Books page: the board of functions (Karthik, 31 Dec 2026). books.js places the cards and moves the camera; only transforms and opacity move */
+/* The board of functions on each page (Karthik, 31 Dec 2026 and 1 Jan 2027). books.js places the cards and moves the camera; only transforms and opacity move */
 .bk{--bk-io:cubic-bezier(.65,0,.2,1);padding:96px 0 72px}
 .bk .wrap{margin-bottom:28px}.bk h2{max-width:26ch}.bk-stage{position:relative;overflow:hidden;width:min(100% - 24px,1440px);margin:0 auto;border-radius:20px;background:#CFE5E8}
 .bk-board{position:relative;overflow:hidden;width:100%;min-height:360px}.bk-veil{display:none}.bk>.caption{width:min(100% - 48px,1152px);margin:14px auto 0}
@@ -1967,9 +1973,9 @@ a.pchip{text-decoration:none}
 .bk .bk-navy{--t:#54ACDD}
 .bk .bk-cd.k-sales{background:#E9FAF1}
 .bk .bk-cd.k-gst{background:#FDEBF0}
-.bk .bk-cd.k-connect{background:#E4F2FA}
-.bk .bk-cd.k-pay{background:#F6ECF8}
-.bk .bk-cd.k-move{background:#FEF1E1}
+.bk .bk-cd.k-settings{background:#E4F2FA}
+.bk .bk-cd.k-proj{background:#F6ECF8}
+.bk .bk-cd.k-contacts{background:#FEF1E1}
 .bk .bk-cd.bk-navy{background:var(--navy);color:#fff}
 .bk .bk-cd small{font-size:13px;color:var(--muted-fg)}
 .bk .bk-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgb(22 24 44/.1);color:var(--muted-fg)}

@@ -1,82 +1,68 @@
-/* The board of Books functions (Karthik, 31 Dec 2026): on the Books page, and in a dialog that opens from each product's card
-   on the Products page (Karthik, 1 Jan 2027), where boards.js holds the other six boards. Loads after product-data.js and the page's own script.
+/* The board of Books functions, taken from the menu of the Books prototype and nothing beyond it (Karthik, 1 Jan 2027): on its page, and in a dialog that opens from each
+   card on the Products page (Karthik, 1 Jan 2027). boards.js holds the boards for the software in Scutoid Works, shown the same two ways. Loads after product-data.js and the page's own script.
    It opens close on Banking, then pulls back to show every card. Picking a card moves in and lists its functions.
    The lists cover the 1,056 requirements in Books PRDs 02 to 14, and the platform PRDs in the last card. */
+// the line under each board, here and on the page
+const boardNote = k => `Examples with sample data. ${INFO[k].label} is in development${k === 'books' ? ', and this is what its prototype covers' : BOARDS[k].some(a => a[0] === 'agent') ? ', and its AI agent is planned' : ''}.`;
 (function () {
   const host = document.getElementById('bkFns');
   if (!host) return;
   const dlg = host.closest('dialog');
-  if (!dlg && (askedFor('p') || KEYS[0]) !== 'books') return;
   host.hidden = false;
   const AREAS = [
-    { id: 'bank', tone: 'blue', t: 'Banking', s: 'Every statement line is matched, explained or put in front of you.',
-      f: ['Bank, credit card, cash, petty cash, wallet and loan accounts', 'Live bank feeds, with alerts before consent runs out', 'Statements read from CSV, Excel, PDF and bank formats, with repeated lines dropped', 'Lines matched to invoices, bills, transfers and settlements', 'Bank rules you approve once, with a log of what they posted', 'Reconciliation drafted, exceptions first', 'Statement balance proof, reconciliation report and undo', 'Possible duplicate payments, and payments made without an approved run', 'Cheque books, post-dated cheques and returned cheques', 'Cash counts, cash limits and petty cash floats', 'Payment files in your bank’s format, or a connected bank for release', 'Cash position across every account', 'Loans, working-capital limits, drawing power and covenants', 'Deposits, investments, currency exposure and forward contracts'],
-      later: 'Account Aggregator feeds, and bank feeds for the UK, US and EU' },
-    { id: 'ledger', tone: 'purple', t: 'Ledger and contacts', s: 'One double-entry ledger under every document.',
-      f: ['Journals: manual, imported, recurring, reversing and memorandum', 'Journals drafted from a description and its evidence', 'Posted entries that never change, only get corrected', 'Trial balance, day book and suspense, tied to customer and supplier balances', 'Opening balances that must tie before you go live', 'Shared costs split by rule, and posted lines moved in bulk', 'Entries from other Scutoid Works products posted to the same books', 'A starter chart of accounts, with clean-up and merge', 'Accounts mapped to statutory and group layouts', 'Accrual or cash basis, plus management and tax adjustment books', 'Many currencies, with exchange gains, revaluation and translation', 'Customers and suppliers in one record, with GSTIN lookup and duplicate checks', 'Bank details that need a second person to change', 'Balance confirmations and party ledgers compared', 'Retention, and loans and guarantees between group companies'],
-      later: 'Full parallel books, intercompany entries posted once, and party details for other countries' },
+    { id: 'home', tone: 'blue', t: 'Home', s: 'Cash, dues and your next decision on one page.',
+      f: ['Today’s cash, with a forecast for the next two weeks', 'Receivables by age and payables by week', 'Money in and money out, month by month', 'Drafts, approvals and to-dos waiting for you', 'Charts arranged by how you work, which you can change or undo', 'Search, or ask Scutoid, from any page'] },
+    { id: 'action', tone: 'teal', t: 'Action Center', s: 'Scutoid prepares. You decide.',
+      f: ['Bills, bank lines, journals and reminders drafted for you', 'Each draft marked Ready, Check or Low, with the reason', 'Ready drafts reviewed together', 'Approvals for bills, payments, bank details and settings', 'To-dos for the next week or two, such as TDS due dates'] },
     { id: 'sales', tone: 'green', t: 'Sales', s: 'From quote to money received.',
-      f: ['Quotes with revisions and customer acceptance, or drafted from an enquiry', 'Sales orders, part deliveries, delivery challans and proformas', 'Tax invoices, cash sales and export invoices, sent by email or link', 'Credit notes and debit notes, kept within the original invoice', 'Recurring invoices, instalments and late-payment charges', 'Projects, timesheets, billable expenses and project profit', 'Revenue contracts with recognition over time', 'Receipts, part payments, advances, refunds and TDS deducted by customers', 'Payment links, UPI and Bharat Connect', 'UPI AutoPay and e-NACH mandates', 'Reminders, statements, disputes and promises to pay', 'Credit limits, holds and write-offs, with no AI scoring of customers', 'Export realisation and invoice finance', 'A customer portal to view, accept, pay and send remittances'],
-      later: 'Early-payment discounts, and SEPA, BACS and ACH direct debit' },
-    { id: 'buy', tone: 'orange', t: 'Purchases and expenses', s: 'A bill arrives by email and becomes a draft to check.',
-      f: ['Purchase requests, orders and goods receipts', 'Bills matched to orders and receipts, two-way or three-way', 'A bill inbox that reads each document and keeps its history', 'Duplicate and unusual bills flagged', 'Bills coded, approved, held or disputed', 'Supplier e-invoice and TDS checks', 'Pay-by dates and dues for MSME suppliers', 'Supplier credits, debit notes and advances', 'Bills of entry and landed cost on imports', 'Recurring bills and direct expenses', 'Supplier statements matched both ways, with aged payables', 'Payment runs drafted, approved, then released by a person', 'Cheques and remittance advice', 'MSME invoices paid through TReDS', 'Expenses with receipts, mileage and daily allowance', 'Employee advances and what is still open', 'A supplier portal for orders, invoices and confirmations'],
-      later: 'Company-card matching and controls, and US and UK expense and payment flags' },
-    { id: 'stock', tone: 'teal', t: 'Items and stock', s: 'A stock value that agrees with the ledger.',
-      f: ['Goods, services, item groups, variants and kits', 'HSN and SAC codes suggested, for a person to confirm', 'Units, pack sizes and barcode lookup', 'Sales and purchase price lists, quantity breaks and bulk rate changes', 'Single-level assembly and disassembly', 'Several locations, with transfers and goods in transit', 'Batch, expiry and serial numbers, traced from supplier to customer', 'Weighted average, FIFO or specific cost', 'Receipts, deliveries and returns that move stock', 'Landed cost shared across items', 'Stock counts, count sheets read from a photo, and adjustments', 'Reorder levels, low-stock alerts and draft orders', 'Stock on hand, movement, ageing and valuation reports', 'Stock valued in Scutoid Inventory, and job work on a principal’s goods'],
-      later: 'LIFO and US cost rules' },
-    { id: 'gst', tone: 'pink', t: 'GST, TDS and e-invoicing', s: 'Returns drafted from the books and filed by your people.',
-      f: ['GST worked out on each line, with place of supply and HSN or SAC', 'Reverse charge, advances, composition and exports under LUT', 'Input credit: eligibility, reversals, re-claims and time limits', 'Several GSTINs, input service distributors and marketplace operators', 'Job-work time limits and ITC-04', 'Export incentives, refund claims and tax demands', 'E-invoice numbers, QR codes, cancellation and the reporting deadline', 'E-way bills, vehicle changes and consolidated bills', 'GSTR-1, IFF, 1A, 3B, 4, 6, 7, 8 and CMP-08', 'Bills matched to GSTR-2B, with IMS actions and supplier follow-ups', 'GSTR-9 and 9C working papers', 'Filing by a named person, with the portal’s figures compared first', 'A calendar of every filing due', 'TDS and TCS: rates, thresholds and lower-deduction certificates', 'Challans, quarterly returns, corrections and certificates', 'Your annual information statement compared with the books'],
-      later: 'VAT for the UK and EU, US sales tax and 1099s, UK CIS, and Peppol and other national e-invoicing' },
-    { id: 'pay', tone: 'purple', t: 'Payroll', s: 'Pay runs drafted, then approved by a person.',
-      f: ['Employee records, pay groups and salary structures', 'Minimum wage and Labour Code wage checks', 'Attendance, leave and overtime brought in by file or API', 'Pay runs with every change from last month explained', 'Arrears, loans, bonus, gratuity and leave encashment', 'Full and final settlement', 'PF, ESI, professional tax and labour welfare fund, by state', 'Salary TDS in the old or new regime, with declarations and proofs', 'Pay posted to the ledger and paid through a payment run', 'Payslips and employee self-service', 'PF, ESI and state files, Form 138 and Form 130', 'Payroll reports, mid-year start and journals from another payroll', 'Employee share plan accounting'],
-      later: 'Payroll for the UK, the US and EU countries' },
-    { id: 'assets', tone: 'blue', t: 'Fixed assets', s: 'From the purchase bill to the day it is sold.',
-      f: ['An asset register with tags, locations and custodians', 'Bill lines that look like assets, flagged for you', 'Work in progress until the asset is ready for use', 'Straight-line, written-down value or usage-based depreciation', 'Monthly depreciation inside the close, and a forecast', 'Companies Act books and the income-tax block kept apart', 'Revaluation, impairment and components', 'Transfers, sales, scrapping and part disposals', 'Assets verified by phone scan', 'Schedules, statutory notes and an opening register'],
-      later: 'Lease accounting, and tax depreciation for the UK, US and EU' },
-    { id: 'close', tone: 'teal', t: 'Month-end close', s: 'A checklist that runs its own checks all month.',
-      f: ['Close tasks with owners, order and automatic checks', 'The close drafted for you: accruals, schedules and depreciation', 'Unusual movements explained, and questions for the owner listed', 'Balance-sheet accounts reconciled', 'Periods locked by a person, with later changes reported', 'Closing stock, net realisable value and credit loss allowance', 'Year end, profit allocation, audit adjustments and adoption', 'Tax workings, current-tax provision and deferred tax', 'Revenue recognised each period', 'Evidence pack, control register and journal testing export', 'Days to close, tracked over time', 'Other Scutoid Works products checked against the ledger'],
-      later: '' },
-    { id: 'reports', tone: 'green', t: 'Reports and budgets', s: 'Every figure opens the entries behind it.',
-      f: ['Profit and loss, balance sheet, cash flow and trial balance', 'Schedule III statements, notes and disclosures', 'Tax-audit data pack and help for the statutory audit', 'GST and tax reports', 'Combined group statements', 'Report packs with drafted commentary, sent on a schedule', 'Lender statements and non-profit reports', 'Budgets, scenarios and budget against actual', 'Rolling forecast and 13-week cash flow', 'Your own reports, built from plain words', 'Dashboards, KPIs, unusual-entry flags and a daily digest', 'Ask the books a question'],
-      later: 'Group eliminations and minority interests, XBRL, budget checks on purchases, and filings for other countries' },
-    { id: 'move', tone: 'orange', t: 'Moving to Books', s: 'Your old trial balance is matched before you switch.',
-      f: ['From Tally, Busy, Marg, Zoho Books, QuickBooks Online, Xero or spreadsheets', 'Accounts, taxes and contacts mapped for you to approve', 'Start in the middle of a year', 'Open invoices and bills, stock, assets, payroll and bank items carried over', 'Past years kept to look back on, with attachments', 'Differences from the old trial balance explained', 'A rehearsal, then both systems side by side', 'Undo and run again any time before go-live', 'Move by yourself, with an accountant or with Scutoid'],
-      later: 'QuickBooks Desktop and Sage' },
-    { id: 'connect', tone: 'blue', t: 'Connections', s: 'Orders and payouts arrive as drafts.',
-      f: ['Razorpay, Stripe and PayPal, using your own account', 'Shopify, WooCommerce, Amazon, Flipkart and Meesho', 'Shopify POS and daily point-of-sale totals', 'Returns, refunds, fees and marketplace TDS and TCS', 'Settlements tied to the payout in your bank', 'Zapier, Make and Power Automate', 'A log, health check and exceptions list for each connection', 'An app marketplace, private apps and AI assistants, each with your consent', 'Open API, webhooks and a test company'],
-      later: 'Books beside another ledger, and more marketplaces and tills' },
-    { id: 'mobile', tone: 'navy', t: 'Phone app', s: 'Approve, capture and look things up on iPhone or Android.',
-      f: ['Bills and receipts captured by camera, even offline', 'Approvals, payment release and pay runs', 'Returns reviewed, approved and filed where the phone allows', 'Invoices created, spoken or typed, and sent', 'Contacts, items and comments', 'Stock counts and asset checks by scan', 'Payslips and self-service', 'Client jobs and time for accountants', 'Dashboards, alerts, widgets and Ask', 'English and Indian languages, with fingerprint or face unlock'],
-      later: 'Extra device checks some tax authorities ask for' },
-    { id: 'practice', tone: 'pink', t: 'For accountants', s: 'Every client’s work in one list.',
-      f: ['Jobs raised from the return calendar', 'Clients who keep their books elsewhere', 'Work assigned by capacity, with late jobs flagged', 'Practice KPIs', 'Workpapers filled from client books, with review notes and sign-off', 'Locked audit files, kept as long as the rules ask', 'KYC, independence checks and engagement letters', 'Time, rate cards and work in progress', 'Fees, retainers and proposals', 'Client access given and ended by the client'],
-      later: '' },
-    { id: 'control', tone: 'navy', t: 'Control and AI', s: 'You decide who can do what, and how much AI drafts.',
-      f: ['Roles, field rights, passkeys and single sign-on', 'Approval rules by amount, with a second person where it matters', 'An edit log on every change', 'Several companies, branches, GSTINs and period locks', 'AI off, Assisted or Delegated, for each team', 'A reason and source on every AI draft', 'Lists, saved views, bulk actions and undo', 'Keyboard entry, command palette and search', 'Custom fields, tags, cost centres and projects', 'Print and email templates, document numbering and files', 'Alerts and due-date reminders', 'Indian languages, number formats and state holidays', 'Tax rules kept up to date for your country', 'Personal data rights, backups and data kept in Mumbai', 'Import, and a full export when you leave', 'Set-up drafted from your business details', 'Screens that work by keyboard, on a phone and with a screen reader'],
-      later: 'Balance sheets by branch' }
+      f: ['Quotes, followed until they are accepted, declined or converted', 'Sales orders, with what is left to deliver and invoice', 'Delivery notes, including goods sent for job work', 'Invoices with payment terms, price lists and a UPI QR code', 'Recurring invoices', 'Credit notes and debit notes against the original invoice', 'Receipts, applied to the invoices they pay', 'Payment reminders in stages, and who paid after one', 'Write-offs, with the name of the person who approved'] },
+    { id: 'buy', tone: 'orange', t: 'Purchases', s: 'A bill arrives and becomes a draft to check.',
+      f: ['Purchase orders, with approval', 'Goods receipt notes, matched to the order', 'Bills drafted from the supplier’s document', 'Likely duplicates, bills on hold and pay-by dates flagged', 'Supplier credits and debit notes', 'Recurring bills and expenses', 'Payments, from draft to approved, paid and reconciled', 'Supplier invoices accepted on a receivables exchange', 'Expenses with receipts, and advances still open'] },
+    { id: 'proj', tone: 'purple', t: 'Projects', s: 'Time and billing for each customer job.',
+      f: ['Projects with a customer and a manager', 'What is billed, and the time still to bill', 'Weekly timesheets, with billable hours', 'Timesheets submitted and approved'] },
+    { id: 'bank', tone: 'blue', t: 'Banking', s: 'Every statement line is matched, explained or put in front of you.',
+      f: ['Bank and cash accounts, with the lines left to reconcile', 'Reconciliation drafted for you, exceptions first', 'Bank statements by account and period', 'Bank transactions and transfers between accounts', 'Cheques issued, presented, cleared and stopped', 'Cash counts', 'Bank feeds, with the date each consent ends', 'Bank rules that sort lines by their description'] },
+    { id: 'contacts', tone: 'orange', t: 'Contacts', s: 'Customers and suppliers, each in one record.',
+      f: ['Customers, with GSTIN, receivable and overdue amounts', 'Suppliers, with TDS, MSME status and what you owe', 'Related parties', 'Leads, from new to converted', 'Statements sent, and whether the other side agrees', 'Possible duplicates to review'] },
+    { id: 'items', tone: 'teal', t: 'Items', s: 'What you buy and sell, with the tax filled in.',
+      f: ['Goods and services', 'HSN or SAC code, unit, rate and GST on each item', 'Price lists', 'Item groups', 'New items drafted from a supplier’s bill'] },
+    { id: 'ledger', tone: 'purple', t: 'Accounting', s: 'One ledger under every document.',
+      f: ['Journal entries, showing who prepared each one', 'Drafts, posted entries and reversals', 'Recurring journals', 'Chart of accounts, tied to each statement line', 'Accounts mapped to your statements', 'Allocation rules for shared costs'] },
+    { id: 'gst', tone: 'pink', t: 'GST and e-invoicing', s: 'Returns drafted from the books and filed by your people.',
+      f: ['An overview of every return and its due date', 'GST returns, from draft to review to filed', 'Bills matched to GSTR-2B, with IMS actions', 'Follow-ups drafted to suppliers who have not filed', 'E-invoices, with the IRN for each', 'E-way bills, with vehicle and expiry', 'Tax adjustments, self-invoices and vouchers', 'Electronic ledgers', 'Goods at job workers, and how long they have been there', 'Export incentives, LUT and operator collections', 'Tax codes, and HSN and SAC codes', 'Tax demands and refund claims'] },
+    { id: 'tds', tone: 'blue', t: 'TDS and TCS', s: 'Tax deducted, paid and certified.',
+      f: ['Deductions, by person and section', 'Challans due and paid', 'Quarterly returns', 'Certificates issued and still to issue', 'Lower-deduction certificates', 'Tax withheld by your customers', 'Transaction statements and the annual information statement'] },
+    { id: 'reports', tone: 'green', t: 'Report Center', s: 'Every report in one place.',
+      f: ['Profit and loss, balance sheet and cash flow', 'Schedule III statements, notes and MSME dues', 'Group statements', 'Receivables, payables, sales and purchases', 'Cash position and bank reconciliation', 'GST working papers and the HSN summary', 'Stock and fixed asset reports', 'Trial balance, general ledger and day book', 'Your own custom reports', 'Favourites and saved views, private or shared'] },
+    { id: 'docs', tone: 'pink', t: 'Documents', s: 'Papers come in and are read for you.',
+      f: ['Documents you upload or receive, in one list', 'The type and amount read from each one', 'Drafts prepared by Scutoid from them', 'The ones that need you, and the ones already filed'] },
+    { id: 'admin', tone: 'navy', t: 'Admin Center', s: 'You decide who can do what, and how much AI does.',
+      f: ['Users and roles, with the reason behind each permission', 'Accountant access, with an end date and regular reviews', 'Passkeys, single sign-on and signed-in devices', 'Scutoid support enters only when you approve', 'Approval rules by amount, and workflow rules', 'Accounting periods and locks', 'AI set to Off, Assisted or Delegated for each job', 'Limits on what may post without a person', 'Bank, payment gateway, sales channel and app connections', 'API keys and webhooks', 'Audit trail and AI action log', 'Import, export and privacy requests', 'Plan, usage and closing your account'] },
+    { id: 'settings', tone: 'teal', t: 'Settings', s: 'Set up once, then change when you need to.',
+      f: ['Your profile, alerts, quiet hours and display', 'Organisation profile, branches and GSTINs', 'Language and formats, industry and reporting framework', 'Default accounts, currencies and dimensions', 'Adjustment books, on a cash or accrual basis', 'Opening balances, and moving from your old system', 'Defaults for sales, purchases, stock and expenses', 'Fixed asset categories and depreciation methods', 'Custom fields and tags', 'A customer portal', 'Number series, templates and messages'] }
   ];
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, narrow = matchMedia('(max-width:759px)'), sheet = matchMedia('(max-width:999px)');
   const r = (a, b) => `<p class="bk-r"><span>${a}</span><b>${b}</b></p>`, chip = (t, c) => `<em class="bk-chip ${c}">${t}</em>`;
   const V = {
-  bank: `<div class="bk-gauge"><i class="bk-arc"></i><i class="bk-arc on"></i><b data-n="212">212</b><small>of 218 lines matched</small></div>${r('Left for you','6 lines')}`,
-  ledger: `<table><tr><th>Account</th><th>Debit</th><th>Credit</th></tr><tr><td>Purchases</td><td>4,08,000</td><td></td></tr><tr><td>Input GST</td><td>73,440</td><td></td></tr><tr><td>Mehta Castings</td><td></td><td>4,81,440</td></tr></table>`,
+  home: `<b class="bk-big">₹<span data-n="612480">6,12,480</span></b><small>in the bank today</small><svg class="bk-curve" viewBox="0 0 260 70" preserveAspectRatio="none"><path pathLength="1" d="M4 52C40 20 70 46 104 30S160 4 176 14S200 62 218 54S244 34 256 30"/></svg>`,
+  action: `${r('Payment run', chip('Ready','g'))}${r('Supplier bill', chip('Check','o'))}${r('Bank line', chip('Ready','g'))}${r('New supplier', chip('Low','u'))}`,
   sales: `<b class="bk-big">₹<span data-n="2171200">21,71,200</span></b><small>INV-3081 · Aarav Electronics</small><div class="bk-steps3"><i>Quote</i><i>Order</i><i>Invoice</i><i>Paid</i></div>`,
   buy: `<div class="bk-scan"><i></i><i></i><i></i><u></u></div>${r('Order PO-7710', chip('Matches','g'))}${r('Receipt GRN-2291', chip('Matches','g'))}`,
-  stock: `<div class="bk-bars">${[70,45,86,62,24,78,54,90].map((h, i) => `<i style="--h:${h}%;--i:${i}"${h < 30 ? ' class="low"' : ''}></i>`).join('')}</div>`,
+  proj: `<div class="bk-bars">${[72,88,60,94,48].map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('')}</div>${r('This week','<span data-n="38">38</span> hours')}`,
+  bank: `<div class="bk-gauge"><i class="bk-arc"></i><i class="bk-arc on"></i><b data-n="212">212</b><small>of 218 lines matched</small></div>${r('Left for you','6 lines')}`,
+  contacts: `${r('Aarav Electronics', chip('Agrees','g'))}${r('Mehta Castings', chip('MSME','b'))}`,
+  items: `${r('HSN 7325','GST 18%')}${r('Rate','₹1,450')}`,
+  ledger: `<table><tr><th>Account</th><th>Debit</th><th>Credit</th></tr><tr><td>Purchases</td><td>4,08,000</td><td></td></tr><tr><td>Input GST</td><td>73,440</td><td></td></tr><tr><td>Mehta Castings</td><td></td><td>4,81,440</td></tr></table>`,
   gst: `${chip('Draft Ready','p')}${r('Tax on sales','₹3,31,200')}${r('Input credit','−₹2,18,640')}<p class="bk-r bk-tot"><span>To pay</span><b>₹<span data-n="112560">1,12,560</span></b></p>`,
-  pay: `<b class="bk-big"><span data-n="42">42</span></b><small>people in this pay run</small><div class="bk-chips">${chip('PF','u')}${chip('ESI','b')}${chip('TDS','o')}${chip('PT','t')}</div>`,
-  assets: `<svg class="bk-curve" viewBox="0 0 260 70" preserveAspectRatio="none"><path pathLength="1" d="M4 8C60 42 140 56 256 62"/></svg>${r('Value today','₹8,42,000')}`,
-  close: `<ul class="bk-tk"><li>Bank reconciled</li><li>Accruals drafted</li><li>Depreciation run</li><li class="no">Closing stock</li></ul>`,
+  tds: `${r('Deducted','₹48,200')}${r('Challan', chip('Paid','g'))}`,
   reports: `<div class="bk-bars two">${[48,60,55,74,82].map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('')}</div>${r('Profit, November','₹6,24,000')}`,
-  move: `<div class="bk-mv"><span>Old books</span><i></i><span>Scutoid Books</span></div>${r('Difference','₹0')}`,
-  connect: `<div class="bk-chips">${['Razorpay','Shopify','Amazon','Zapier'].map((x, i) => chip(x, 'bgou'[i])).join('')}</div>`,
-  mobile: `<div class="bk-ph"><div class="bk-rc"><i></i><i></i><i></i></div>${chip('Bill captured','g')}</div>`,
-  practice: `${r('Client A', chip('Draft Ready','g'))}${r('Client B', chip('Needs Review','o'))}`,
-  control: `<ul class="bk-men"><li>Prepared by Scutoid</li><li>Checked by Asha</li><li class="on">Approved by Ravi</li></ul><span class="bk-sw"><i></i>Delegated</span>`
+  docs: `<div class="bk-scan"><i></i><i></i><i></i><u></u></div>${chip('Read as a bill','g')}`,
+  admin: `<ul class="bk-men"><li>Checked by Asha</li><li class="on">Approved by Ravi</li></ul><span class="bk-sw"><i></i>Delegated</span>`,
+  settings: `<div class="bk-chips">${['GSTINs','Branches','Templates','Currencies'].map((x, i) => chip(x, 'bgou'[i])).join('')}</div>`
   };
-  const SIZES = { bank: [300, 270], ledger: [300, 220], move: [300, 150], control: [220, 250], mobile: [220, 230], connect: [220, 160], gst: [300, 240], close: [300, 220], assets: [300, 180], pay: [220, 230], reports: [220, 240], practice: [220, 170], sales: [300, 220], buy: [300, 240], stock: [300, 180] };
-  const BOOKS_WIDE = [['bank', 'ledger', 'move'], ['control', 'mobile', 'connect'], ['gst', 'close', 'assets'], ['pay', 'reports', 'practice'], ['sales', 'buy', 'stock']];
-  const BOOKS_TALL = [['bank', 'gst', 'close', 'ledger', 'assets', 'move', 'stock', 'practice'], ['sales', 'pay', 'buy', 'control', 'reports', 'mobile', 'connect']];
+  const SIZES = { bank: [300, 270], ledger: [300, 220], contacts: [300, 170], action: [220, 250], docs: [220, 230], settings: [220, 180], gst: [300, 240], home: [300, 240], tds: [300, 180], reports: [220, 250], proj: [220, 240], items: [220, 170], sales: [300, 220], buy: [300, 240], admin: [300, 200] };
+  const BOOKS_WIDE = [['bank', 'ledger', 'contacts'], ['action', 'docs', 'settings'], ['gst', 'home', 'tds'], ['reports', 'proj', 'items'], ['sales', 'buy', 'admin']];
+  const BOOKS_TALL = [['bank', 'gst', 'home', 'ledger', 'contacts', 'tds', 'settings', 'admin'], ['sales', 'action', 'buy', 'docs', 'reports', 'proj', 'items']];
   const board = host.querySelector('.bk-board'), cam = host.querySelector('.bk-cam'), panel = host.querySelector('.bk-panel'), veil = host.querySelector('.bk-veil');
   const GAP = 16; let L, open = null, timer, key, by, SIZE, WIDE, TALL, FIRST, cards;
 
@@ -124,7 +110,8 @@
   function reveal(anim) {
     const order = Object.keys(L.p).sort((a, b) => (a === FIRST ? -1 : b === FIRST ? 1 : Math.hypot(...L.p[a]) - Math.hypot(...L.p[b])));
     order.forEach((id, i) => { const d = cards[id], wait = anim ? (i ? 620 + i * 80 : 60) : 0; d.style.setProperty('--d', wait + 'ms'); d.classList.add('in'); if (anim) count(d, wait + 250); });
-    if (anim) setTimeout(() => Object.values(cards).forEach(d => d.style.setProperty('--d', '0ms')), 2600);
+    const these = Object.values(cards);
+    if (anim) setTimeout(() => these.forEach(d => d.style.setProperty('--d', '0ms')), 2600);
   }
   function play() {
     clearTimeout(timer); place();
@@ -144,10 +131,11 @@
     if (dlg && !sheet.matches) board.closest('.bk-scroll').scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     if (!sheet.matches) near(id, Math.min(1.7, board.clientHeight / SIZE[id][1] * .8), .27, .5, 900);
   }
-  function hide() {
+  function hide(quiet) {
     const was = open; open = null; if (!was) return;
     Object.values(cards).forEach(d => { d.classList.remove('dim'); d.setAttribute('aria-expanded', 'false'); });
-    panel.classList.remove('open'); veil.classList.remove('open'); cards[was].focus({ preventScroll: true }); all(900);
+    panel.classList.remove('open'); veil.classList.remove('open'); if (quiet === true) return;
+    cards[was].focus({ preventScroll: true }); all(900);
   }
   veil.onclick = hide;
   document.addEventListener('keydown', e => {
@@ -159,7 +147,10 @@
   board.addEventListener('scroll', () => { board.scrollTop = 0; board.scrollLeft = 0; });
 
   if (!dlg) {
-    load('books'); place(); let seen = false;
+    let seen = false;
+    // product.js calls this when another page is chosen; a board already in view starts at once
+    window.showBoard = k => { if (open) hide(true); clearTimeout(timer); load(k); place(); if (seen) play(); };
+    load(askedFor('p') || KEYS[0]); place();
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } if (!e.isIntersecting && e.intersectionRatio === 0 && !open) seen = false; }, { threshold: [0, .2] }).observe(board);
   }
   let w = innerWidth, wait;
@@ -171,7 +162,7 @@
   function fill(k) {
     const name = k === 'books' ? 'Scutoid Books' : INFO[k].label, find = s => dlg.querySelector(s);
     find('.bk-top img').src = INFO[k].logo; find('#bkTitle').textContent = name;
-    find('.caption').textContent = `Examples with sample data. ${INFO[k].label} is in development${k === 'books' ? ', and these functions are planned for the first release in India unless marked otherwise' : by.agent ? ', and its AI agent is planned' : ''}.`;
+    find('.caption').textContent = boardNote(k);
     find('#bkFaqs').innerHTML = PD[k].faqs.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
     const more = find('.bk-faqs>p a'); more.href = 'product.html?p=' + k; more.textContent = 'More about ' + INFO[k].label;
   }

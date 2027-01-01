@@ -1,5 +1,5 @@
-/* Boards for the six products after Books (Karthik, 1 Jan 2027): "Implement something similar for other modules too". books.js draws them in the
-   dialog on the Products page. Each area is [id, tone, title, line, functions, width, height, picture]. All six products are in development.
+/* Boards for the software that follows Books (Karthik, 1 Jan 2027): "Implement something similar for other modules too". books.js draws them in the
+   dialog on the Products page and on each page. Each area is [id, tone, title, line, functions, width, height, picture]. All six are in development.
    Sources: product-data.js and Scutoid's Works modules page. Areas are listed column by column, two to a column. */
 const BOARDS = (() => {
   const r = (a, b) => `<p class="bk-r"><span>${a}</span><b>${b}</b></p>`, chip = (t, c) => `<em class="bk-chip ${c}">${t}</em>`, chips = a => `<div class="bk-chips">${a.map(([t, c]) => chip(t, c)).join('')}</div>`;
