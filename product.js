@@ -30,6 +30,9 @@
     $('bkTitle').textContent = TITLE[k]; wrap.querySelector('.bk>.caption').textContent = boardNote(k);
     $('ppBody').innerHTML = `
       <section id="uses"><h2>Business uses</h2><div class="grid3">${d.uses.map(([t, x]) => `<article class="card pad"><h3>${t}</h3><p>${x}</p></article>`).join('')}</div></section>
+      ${d.move ? `<section id="migration"><h2>${d.move.title}</h2><p class="sub">${d.move.text}</p>
+        <div class="grid4">${d.move.from.map(([c, t, x]) => `<article class="card pad int"><div class="int-top"><div class="tile ${c}"><svg class="i"><use href="#i-file"/></svg></div><span class="badge neutral dot">Planned</span></div><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>
+        <div class="grid3 int-points">${d.move.how.map(([t, x]) => `<div><b>${t}</b><p>${x}</p></div>`).join('')}</div></section>` : ''}
       <section id="faq"><h2>FAQs</h2>${d.faqs.map(([q, x]) => `<details class="faq"><summary>${q}</summary><p>${x}</p></details>`).join('')}</section>
       <nav class="pp-next" aria-label="More software"><a class="inline" href="products.html#products">All software</a><a class="btn btn-t2" href="product.html?p=${after}">Next: ${INFO[after].label}</a></nav>`;
   }
@@ -54,6 +57,8 @@
   }
 
   render(now); mark(now, false);
+  // a link to one part of the page, such as #migration, works once that part is drawn
+  addEventListener('load', () => { const at = location.hash.length > 1 && $('ppBody').querySelector(location.hash); if (at) at.scrollIntoView({ behavior: 'instant' }); });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="product.html?p="]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;

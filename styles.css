@@ -834,6 +834,19 @@ body.demo-max{overflow:hidden}
 /* workflow builder accent */
 .home .wf-in{border-top:4px solid var(--purple)}
 .home .wf-out{border-top:4px solid var(--brand)}
+/* integrations: a record leaves your app and arrives in Books as a draft (Karthik, 1 Jan 2027) */
+#integrations .int{display:flex;flex-direction:column}#integrations .int h3{margin:0}#integrations .int>p{margin:10px 0 20px}
+.ig{margin-top:auto;display:grid;justify-items:stretch}
+.ig>div{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+.ig small{grid-column:1;font-size:12px;color:var(--muted-fg)}.ig b{grid-column:1;font-size:14px}.ig .badge{grid-column:2;grid-row:1/3}
+.ig>i{position:relative;justify-self:center;width:2px;height:34px;background:var(--border)}
+.ig>i::after{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--tone,var(--brand));transform:translateY(34px)}
+@media(prefers-reduced-motion:no-preference){.ig>i::after{animation:ig 3s cubic-bezier(.65,0,.35,1) infinite}.int:nth-child(2) .ig>i::after{animation-delay:.4s}.int:nth-child(3) .ig>i::after{animation-delay:.8s}}
+@keyframes ig{0%,15%{transform:none;opacity:0}25%{opacity:1}65%{transform:translateY(34px);opacity:1}80%,100%{transform:translateY(34px);opacity:0}}
+.int-more{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+/* moving to Books from other accounting software, on the Books page */
+#migration{scroll-margin-top:70px}#migration h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;border:0;padding:0;margin-bottom:8px;color:var(--fg)}#migration .sub{margin-bottom:24px}#migration .int{border-top:4px solid var(--blue)}
+#migration .int:nth-child(2){border-top-color:var(--green)}#migration .int:nth-child(3){border-top-color:var(--orange)}#migration .int:nth-child(4){border-top-color:var(--purple)}#migration .int-points b{color:var(--brand-dark)}
 /* integrations: coloured tops */
 #integrations .int{border-top:4px solid var(--blue)}
 #integrations .int:nth-child(2){border-top-color:var(--green)}
