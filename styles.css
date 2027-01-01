@@ -1653,6 +1653,9 @@ button,.btn,.pchip{-webkit-user-select:none;user-select:none}
 /* on the page for Books and each software, one dark pill slides to the chosen name */
 #ppNav{position:relative}#ppNav a{position:relative;z-index:1;transition:background .2s,color .25s}#ppNav a[aria-current]{background:none;box-shadow:none}
 .sn-pill{position:absolute;left:0;top:0;bottom:0;z-index:0;border-radius:var(--r-pill);background:var(--primary);transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1)}
+/* until product.js or products.js has filled the page, the parts they fill stay hidden, so nothing moves or changes name on screen. They show by themselves after 3s if a script fails */
+.filling #product .pp-in,.filling .pp-wrap,.filling #pwrap,.filling .cta,.filling .footer{visibility:hidden;animation:filled 0s 3s forwards}
+@keyframes filled{to{visibility:visible}}
 .pp-hero h1:focus{outline:0}.pp-wrap>.section{overflow:clip}
 @media(min-width:1001px){.pp-hero .pp-in{min-height:408px}}
 @media(prefers-reduced-motion:reduce){.sn-pill{transition:none}}
@@ -1801,7 +1804,7 @@ a.pchip{text-decoration:none}
 
 /* ===== Products: Books in the middle, six scutoids lock around it ===== */
 .plug{justify-self:center;text-align:center;width:100%}
-.hive{max-width:340px;margin:0 auto}
+.hive{max-width:340px;margin:0 auto;aspect-ratio:328/286}
 .hive svg{display:block;width:100%;height:auto;overflow:visible}
 .plug-cap{margin:18px 0 0;font-size:15px;font-weight:600;color:rgb(255 255 255/.8)}
 .slot{opacity:0}
@@ -2069,7 +2072,7 @@ a.pchip{text-decoration:none}
 .bk .bk-cd:hover{box-shadow:0 0 0 3px var(--t)}.bk .bk-cd:focus-visible{outline:0;box-shadow:0 0 0 4px var(--navy)}.bk .bk-navy:focus-visible{box-shadow:0 0 0 4px var(--brand)}
 .bk .bk-cd p{margin:0}.bk .bk-v,.bk .bk-v *{pointer-events:none}.bk .bk-x{border:0;color:var(--fg);cursor:pointer;min-height:40px}.bk .bk-x:hover{background:#E6E6E6}
 .bk .bk-later{margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;line-height:1.5}.bk .bk-later p{color:var(--muted-fg);margin-top:2px}
-@media(max-width:1000px){.bk{padding-top:136px}}
+@media(max-width:1000px){.bk,#about{padding-top:136px}}
 @media(max-width:759px){.bk{padding-bottom:48px}.bk .wrap{margin-bottom:20px}}
 @media(max-width:999px){
   .bk .bk-veil{display:block;position:fixed;inset:0;z-index:58;background:rgb(12 14 30/.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.bk .bk-veil.open{opacity:1;visibility:visible;transition:opacity .3s}

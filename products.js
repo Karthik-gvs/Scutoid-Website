@@ -323,3 +323,5 @@ if (askedFor('p')) location.replace('product.html?p=' + askedFor('p'));
 // products.html?app=books opens the application preview on that product
 buildRail(); render(askedFor('app') || KEYS[0]); renderPage(); updateSpy(); demoStep(2);
 if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' })); }
+
+document.documentElement.classList.remove('filling');   // everything is drawn: see .filling in styles.css

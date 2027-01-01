@@ -57,8 +57,16 @@
   }
 
   render(now); mark(now, false);
+  document.documentElement.classList.remove('filling');   // see .filling in styles.css
   // a link to one part of the page, such as #migration, works once that part is drawn
-  addEventListener('load', () => { const at = location.hash.length > 1 && $('ppBody').querySelector(location.hash); if (at) at.scrollIntoView({ behavior: 'instant' }); });
+  // (no smooth scrolling until it has landed, and it lands again if the web font changed the height above)
+  const root = document.documentElement; if (location.hash.length > 1) root.style.scrollBehavior = 'auto';
+  addEventListener('load', () => {
+    const at = location.hash.length > 1 && $('ppBody').querySelector(location.hash); if (!at) { root.style.scrollBehavior = ''; return; }
+    const land = () => at.scrollIntoView({ behavior: 'instant' }); land();
+    const y = scrollY, done = () => { if (Math.abs(scrollY - y) < 2) land(); root.style.scrollBehavior = ''; };
+    if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(done)); else done();
+  });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="product.html?p="]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
